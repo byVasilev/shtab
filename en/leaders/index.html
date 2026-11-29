@@ -855,6 +855,10 @@ tr.dp-tap td{animation:dpTap 1.6s ease-in-out infinite}
 /* the site owner and contact (required for a site in Russia), right under the fan-service line */
 .app-foot .foot-own{margin-top:16px}
 .foot-own a{color:inherit;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.app-foot .foot-who{margin-top:4px;max-width:360px}
+.foot-who summary{list-style:none;cursor:pointer;display:inline-block;padding:10px 12px;text-decoration:underline;text-underline-offset:2px}
+.foot-who summary::-webkit-details-marker{display:none}
+.foot-who p{margin:0 0 4px}
 @media (max-width:900px){.features{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;gap:8px}
@@ -3257,7 +3261,7 @@ Next: Velmora</p>
       </div>
     </div>
   </section>
-  <div class="app-foot" id="appFoot" hidden><div class="foot-pair"><button class="btn ghost sm" type="button" data-tab="help"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="help_btn">FAQ</span></button><button class="btn ghost sm" type="button" data-about><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="about_btn">About the service</span></button></div><p class="foot foot-own"><span data-i18n="foot_own">Ivan Vasilev · Moscow, Russia</span> · <a href="mailto:support@shtabsoyuza.ru">support@shtabsoyuza.ru</a></p></div>
+  <div class="app-foot" id="appFoot" hidden><div class="foot-pair"><button class="btn ghost sm" type="button" data-tab="help"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="help_btn">FAQ</span></button><button class="btn ghost sm" type="button" data-about><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="about_btn">About the service</span></button></div><p class="foot foot-own"><span data-i18n="foot_own">by Vasilev</span> · <a href="mailto:support@shtabsoyuza.ru">support@shtabsoyuza.ru</a></p><details class="foot foot-who"><summary data-i18n="foot_who">About the owner</summary><p data-i18n="foot_who_t">Site owner: Ivan Vasilev, a private person, Moscow, Russia. Email for any letters, including official ones: support@shtabsoyuza.ru</p></details></div>
 </div>
 
 <dialog class="act" id="actSheet"><div class="act-b" id="actSheetB" tabindex="-1"></div></dialog>
@@ -3268,6 +3272,6 @@ Next: Velmora</p>
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=1bb2092c37"></script>
+<script src="/app.js?v=55eb6a5792"></script>
 </body>
 </html>
