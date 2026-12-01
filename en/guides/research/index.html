@@ -1954,6 +1954,10 @@ header.top::before{content:"";position:absolute;left:0;right:0;top:calc(-1 * env
 #nav.drum::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
   background:linear-gradient(90deg,var(--panel) 0,color-mix(in srgb,var(--panel) 55%,transparent) 7%,transparent 22%,transparent 78%,color-mix(in srgb,var(--panel) 55%,transparent) 93%,var(--panel) 100%)}
 #nav.drum.grab{cursor:grabbing}
+/* a computer: the edge shade is narrower, so more tabs read */
+@media (min-width:861px){
+  #nav.drum::after{background:linear-gradient(90deg,var(--panel) 0,color-mix(in srgb,var(--panel) 70%,transparent) 5%,transparent 13%,transparent 87%,color-mix(in srgb,var(--panel) 70%,transparent) 95%,var(--panel) 100%)}
+}
 #nav.drum button{position:absolute;left:50%;top:50%;white-space:nowrap;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
 @media (max-width:860px){
   #nav.drum{position:fixed;height:calc(64px + env(safe-area-inset-bottom,0px));padding:0}
@@ -3470,6 +3474,6 @@ Next: Velmora</p>
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=57a2d44006"></script>
+<script src="/app.js?v=cdb3f8f83c"></script>
 </body>
 </html>
