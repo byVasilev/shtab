@@ -1756,6 +1756,43 @@ details.guide .tr-note{padding:0 20px 12px}
 .own .side{grid-row:1 / span 2;grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
 .own.blocked .nm,.own.blocked .meta2{opacity:.6}
 @media (max-width:640px){.own{grid-template-columns:1fr;padding:16px 16px}.own .side{grid-row:auto;grid-column:1;justify-content:flex-start}}
+/* owner panel: one header with Refresh and Settings, search with sorting, compact alliance rows */
+.own-head .own-tools{display:flex;flex-wrap:wrap;gap:8px}
+.own-tools-pad{padding:16px 16px 0}
+.own-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.own-q select{width:auto;max-width:200px}
+#ownFind{max-width:420px}
+.own .side .btn{min-width:132px;justify-content:center}
+.own .side .dotn{margin-left:4px}
+@media (max-width:640px){.own .side{display:grid;grid-template-columns:1fr 1fr;width:100%}.own .side .btn{min-width:0}}
+.fb details.fb-reply summary{display:flex;align-items:center;min-height:44px;margin:-12px 0;cursor:pointer;list-style:none}
+.fb details.fb-reply summary::-webkit-details-marker{display:none}
+.fb details.fb-reply summary::after{content:"+";margin-left:auto;color:var(--muted);font:600 var(--fs-m)/1 var(--body)}
+.fb details.fb-reply[open] summary::after{content:"\2212"}
+.fb details.fb-reply[open] summary{margin-bottom:0}
+.fb .fb-x svg{width:18px;height:18px}
+.own-pre{padding:16px;border-radius:var(--r-l);background:var(--panel-2);display:flex;flex-direction:column;gap:8px}
+.own-pre p{font:500 var(--fs-s)/1.45 var(--body);color:var(--muted)}
+.own-more{padding:12px 16px}
+#ownStatsTab details > summary{display:flex;align-items:center;min-height:44px}
+.act-b .opt:has(> .ico){justify-content:flex-start}
+.act-b .opt > .ico{color:var(--muted)}
+.act-b .opt.risk > .ico{color:inherit}
+.act-b .opt[aria-pressed="true"]{border-color:var(--teal);background:var(--sel-bg)}
+/* the owner's menu along the bottom of a phone: six short names, the floating buttons stand above it */
+#ownNav .sh{display:none}
+@media (max-width:860px){
+  #ownNav{gap:0}
+  #ownNav button{padding:0}
+  #ownNav .lg{display:none}
+  #ownNav .sh{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body:has(#ownNav:not([hidden])) .wrap{padding-bottom:160px}
+  body:has(#ownNav:not([hidden])) .to-top{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  body.has-ai:has(#ownNav:not([hidden])) .ai-btn{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  body.has-ai:has(#ownNav:not([hidden])) .to-top{bottom:calc(144px + env(safe-area-inset-bottom,0px))}
+}
+/* on a computer the assistant's button sits in the right margin: the owner panel keeps clear of it on narrower windows */
+@media (min-width:861px){body.has-ai #v-owner{padding-right:clamp(0px,calc(70px - (100vw - 1120px) / 2),70px)}}
 
 /* ---------- raid ---------- */
 .ev-head{padding:20px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:20px}
@@ -2575,6 +2612,9 @@ body.work .panel{box-shadow:none}
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13V4H4v9zM7 13l4 8a2 2 0 0 0 3-2l-1-5h6a2 2 0 0 0 2-2.3l-1.2-6A2 2 0 0 0 17.8 4H7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
 </svg>
 
 <div class="backdrop" aria-hidden="true"><i class="blob k1"></i><i class="blob k2"></i><i class="blob k3"></i><i class="blob k4"></i><i class="grain"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i><i class="cloud c5"></i><i class="cloud c6"></i></div>
@@ -2599,12 +2639,12 @@ body.work .panel{box-shadow:none}
         <button data-tab="hq" id="hqTab" hidden><svg><use href="#i-hq"/></svg><span data-i18n="nav_hq">Штаб</span><span class="dotn" id="hqCnt" hidden></span></button>
       </nav>
       <nav class="tabs" data-i18n-aria="own_h" id="ownNav" hidden>
-        <button data-ot="ally" aria-current="page"><svg><use href="#i-shield"/></svg><span data-i18n="own_tab_ally">Союзы</span></button>
-        <button data-ot="people"><svg><use href="#i-user"/></svg><span data-i18n="own_tab_people">Игроки</span></button>
-        <button data-ot="stats"><svg><use href="#i-chart"/></svg><span data-i18n="own_tab_stats">Статистика</span></button>
-        <button data-ot="visits"><svg><use href="#i-eye"/></svg><span data-i18n="own_tab_visits">Посещения</span></button>
-        <button data-ot="inbox"><svg><use href="#i-msg"/></svg><span data-i18n="own_tab_inbox">Обращения</span><span class="dotn" id="inboxCnt" hidden></span></button>
-        <button data-ot="cast"><svg><use href="#i-send"/></svg><span data-i18n="own_tab_cast">Рассылка</span></button>
+        <button data-ot="ally" aria-current="page"><svg><use href="#i-shield"/></svg><span class="lg" data-i18n="own_tab_ally">Союзы</span><span class="sh" data-i18n="own_tab_ally_s">Союзы</span></button>
+        <button data-ot="people"><svg><use href="#i-user"/></svg><span class="lg" data-i18n="own_tab_people">Игроки</span><span class="sh" data-i18n="own_tab_people_s">Игроки</span></button>
+        <button data-ot="stats"><svg><use href="#i-chart"/></svg><span class="lg" data-i18n="own_tab_stats">Статистика</span><span class="sh" data-i18n="own_tab_stats_s">Цифры</span></button>
+        <button data-ot="visits"><svg><use href="#i-eye"/></svg><span class="lg" data-i18n="own_tab_visits">Посещения</span><span class="sh" data-i18n="own_tab_visits_s">Визиты</span></button>
+        <button data-ot="inbox"><svg><use href="#i-msg"/></svg><span class="lg" data-i18n="own_tab_inbox">Обращения</span><span class="sh" data-i18n="own_tab_inbox_s">Почта</span><span class="dotn" id="inboxCnt" hidden></span></button>
+        <button data-ot="cast"><svg><use href="#i-send"/></svg><span class="lg" data-i18n="own_tab_cast">Рассылка</span><span class="sh" data-i18n="own_tab_cast_s">Анонсы</span></button>
       </nav>
       <div class="lang" role="group" data-i18n-aria="lang_aria">
         <button data-lang="ru" aria-pressed="true">RU</button>
@@ -2612,6 +2652,7 @@ body.work .panel{box-shadow:none}
       </div>
       <button class="theme-btn" data-themetoggle data-i18n-aria="theme_aria"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
       <button class="btn sm ghost" id="signInBtn" data-goauth="login" data-i18n-aria="sign_in"><svg aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="sign_in">Войти</span></button>
+      <button class="btn sm ghost" id="ownOut" type="button" data-signout hidden><span data-i18n="own_out">Выйти</span></button>
       <button class="me-chip" id="meChip" data-tab="profile" hidden><span class="ava" id="meAva"></span><span class="nm" id="meNick"></span></button>
     </div>
   </header>
@@ -3295,19 +3336,22 @@ body.work .panel{box-shadow:none}
 
   <!-- OWNER (service creator) -->
   <section class="view" id="v-owner">
-    <div class="vh">
-      <div><h2 class="vt" data-i18n="own_h">Панель владельца</h2><p data-i18n="own_p">Все подключённые союзы и обращения от их R5 и R4. Внутри союзов всем управляют они сами — вы можете только смотреть и заблокировать нарушителя.</p></div>
-      <button class="btn ghost sm" data-signout data-i18n="logout">Выйти из аккаунта</button>
+    <!-- one header for every tab: the tab's name, when the numbers were loaded, Refresh and Settings -->
+    <div class="vh own-head">
+      <div><h2 class="vt" id="ownTitle"></h2><p class="m0" id="ownUpd" aria-live="polite"></p></div>
+      <div class="own-tools"><button class="btn ghost sm" type="button" data-ownreload><svg aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="own_reload">Обновить</span></button><button class="btn ghost sm" type="button" data-ot="settings" id="ownSetBtn"><svg aria-hidden="true"><use href="#i-tool"/></svg><span data-i18n="own_tab_set">Настройки</span></button></div>
     </div>
-    <div class="panel pad stack" id="ownTg" style="margin-bottom:16px;gap:12px"></div>
-    <div class="stats" id="ownStats"></div>
-    <div class="panel" id="ownAlly"><div class="inbox-tools" style="padding:16px 16px 0"><input class="inp" id="allyQ" type="search" maxlength="40" autocomplete="off" data-i18n-ph="ally_q" data-i18n-aria="ally_q"><div class="chips inbox-f" role="group" id="allyF"></div></div><div class="own-list" id="ownList"></div></div>
+    <div class="panel" id="ownAlly"><div class="inbox-tools own-tools-pad"><div class="own-q"><input class="inp" id="allyQ" type="search" maxlength="40" autocomplete="off" data-i18n-ph="ally_q" data-i18n-aria="ally_q"><select class="inp" id="allySort" data-i18n-aria="ally_sort"><option value="new" data-i18n="ally_s_new">Сначала новые</option><option value="act" data-i18n="ally_s_act">Самые активные</option><option value="big" data-i18n="ally_s_big">Самые крупные</option><option value="quiet" data-i18n="ally_s_quiet">Давно молчат</option></select></div><div class="chips inbox-f" role="group" id="allyF"></div><p class="hint m0" id="allySum"></p></div><div class="own-list" id="ownList"></div></div>
     <div class="panel pad stack" id="ownPeople" hidden>
-      <input class="inp" id="ownFind" type="search" maxlength="40" style="max-width:420px" autocomplete="off" data-i18n-ph="own_find_ph" data-i18n-aria="own_find_ph">
-      <p class="hint" id="ownFindHint" data-i18n="own_find_hint">Минимум 2 символа. Ищет во всех союзах.</p>
+      <input class="inp" id="ownFind" type="search" maxlength="40" autocomplete="off" data-i18n-ph="own_find_ph" data-i18n-aria="own_find_ph">
+      <p class="hint m0" id="ownFindHint" data-i18n="own_find_hint">Минимум 2 символа. Ищет во всех союзах.</p>
+      <div class="chips inbox-f" role="group" id="ownPlF"></div>
       <div class="stack g12" id="ownFound"></div>
     </div>
-    <div class="panel pad stack" id="ownCtr" hidden style="margin-bottom:16px"></div>
+    <div class="stack" id="ownSet" hidden>
+      <div class="panel pad stack" id="ownTg"></div>
+      <div class="panel pad stack" id="ownCtr" hidden></div>
+    </div>
     <div class="stack" id="ownStatsTab" hidden style="gap:16px"></div>
     <div class="stack" id="ownVisits" hidden style="gap:16px"></div>
     <div class="panel pad" id="ownInbox" hidden><div class="inbox-tools"><input class="inp" id="inboxQ" type="search" maxlength="40" data-i18n-ph="inb_q" data-i18n-aria="inb_q"><div class="chips inbox-f" role="group" id="inboxF"></div></div><div class="fb-list" id="inboxList"></div></div>
@@ -3321,7 +3365,7 @@ body.work .panel{box-shadow:none}
         <div class="f"><label for="castTitle" data-i18n="ann_title">Заголовок</label><input class="inp" id="castTitle" maxlength="80" autocomplete="off" data-i18n-ph="cast_title_ph"></div>
         <div class="f"><label for="castBody" data-i18n="ann_body">Текст</label><textarea class="inp" id="castBody" maxlength="300" style="min-height:90px" data-i18n-ph="cast_body_ph"></textarea></div>
         <div class="f"><span class="lbl" data-i18n="ann_when">Когда</span>
-          <div class="seg"><button type="button" data-castwhen="now" aria-pressed="true" data-i18n="ann_now">Сейчас</button><button type="button" data-castwhen="at" aria-pressed="false" data-i18n="ann_at">Один раз</button></div></div>
+          <div class="seg"><button type="button" data-castwhen="now" aria-pressed="true" data-i18n="ann_now">Сейчас</button><button type="button" data-castwhen="at" aria-pressed="false" data-i18n="ann_at">В назначенное время</button></div></div>
         <div class="xy" id="castAt" hidden><div class="f"><label for="castDate" data-i18n="ann_date">Дата</label><input class="inp mono" type="date" id="castDate"></div>
           <div class="f"><label for="castTime" data-i18n="ann_time">Время (МСК)</label><input class="inp mono" type="time" id="castTime" value="19:00"></div></div>
         <div class="f"><label for="castRepeat" data-i18n="ann_repeat">Повтор</label>
@@ -3483,6 +3527,6 @@ body.work .panel{box-shadow:none}
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=4e9026cfb7"></script>
+<script src="/app.js?v=be6a3d9ae6"></script>
 </body>
 </html>
