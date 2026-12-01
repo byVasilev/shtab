@@ -1819,7 +1819,9 @@ details.guide .tr-note{padding:0 20px 12px}
 @media (prefers-reduced-motion:no-preference){.otile,.att,.oring{animation:ofade var(--d-3) both}}
 @keyframes ofade{from{opacity:0;transform:translateY(4px)}}
 /* between a phone and a wide screen the header has no room for seven long names */
-@media (min-width:861px) and (max-width:1100px){#ownNav .lg{display:none}#ownNav .sh{display:block}}
+@media (min-width:861px){#ownNav{min-width:0}#ownNav button{padding:0 9px;min-width:0}#ownNav button svg{display:none}#ownNav span:not(.dotn){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media (min-width:861px) and (max-width:1160px){#ownNav .lg{display:none}nav#ownNav .sh{display:block}#ownNav button{padding:0 6px}}
+@media (min-width:861px) and (max-width:1010px){.bar:has(#ownNav:not([hidden])) .lang{display:none}}
 /* the owner's menu along the bottom of a phone: seven short names, the floating buttons stand above it */
 #ownNav .sh{display:none}
 @media (max-width:860px){
@@ -3575,6 +3577,6 @@ Next: Velmora</p>
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=2136b7d2e4"></script>
+<script src="/app.js?v=0dd2de6449"></script>
 </body>
 </html>
