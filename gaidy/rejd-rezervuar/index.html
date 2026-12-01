@@ -544,7 +544,7 @@ html.map-lock .to-top{display:none}
 .ai-btn svg{width:28px;height:28px}
 .ai-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal-side)}
 @media (hover:hover){.ai-btn:hover{filter:brightness(1.08)}}
-body.has-ai .to-top{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+body.has-ai .to-top{right:20px;bottom:calc(90px + env(safe-area-inset-bottom,0px))} /* 16 + (54-46)/2: centred on the assistant button */
 @media (max-width:860px){body.has-ai:has(#nav.drum:not([hidden])) .ai-btn{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
   body.has-ai:has(#nav.drum:not([hidden])) .to-top{bottom:calc(144px + env(safe-area-inset-bottom,0px))}}
 body.ai-away .ai-btn{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
@@ -3483,6 +3483,6 @@ body.work .panel{box-shadow:none}
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=845a67b7fc"></script>
+<script src="/app.js?v=4e9026cfb7"></script>
 </body>
 </html>
