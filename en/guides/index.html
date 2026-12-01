@@ -1809,14 +1809,23 @@ details.guide .tr-note{padding:0 20px 12px}
 .oline .oy{position:absolute;left:0;transform:translateY(-100%);padding:0 4px 4px 0;font:600 var(--fs-xs)/1 var(--body);color:var(--muted);pointer-events:none}
 .oleg{display:flex;flex-wrap:wrap;gap:8px 16px;font:600 var(--fs-xs)/1 var(--body);color:var(--muted)}
 .ogrid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* stage 7: four tiles in a row (two on a phone), tiles that only show numbers, the 14 days line in an alliance's row */
+.otiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.otile.still{cursor:default}
+.otile.still:hover{--hl:0}
+.otrend{grid-column:1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 20px}
+.otrend-sp{display:flex;flex-direction:column;gap:4px;font:600 var(--fs-xs)/1.3 var(--body);color:var(--muted)}
+.otrend-sp .ospark{width:120px;margin:0}
+.otrend-m{flex:1;min-width:180px;max-width:320px;display:flex;flex-direction:column;gap:4px}
 #castLog{max-width:720px}
 #ownStatsTab .coords-help{margin-bottom:0}
 #ownStatsTab .coords-help>.pad{padding-top:4px}
 #ownStatsTab .coords-help details>summary{padding:0;font-weight:600}
 #ownStatsTab .coords-help details>summary::after{content:none}
 #ownStatsTab .stats .stat:first-child{grid-column:auto}
+@media (max-width:860px){.otiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.otiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ogrid2{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:no-preference){.otile,.att,.oring{animation:ofade var(--d-3) both}}
+@media (prefers-reduced-motion:no-preference){.otile,.att,.oring,.oline,.otrend{animation:ofade var(--d-3) both}}
 @keyframes ofade{from{opacity:0;transform:translateY(4px)}}
 /* between a phone and a wide screen the header has no room for seven long names */
 @media (min-width:861px){#ownNav{min-width:0}#ownNav button{padding:0 9px;min-width:0}#ownNav button svg{display:none}#ownNav span:not(.dotn){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
@@ -3577,6 +3586,6 @@ Next: Velmora</p>
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=0dd2de6449"></script>
+<script src="/app.js?v=c127eff905"></script>
 </body>
 </html>
