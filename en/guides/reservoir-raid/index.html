@@ -31,14 +31,14 @@
 <meta property="og:url" content="https://shtabsoyuza.ru/en/guides/reservoir-raid/">
 <meta property="og:title" content="Tiles Survive Reservoir Raid: alliance guide">
 <meta property="og:description" content="Tiles Survive Reservoir Raid: the buildings and how much water they give, the fight minute by minute, alliance groups, the relocator and rewards.">
-<meta property="og:image" content="https://shtabsoyuza.ru/art/web/og3-en.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://shtabsoyuza.ru/art/web/guides/cover-rejd.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="791">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/og3-en.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tiles Survive Reservoir Raid: alliance guide", "url": "https://shtabsoyuza.ru/en/guides/reservoir-raid/", "description": "Tiles Survive Reservoir Raid: the buildings and how much water they give, the fight minute by minute, alliance groups, the relocator and rewards.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Alliance HQ", "item": "https://shtabsoyuza.ru/en/"}, {"@type": "ListItem", "position": 2, "name": "Tiles Survive guides", "item": "https://shtabsoyuza.ru/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Tiles Survive Reservoir Raid: alliance guide", "item": "https://shtabsoyuza.ru/en/guides/reservoir-raid/"}]}}</script>
+<meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/guides/cover-rejd.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tiles Survive Reservoir Raid: alliance guide", "url": "https://shtabsoyuza.ru/en/guides/reservoir-raid/", "description": "Tiles Survive Reservoir Raid: the buildings and how much water they give, the fight minute by minute, alliance groups, the relocator and rewards.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Alliance HQ", "item": "https://shtabsoyuza.ru/en/"}, {"@type": "ListItem", "position": 2, "name": "Tiles Survive guides", "item": "https://shtabsoyuza.ru/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Tiles Survive Reservoir Raid: alliance guide", "item": "https://shtabsoyuza.ru/en/guides/reservoir-raid/"}]}, "mainEntityOfPage": "https://shtabsoyuza.ru/en/guides/reservoir-raid/", "author": {"@type": "Organization", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/", "logo": {"@type": "ImageObject", "url": "https://shtabsoyuza.ru/art/app/icon-512.png"}}, "publisher": {"@type": "Organization", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/", "logo": {"@type": "ImageObject", "url": "https://shtabsoyuza.ru/art/app/icon-512.png"}}, "datePublished": "2026-11-27", "dateModified": "2026-11-27", "image": "https://shtabsoyuza.ru/art/web/guides/cover-rejd.jpg"}</script>
 <script>
 // inside a function: a name declared here at the top would clash with a name of the minified app.js (the site once stopped loading over "th")
 (function(){
@@ -845,6 +845,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .cta-band p{color:var(--muted)}
 /* home page tiles: one per section, each opens its demo for a guest */
 .land-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.land-tools-h + .land-tiles{margin-top:0}
 .land-tiles > .tile{grid-column:span 2}.land-tiles > .tile-half{grid-column:span 3}
 .tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;align-items:center;gap:12px 12px;padding:20px;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
 .tile > :not(.ic):not(b):not(.tile-go){grid-column:1/-1}
@@ -2745,11 +2746,11 @@ body.work .panel{box-shadow:none}
     b.hidden = false;
   }, 15000);
   </script>
-  <section class="view" id="v-land">
+  <template data-lazy><section class="view" id="v-land">
     <div class="hero">
       <div class="stack g20">
-        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">For Tiles Survive alliances</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">What's new</span></button></div>
-        <h2 class="land-h" data-i18n="land_h">Buffs, power and order in your alliance, <em>all in one HQ</em></h2>
+        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">A free service for alliances</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">What's new</span></button></div>
+        <h2 class="land-h" data-i18n="land_h">Alliance HQ for Tiles Survive: <em>buffs, alliance duel and raid</em></h2>
         <p class="lead" data-i18n="land_lead">Your buff turn, notifications and raid plan, in a browser or in Telegram. And your R5 and R4 run the alliance from their phone.</p>
         <div class="land-acts">
         <div class="ctas" id="landCtas">
@@ -2768,6 +2769,7 @@ body.work .panel{box-shadow:none}
     </div>
 
     <!-- short tiles: each opens the section's demo for a guest (the big blocks live in #v-demo now) -->
+    <div class="steps-h land-tools-h"><h2 style="font-size:clamp(20px,4vw,28px)" data-i18n="land_tools_h">Tools for your Tiles Survive alliance</h2></div>
     <div class="land-tiles" id="landTiles">
       <button class="panel tile" type="button" data-tab="now"><span class="ic"><img src="/art/web/build.png" alt="" width="40" height="40"></span><b data-i18n="nav_now">Buffs</b><span class="tp" data-i18n="tile_now">The buff queue moves by itself, no need to watch the chat.</span><i class="tile-go" aria-hidden="true"></i></button>
       <button class="panel tile" type="button" data-tab="power"><span class="ic"><svg class="t-grass"><use href="#i-shield"/></svg></span><b data-i18n="nav_power">Power</b><span class="tp" data-i18n="tile_power">Log your squads' power in a minute and see your growth week by week.</span><i class="tile-go" aria-hidden="true"></i></button>
@@ -2784,7 +2786,7 @@ body.work .panel{box-shadow:none}
     <section class="spot spot-nt spot-sm">
         <div class="spot-txt">
           <span class="eyebrow" data-i18n="sp3_eye">Telegram · VK · browser</span>
-          <h2 data-i18n="sp3_h">A bot in your alliance chat, and personal notifications</h2>
+          <h2 data-i18n="sp3_h">A bot for your alliance chat in Telegram and VK</h2>
           <p data-i18n="sp3_p">Telegram, VK or your phone's browser. Players hear when their turn comes, get the raid plan and news, and the bot in the alliance chat posts whose turn it is and the duel results.</p>
         </div>
         <div class="spot-demo" aria-hidden="true">
@@ -2803,7 +2805,7 @@ Next: Velmora</p>
         </div>
     </section>
 
-    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">How to start</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">Four steps and your alliance is in</h2></div>
+    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">How to start</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">How to add your alliance: four steps</h2></div>
     <div class="steps">
       <div class="panel step"><span class="num">1</span><div><h3 data-i18n="s1_h">R5 or R4 creates the alliance</h3><p data-i18n="s1_p">Name, tag and state. The creator becomes R5 and can hand the role to the leader later.</p></div></div>
       <div class="panel step"><span class="num">2</span><div><h3 data-i18n="sr_h">Load the alliance list</h3><p data-i18n="sr_p">A few screenshots of the alliance list and HQ knows everyone: who hasn't signed up yet, and who scored nothing in the alliance duel.</p></div></div>
@@ -2822,10 +2824,10 @@ Next: Velmora</p>
     <!-- every section has its own address; deploy.sh publishes a copy of this page at each one -->
     <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">The HQ's sections</span><a href="/en/buffs/" data-tab="now" data-i18n="seo_bafy">Buffs</a><a href="/en/buff-queue/" data-tab="queue" data-i18n="seo_queue">Buff queue</a><a href="/en/squad-power/" data-tab="power" data-i18n="seo_bm">Squad power</a><a href="/en/reservoir-raid/" data-tab="raid" data-i18n="seo_rejd">Reservoir raid</a><a href="/en/alliance-duel/" data-tab="vs" data-i18n="seo_vs">Alliance duel (VS)</a><a href="/en/news/" data-tab="news" data-i18n="seo_news">Alliance news</a><a href="/en/leaders/" data-tab="hq" data-i18n="seo_hq">HQ for R4 and R5</a><a href="/en/hero-calculator/" data-tab="calc" data-i18n="seo_calc">Hero calculator</a><a href="/en/state-map/" data-tab="map" data-i18n="seo_map">State map</a><a href="/en/guides/" data-tab="guides" data-i18n="seo_guides">Game guides</a><a href="/en/help/" data-tab="help" data-i18n="seo_help">FAQ</a></nav>
     <p class="foot" data-i18n="foot">Alliance HQ is a fan-made service, not affiliated with the makers of Tiles Survive.</p>
-  </section>
+  </section></template>
 
   <!-- DEMO: a guest's look at a section; the home page's big blocks moved here, live made-up data comes page by page -->
-  <section class="view" id="v-demo">
+  <template data-lazy><section class="view" id="v-demo">
     <div class="vh"><div><span class="eyebrow" data-i18n="demo_eye">Section preview</span><h2 class="vt" id="demoH"></h2><p id="demoP"></p></div></div>
     <div class="demo-part" data-demo="now" hidden>
       <section class="spot solo">
@@ -3115,18 +3117,18 @@ Next: Velmora</p>
       <div><h2 style="font-size:clamp(19px,3.6vw,24px)" data-i18n="demo_cta_h">Try it in your alliance</h2><p data-i18n="demo_cta_p">Free, and it takes a couple of minutes to set up.</p></div>
       <div class="ctas demo-ctas"><button class="btn bolt" data-goauth="create"><svg><use href="#i-add"/></svg><span data-i18n="land_cta_create">Add your alliance</span></button><button class="btn ghost" data-goauth="invite" data-i18n="land_cta_invite">I have an invite</button></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- AUTH -->
-  <section class="view" id="v-auth">
+  <template data-lazy><section class="view" id="v-auth">
     <div class="auth">
       <img class="isl" src="/art/web/island.png" alt="" width="840" height="470">
       <div class="panel" id="authCard"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- NOW -->
-  <section class="view" id="v-now">
+  <template data-lazy><section class="view" id="v-now">
     <div class="vh"><div><h2 class="vt" data-i18n="now_h">Who gets buffs now</h2><p data-i18n="now_p">Find the settlement by its coordinates, send the buff in the game, then mark it here.</p></div></div>
     <div class="pinslot"></div>
     <div id="evNow"></div>
@@ -3138,10 +3140,10 @@ Next: Velmora</p>
       <div data-i18n="how2"><b>The quota is calculated for you</b>It's based on the days left on the timer. About 2.5 days remain after the quota.</div>
       <div data-i18n="how3"><b>Your buff every 2 days</b>You can't mark more often. The recipient sees who marked and can report a buff that never arrived.</div>
     </div>
-  </section>
+  </section></template>
 
   <!-- QUEUE -->
-  <section class="view" id="v-queue">
+  <template data-lazy><section class="view" id="v-queue">
     <div class="vh">
       <div><h2 class="vt" data-i18n="q_h">Queue</h2></div>
     </div>
@@ -3153,10 +3155,10 @@ Next: Velmora</p>
     <div class="panel pad qcheck" id="qCheck" data-qw="check" hidden></div>
     <div class="panel qwrap" id="qwrap" data-qw="list"></div>
     <p class="qfoot" id="qsum" data-qw="sum"></p>
-  </section>
+  </section></template>
 
   <!-- JOIN -->
-  <section class="view" id="v-join">
+  <template data-lazy><section class="view" id="v-join">
     <div class="vh"><div><h2 class="vt" data-i18n="join_h">Sign up for buffs</h2><p data-i18n="join_p">Your nickname and coordinates come from your profile. Make sure they're up to date.</p></div></div>
     <div class="formgrid">
       <form class="panel pad stack g20" id="joinForm" novalidate>
@@ -3183,10 +3185,10 @@ Next: Velmora</p>
         <div class="stack g12" id="myEntries"></div>
       </aside>
     </div>
-  </section>
+  </section></template>
 
   <!-- POWER -->
-  <section class="view" id="v-power">
+  <template data-lazy><section class="view" id="v-power">
     <div class="vh"><div><h2 class="vt" data-i18n="pw_h">Alliance power</h2><p data-i18n="pw_p">Power is in millions. Update it once or twice a week; the whole alliance sees the table.</p></div><div class="mascot" style="--glow:#3fe39a;--mw:150px;--sink:10%" aria-hidden="true"><img src="/art/web/heroes/brute.webp" alt="" width="460" height="413" loading="lazy"></div></div>
     <div class="pinslot"></div>
     <div class="stats" id="pwStats" data-pw="stats"></div>
@@ -3210,24 +3212,24 @@ Next: Velmora</p>
     </div>
     <div class="panel pw-seed" id="pwSeed" data-pw="seed" hidden></div>
     <p class="hint" id="pwDemoNote" style="margin-top:16px" data-i18n="pw_demo_note">Demo: power numbers come from your spreadsheet; growth history and dates are made up for the charts.</p>
-  </section>
+  </section></template>
 
   <!-- RAID -->
-  <section class="view" id="v-raid">
+  <template data-lazy><section class="view" id="v-raid">
     <div class="vh"><div><h2 class="vt" data-i18n="raid_h">Reservoir Raid</h2><p id="raidSub" data-rw="sub"></p></div><div class="mascot" style="--glow:#ff6a4d;--sink:9%" aria-hidden="true"><img src="/art/web/heroes/boss.webp" alt="" width="300" height="400" loading="lazy"></div></div>
     <div id="raidBody" data-rw="body"></div>
-  </section>
+  </section></template>
 
   <!-- ALLIANCE VS -->
-  <section class="view" id="v-vs">
+  <template data-lazy><section class="view" id="v-vs">
     <div class="vh"><div><h2 class="vt" data-i18n="vs_h">Alliance VS</h2><p id="vsSub"></p></div><div class="mascot" style="--glow:#b47bff" aria-hidden="true"><img src="/art/web/heroes/gent.webp" alt="" width="292" height="400" loading="lazy"></div></div>
     <div id="vsBody" data-vw="body"></div>
     <input type="file" id="vsFiles" accept="image/*" multiple hidden>
     <input type="file" id="rosterFiles" accept="image/*" multiple hidden>
-  </section>
+  </section></template>
 
   <!-- NEWS -->
-  <section class="view" id="v-news">
+  <template data-lazy><section class="view" id="v-news">
     <div class="vh">
       <div><h2 class="vt" data-i18n="news_h">News and notes</h2><p data-i18n="news_p">Announcements from alliance leaders and useful how-tos.</p></div>
       <div class="mascot" style="--glow:#6fb8ff" aria-hidden="true"><img src="/art/web/heroes/news.webp" alt="" width="279" height="400" loading="lazy"></div>
@@ -3247,14 +3249,54 @@ Next: Velmora</p>
       <div class="panel" id="newsList" data-nw="list"></div>
       <div class="panel" id="guidesBox" data-nw="guides"></div>
     </div>
-  </section>
+  </section></template>
 
-  <section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section>
-  <section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section>
-  <section class="view on" id="v-guides"><div id="guidesBody"><h1>Tiles Survive Reservoir Raid: alliance guide</h1><p>Tiles Survive Reservoir Raid: the buildings and how much water they give, the fight minute by minute, alliance groups, the relocator and rewards.</p></div></section>
-  <section class="view" id="v-calc"><div class="calc-wrap">
+  <template data-lazy><section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section></template>
+  <section class="view on" id="v-guides"><div id="guidesBody"><div style="max-width:820px;margin:0 auto;padding:0 16px 40px"><div>
+<header><span>Alliance &amp; events</span><h1>Tiles Survive Reservoir Raid: alliance guide</h1><div><span>7 min read</span><span>27.11.2026</span></div></header>
+<aside><h2>Key points in 30 seconds</h2><ul><li>The raid lasts 60 minutes. The alliance with more alliance water wins.</li><li>Water comes from a building's first capture and from every minute you hold it. The most valuable building is the Central Reservoir, which opens at 45:00.</li><li>30 players fight, 10 more wait in reserve. Out of troops? Surrender and free up your spot.</li><li>Before the start, buy a scouting jammer, recall your gathering squads and build 5 full squads.</li><li>Spend Reservoir Coins only on special gear tokens.</li></ul></aside>
+<div><article>
+<section id="en-what"><h2>What the reservoir raid is</h2><p>The Reservoir Raid is your alliance against another alliance on a separate map, the Canyon. Both sides capture buildings, and every building produces water. Whoever has more <b>alliance water</b> when time runs out wins.</p><p>The fight lasts 60 minutes, with the timer counting down from 60:00. The key moments:</p><ol><li><span>60:00</span><div><b>Start</b><span>The main roster enters and takes the first buildings.</span></div></li><li><span>57:00</span><div><b>Reserve enters</b><span>Reserve players enter the Canyon.</span></div></li><li><span>45:00</span><div><b>Central Reservoir opens</b><span>The most valuable building on the map. This is where the main fight happens.</span></div></li><li><span>35:00</span><div><b>First water collectors appear</b><span>More keep appearing as the fight goes on.</span></div></li><li><span>00:00</span><div><b>End of the fight</b><span>The alliance with more alliance water wins.</span></div></li></ol><div><span></span><div><b>Alliance water and personal water</b>Every capture gives water to the alliance and to you personally. Only alliance water decides the winner. You'll see your personal water in the stats after the fight.</div></div><div><span></span><div><b>Important</b>Don't leave a building your alliance needs just to farm personal water. Alliance water wins the fight.</div></div></section>
+<section id="en-roster"><h2>Roster: 30 fight, 10 in reserve</h2><p>Up to 40 alliance members can register for the raid: 30 become the main roster and 10 the reserve.</p><figure><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><span><i></i>30 — main roster, fighting at once</span><span><i></i>10 — reserve, waiting their turn</span></div></figure><p>Raid troops are separate: your settlement troops don't go into the fight. How many troops you get depends on your settlement's garrison: its level and capacity.</p><ol><li><span>1</span><span>🪖</span><div><b>Out of troops</b><span>Tap Surrender and leave the fight.</span></div></li><li><span>2</span><span>🔄</span><div><b>A reserve takes your spot</b><span>While you're out, a reserve player joins, so the alliance doesn't lose a fighter.</span></div></li><li><span>3</span><span>⏳</span><div><b>Back in 10 minutes</b><span>You can't return any sooner.</span></div></li></ol></section>
+<section id="en-buildings"><h2>Buildings on the map</h2><p>The map has 11 buildings plus water collectors. Water comes two ways: a big amount for the first capture and a little every minute while the building is yours. Here's how much alliance water each gives per minute:</p><figure><small>Alliance water per minute</small><div><span>Central Reservoir</span><i></i><b>1,800</b></div><div><span>Water Purification Center 1 and 2</span><i></i><b>1,200</b></div><div><span>Plants 1–4</span><i></i><b>600</b></div><div><span>Bonus buildings</span><i></i><b>240</b></div><figcaption>Bonus buildings give little water, but they boost the whole alliance.</figcaption></figure>
+<h3>Water buildings</h3><div>
+<div><h3><span>🏛️</span>Central Reservoir</h3><span>opens at 45:00</span><div><div><small>First capture</small><b>9,000</b><span>personal 4,500</span></div><div><small>Every minute</small><b>1,800</b><span>personal 900</span></div></div><p>The state's largest source of drinking water and the main goal of the fight.</p></div>
+<div><h3><span>💧</span>Water Purification Center 1 and 2</h3><div><div><small>First capture</small><b>6,000</b><span>personal 3,000</span></div><div><small>Every minute</small><b>1,200</b><span>personal 600</span></div></div><p>The best first capture at the start. Hold them until 45:00, then move to the Central Reservoir.</p></div>
+<div><h3><span>🏭</span>Plants 1–4</h3><div><div><small>First capture</small><b>3,000</b><span>personal 1,500</span></div><div><small>Every minute</small><b>600</b><span>personal 300</span></div></div><p>Four identical plants across the map.</p></div>
+</div>
+<p>Four more buildings all give the same small amount of water: <b>1,200</b> for the first capture (personal 600) and <b>240</b> per minute (personal 120). You take them for the bonus, which works for the whole alliance:</p><div>
+<div><h3><span>☀️</span>Solar Power Plant</h3><p><b>50% faster captures.</b> Capture time for your alliance is cut in half.</p></div>
+<div><h3><span>🚁</span>Abandoned Helipad</h3><p><b>Relocator recharges 50% faster.</b></p></div>
+<div><h3><span>⚔️</span>Arms Factory</h3><p><b>+20% troop damage and +20% squad defense.</b></p></div>
+<div><h3><span>🧪</span>Research Complex</h3><p><b>Waves of the infected.</b> Unleash a wave of infected on an enemy building — more below.</p></div>
+</div>
+<div><span></span><div><b>Water collectors</b>Players often call them barrels. The first ones appear at 35:00, and new ones keep appearing during the fight. You hold a collector for a few minutes and draw water from it. The event description doesn't say exactly how much water each one gives.</div></div>
+<h3>Research Complex</h3><p>The Research Complex sends waves of the infected at an enemy building. Each wave is stronger than the last:</p><figure><div><div><i></i><span>10%</span></div><div><i></i><span>20%</span></div><div><i></i><span>30%</span></div><div><i></i><span>40%</span></div><div><i></i><span>50%</span></div></div><figcaption>A wave deals heavy damage: from 10% of the enemy garrison's troops in the first wave to 50% in the fifth.</figcaption></figure><p>For 5 minutes after a wave, enemy troops in that building are weaker: they deal less damage (−10% to −50%) and take more (+10% to +50%). This also grows with each wave. So everyone hits that building right after a wave.</p></section>
+<section id="en-relocator"><h2>Relocator: how to move</h2><p>You move around the Canyon with a relocator. There's a free one, and you can use your own:</p><div><div><span>🆓</span><b>Free — every 3 minutes</b><span>It recharges on its own.</span></div><div><span>🚁</span><b>With the Helipad — twice as often</b><span>If your alliance holds the Abandoned Helipad, it recharges 50% faster.</span></div><div><span>🎒</span><b>Your own relocators — pricier each time</b><span>You can spend relocators collected in the game. The first move in a row costs 1, the second 2, and so on.</span></div></div></section>
+<section id="en-plan"><h2>Battle plan by groups</h2><p>The alliance splits into groups, each with its own route by the minute. Here's a sample plan, the same one the Raid section on Alliance HQ suggests:</p><div>
+<div><b>⚡ Strike group "Hammer"</b><div><span>Opening captures</span><em>→</em><span>Central Reservoir</span><em>→</em><span>Water collectors</span></div><p>First, members spread out to back up other groups' opening captures. Then they clear the approaches to the Central Reservoir while it's being taken. After that, they knock the enemy off collectors and buildings.</p></div>
+<div><b>💧 Purifier 1 → Reservoir</b><div><span>Water Purification Center 1</span><em>→</em><span>Central Reservoir</span></div><p>Hold the center until 45:00, then relocate to the Central Reservoir with the Purifier 2 group and hold it to the end.</p></div>
+<div><b>💧 Purifier 2 → Reservoir → Collectors</b><div><span>Water Purification Center 2</span><em>→</em><span>Central Reservoir</span><em>→</em><span>Water collectors</span></div><p>Hold their center until 45:00, then help secure the Central Reservoir and move on to the collectors.</p></div>
+<div><b>☀️ Solar</b><div><span>Solar Power Plant</span></div><p>Point number one: hold it to the end and never pull the main squad. Extra squads take nearby collectors.</p></div>
+<div><b>⚔️ Plant 1 → Arms Factory</b><div><span>Plant 1</span><em>→</em><span>Arms Factory</span></div><p>Take the plant together — the capture takes 3 minutes. Then relocate to the Arms Factory: the whole alliance needs its bonus until the end.</p></div>
+<div><b>🧪 Plant 2 → Complex</b><div><span>Plant 2</span><em>→</em><span>Research Complex</span><em>→</em><span>Water collectors</span></div><p>After the plant, take the Research Complex and hit one target in waves so the damage stacks. Then move to the collectors.</p></div>
+<div><b>🚁 Helipad → Plant 4</b><div><span>Helipad</span><em>→</em><span>Plant 4</span><em>→</em><span>Water collectors</span></div><p>Half the group holds the Helipad to the end, the other half relocates to Plant 4 and then to the collectors.</p></div>
+<div><b>🛢️ Plant 3 → Collectors</b><div><span>Plant 3</span><em>→</em><span>Water collectors</span></div><p>Hold the plant until 35:00, then everyone goes to the collectors: first squad on one collector, extra squads on the ones next to it.</p></div>
+</div><p>The reserve enters the Canyon at 57:00 and joins its group at its point.</p></section>
+<section id="en-fight"><h2>Fighting: scouting, attacks, settlements</h2><p>Before the raid almost everyone buys a <b>scouting jammer</b> in the shop. With it, your settlement can't be scouted, so the enemy can't see your garrison. Most likely you won't be able to scout theirs either.</p><ol><li><span>1</span><span>🔍</span><div><b>Test the garrison</b><span>Send a weak squad or a single soldier. If the garrison is stronger than your main squad, you lose very few troops.</span></div></li><li><span>2</span><span>⚔️</span><div><b>Attack with your main squad</b><span>Once you know the garrison is weaker than you.</span></div></li><li><span>3</span><span>🔥</span><div><b>Knock out the settlement</b><span>After an attack the settlement burns. If your troops are stronger than the enemy garrison, 6 attacks knock it out.</span></div></li></ol><div><span></span><div><b>Putting out fires</b>Your settlement can be set on fire too. The first time you put it out after an attack is free; each time after that costs 100 gems.</div></div></section>
+<section id="en-ready"><h2>Getting your alliance ready</h2><p>The raid runs on Sundays, and preparation starts on Thursday:</p><ol><li><span>1</span><span>📝</span><div><b>From Thursday, players sign up</b><span>Each player marks in the event whether they're joining the raid or not.</span></div></li><li><span>2</span><span>📋</span><div><b>R4 and R5 set the roster</b><span>Out of those who said yes, 30 go to the main roster and 10 to the reserve.</span></div></li><li><span>3</span><span>🔒</span><div><b>Sign-up closes</b><span>Closer to the weekend you can no longer sign up.</span></div></li><li><span>4</span><span>🗺️</span><div><b>R4 and R5 split everyone into groups</b><span>Based on the final roster, each group gets its own building and route by the minute, and the plan is shared with the alliance.</span></div></li></ol><p>And before the start, every player does three things:</p><div><div><span>🔇</span><b>Buy a scouting jammer</b><span>Then the enemy can't see your garrison.</span></div><div><span>⛏️</span><b>Recall gathering squads</b><span>Call back the squads that are gathering resources.</span></div><div><span>👥</span><b>Build 5 full squads</b><span>From your heroes — these are the squads you fight with.</span></div></div><a href="/en/reservoir-raid/"><span>🛰️</span><div><b>The raid in Alliance HQ</b><span>R4 and R5 mark the main roster and reserve just like in the game, the site splits players into groups, and everyone sees their group and which building to take at which minute.</span></div></a></section>
+<section id="en-rewards"><h2>Rewards: what to spend coins on</h2><p>The raid gives <b>Reservoir Coins</b>, the currency of the Reservoir shop.</p><div><span></span><div><b>Tip</b>Spend Reservoir Coins only on special gear tokens. They level up every hero's weapon, and the coins take a very long time to collect.</div></div></section>
+<section id="en-mistakes"><h2>Common mistakes</h2><ul><li>Not recalling gathering squads before the start</li><li>Not buying a scouting jammer</li><li>Showing up without 5 full squads</li><li>Hitting with your main squad without testing the garrison</li><li>Leaving a key building to farm personal water</li><li>Being late to the Central Reservoir at 45:00</li><li>Sitting there without troops instead of surrendering and freeing a spot</li><li>Spending Reservoir Coins on anything but special gear tokens</li></ul></section>
+<section id="en-final"><h2>Final word</h2><div><p>The reservoir raid isn't won by the strongest alliance, but by the one with the better plan: everyone knows their group, moves to the Central Reservoir on time and doesn't miss the water collectors.</p><p>Sign up from Thursday, get 5 full squads ready and keep your reserve ready.</p></div></section>
+</article><aside><b>Contents</b><div></div></aside></div>
+<nav><span></span><a><small>Next guide</small><b>Alliance: ranks, buffs and order</b></a></nav>
+<section><h2>Read also</h2><div><a href="/en/guides/first-steps/"><span>First steps</span><b>How to start: beginner guide</b><span>5 min</span></a><a><span>Alliance &amp; events</span><b>Alliance Duel: how to score points</b><span>soon</span></a><a><span>Alliance &amp; events</span><b>Alliance: ranks, buffs and order</b><span>soon</span></a></div></section>
+<div></div>
+</div></div></div></section>
+  <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" data-home id="calcBack"></button>
-    <h2 class="vt" data-i18n="calc_h">Hero calculators</h2>
+    <h2 class="vt" data-i18n="calc_h">Tiles Survive hero calculator</h2>
     <div class="calc-mode" role="tablist">
       <button role="tab" id="calcTStars" data-i18n="calc_tab_stars">Stars</button>
       <button role="tab" id="calcTBooks" data-i18n="calc_tab_books">Skills</button>
@@ -3328,13 +3370,13 @@ Next: Velmora</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Add your alliance</button>
     </div>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
-  </div></section>
+  </div></section></template>
 
   <!-- PLAYER PAGE -->
-  <section class="view" id="v-player"><div id="pfBody" class="pf"></div></section>
+  <template data-lazy><section class="view" id="v-player"><div id="pfBody" class="pf"></div></section></template>
 
   <!-- PROFILE -->
-  <section class="view" id="v-profile">
+  <template data-lazy><section class="view" id="v-profile">
     <div class="vh"><div><h2 class="vt" data-i18n="prof_h">Profile</h2><p id="profLead" data-i18n="prof_p">Players use these coordinates to find you when they send buffs.</p></div></div>
     <div class="seg vs-tabs prof-tabs" role="tablist"><button role="tab" data-proftab="data" data-i18n="prof_tab_data">My data</button><button role="tab" data-proftab="set" data-i18n="prof_tab_set">Settings</button></div>
     <div id="pfMine" class="pf"></div>
@@ -3398,10 +3440,10 @@ Next: Velmora</p>
       <div class="hd-pair"><button class="btn ghost sm" type="button" id="hdSpin" data-i18n="hd_spin">Show a turn</button><button class="btn ghost sm" type="button" id="hdReset" data-i18n="hd_reset">Reset</button></div>
     </div>
     </div>
-  </section>
+  </section></template>
 
   <!-- OWNER (service creator) -->
-  <section class="view" id="v-owner">
+  <template data-lazy><section class="view" id="v-owner">
     <!-- one header for every tab: the tab's name, when the numbers were loaded, Refresh and Settings -->
     <div class="vh own-head">
       <div><h2 class="vt" id="ownTitle"></h2><p class="m0" id="ownUpd" aria-live="polite"></p></div>
@@ -3443,10 +3485,10 @@ Next: Velmora</p>
       <div class="stack" style="gap:12px;max-width:720px" id="castList"></div>
       <div class="stack g12" id="castLog"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- HQ (R5 / R4) -->
-  <section class="view" id="v-hq">
+  <template data-lazy><section class="view" id="v-hq">
     <div class="vh"><div><h2 class="vt" data-i18n="hq_h">HQ</h2><p data-i18n="hq_p">Members, ranks, requests, reports and settings. Only R5 and R4 see this.</p></div><div class="mascot float" style="--glow:#ffc83d" aria-hidden="true"><img src="/art/web/heroes/obelisk.webp" alt="" width="213" height="400" loading="lazy"></div></div>
     <!-- HQ is split into tabs by topic; counters show where something is waiting -->
     <div class="seg hq-tabs" role="tablist">
@@ -3583,7 +3625,7 @@ Next: Velmora</p>
         <div class="panel pad stack" id="allyMore"></div>
       </div>
     </div>
-  </section>
+  </section></template>
   <div class="app-foot" id="appFoot" hidden><div class="foot-pair"><button class="btn ghost sm" type="button" data-tab="help"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="help_btn">FAQ</span></button><button class="btn ghost sm" type="button" data-about><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="about_btn">About the service</span></button></div><p class="foot foot-own"><span data-i18n="foot_own">by Vasilev</span> · <a href="mailto:support@shtabsoyuza.ru">support@shtabsoyuza.ru</a></p><details class="foot foot-who"><summary data-i18n="foot_who">About the owner</summary><p data-i18n="foot_who_t">Site owner: Ivan Vasilev, a private person, Moscow, Russia. Email for any letters, including official ones: support@shtabsoyuza.ru</p></details></div>
 </div>
 
@@ -3594,7 +3636,8 @@ Next: Velmora</p>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" data-i18n="undo">Undo</button></div>
 
 
+<script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=945b6b5e99"></script>
+<script src="/app.js?v=49a2e2654a"></script>
 </body>
 </html>

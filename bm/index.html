@@ -18,7 +18,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Штаб союза">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Боевая мощь (БМ) союза в Tiles Survive — таблица и рост | Штаб союза</title>
+<title>Боевая мощь (БМ) в Tiles Survive — таблица и рост | Штаб союза</title>
 <meta name="description" content="Каждый вносит БМ своих отрядов и видит свой рост. У руководства — общая таблица, чтобы знать, кого ставить на событие.">
 <link rel="canonical" href="https://shtabsoyuza.ru/bm/">
 <!-- the two languages of the same page; section_pages.py puts each section's own addresses here -->
@@ -38,7 +38,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/og3.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Боевая мощь (БМ) союза в Tiles Survive — таблица и рост", "url": "https://shtabsoyuza.ru/bm/", "description": "Каждый вносит БМ своих отрядов и видит свой рост. У руководства — общая таблица, чтобы знать, кого ставить на событие.", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "Штаб союза", "url": "https://shtabsoyuza.ru/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Штаб союза", "item": "https://shtabsoyuza.ru/"}, {"@type": "ListItem", "position": 2, "name": "Боевая мощь (БМ) в Tiles Survive", "item": "https://shtabsoyuza.ru/bm/"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Боевая мощь (БМ) в Tiles Survive — таблица и рост", "url": "https://shtabsoyuza.ru/bm/", "description": "Каждый вносит БМ своих отрядов и видит свой рост. У руководства — общая таблица, чтобы знать, кого ставить на событие.", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "Штаб союза", "url": "https://shtabsoyuza.ru/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Штаб союза", "item": "https://shtabsoyuza.ru/"}, {"@type": "ListItem", "position": 2, "name": "Боевая мощь (БМ) в Tiles Survive", "item": "https://shtabsoyuza.ru/bm/"}]}}</script>
 <script>
 // inside a function: a name declared here at the top would clash with a name of the minified app.js (the site once stopped loading over "th")
 (function(){
@@ -845,6 +845,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .cta-band p{color:var(--muted)}
 /* home page tiles: one per section, each opens its demo for a guest */
 .land-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.land-tools-h + .land-tiles{margin-top:0}
 .land-tiles > .tile{grid-column:span 2}.land-tiles > .tile-half{grid-column:span 3}
 .tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;align-items:center;gap:12px 12px;padding:20px;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
 .tile > :not(.ic):not(b):not(.tile-go){grid-column:1/-1}
@@ -2745,11 +2746,11 @@ body.work .panel{box-shadow:none}
     b.hidden = false;
   }, 15000);
   </script>
-  <section class="view" id="v-land">
+  <template data-lazy><section class="view" id="v-land">
     <div class="hero">
       <div class="stack g20">
-        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">Для союзов Tiles Survive</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">Что нового</span></button></div>
-        <h2 class="land-h" data-i18n="land_h">Бафы, БМ и порядок в союзе — <em>в одном штабе</em></h2>
+        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">Бесплатный сервис для союзов</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">Что нового</span></button></div>
+        <h2 class="land-h" data-i18n="land_h">Штаб союза для Tiles Survive: <em>бафы, битва союзов и рейд</em></h2>
         <p class="lead" data-i18n="land_lead">Очередь на бафы, уведомления и план на рейд — в браузере или в Telegram. А R5 и R4 ведут союз с телефона.</p>
         <div class="land-acts">
         <div class="ctas" id="landCtas">
@@ -2768,6 +2769,7 @@ body.work .panel{box-shadow:none}
     </div>
 
     <!-- short tiles: each opens the section's demo for a guest (the big blocks live in #v-demo now) -->
+    <div class="steps-h land-tools-h"><h2 style="font-size:clamp(20px,4vw,28px)" data-i18n="land_tools_h">Инструменты для союза Tiles Survive</h2></div>
     <div class="land-tiles" id="landTiles">
       <button class="panel tile" type="button" data-tab="now"><span class="ic"><img src="/art/web/build.png" alt="" width="40" height="40"></span><b data-i18n="nav_now">Бафы</b><span class="tp" data-i18n="tile_now">Очередь бафов двигается сама — чат читать не нужно.</span><i class="tile-go" aria-hidden="true"></i></button>
       <button class="panel tile" type="button" data-tab="power"><span class="ic"><svg class="t-grass"><use href="#i-shield"/></svg></span><b data-i18n="nav_power">БМ</b><span class="tp" data-i18n="tile_power">БМ отрядов за минуту и ваш рост неделя за неделей.</span><i class="tile-go" aria-hidden="true"></i></button>
@@ -2784,7 +2786,7 @@ body.work .panel{box-shadow:none}
     <section class="spot spot-nt spot-sm">
         <div class="spot-txt">
           <span class="eyebrow" data-i18n="sp3_eye">Telegram · ВКонтакте · браузер</span>
-          <h2 data-i18n="sp3_h">Бот в чате союза и личные уведомления</h2>
+          <h2 data-i18n="sp3_h">Бот для чата союза в Telegram и ВКонтакте</h2>
           <p data-i18n="sp3_p">Telegram, ВК или браузер телефона. Игроку приходит, что подошла его очередь, план рейда и новости, а бот в чате союза сам пишет, чья очередь и итоги битвы.</p>
         </div>
         <div class="spot-demo" aria-hidden="true">
@@ -2803,7 +2805,7 @@ body.work .panel{box-shadow:none}
         </div>
     </section>
 
-    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">Как подключиться</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">Четыре шага, и союз в деле</h2></div>
+    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">Как подключиться</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">Как подключить союз: четыре шага</h2></div>
     <div class="steps">
       <div class="panel step"><span class="num">1</span><div><h3 data-i18n="s1_h">R5 или R4 создаёт союз</h3><p data-i18n="s1_p">Название, тег и штат. Создатель становится R5 и может потом передать роль главе.</p></div></div>
       <div class="panel step"><span class="num">2</span><div><h3 data-i18n="sr_h">Загрузите состав из игры</h3><p data-i18n="sr_p">Несколько скринов списка союза — и Штаб знает всех: видно, кто ещё не зарегистрировался, а в битве союзов — кто не набрал ни очка.</p></div></div>
@@ -2822,12 +2824,12 @@ body.work .panel{box-shadow:none}
     <!-- every section has its own address; deploy.sh publishes a copy of this page at each one -->
     <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">Разделы Штаба</span><a href="/bafy/" data-tab="now" data-i18n="seo_bafy">Бафы</a><a href="/ochered/" data-tab="queue" data-i18n="seo_queue">Очередь бафов</a><a href="/bm/" data-tab="power" data-i18n="seo_bm">Боевая мощь (БМ)</a><a href="/rejd/" data-tab="raid" data-i18n="seo_rejd">Рейд на резервуар</a><a href="/vs/" data-tab="vs" data-i18n="seo_vs">Битва союзов (VS)</a><a href="/novosti/" data-tab="news" data-i18n="seo_news">Новости союза</a><a href="/shtab/" data-tab="hq" data-i18n="seo_hq">Штаб для R4 и R5</a><a href="/kalkulyator/" data-tab="calc" data-i18n="seo_calc">Калькулятор героев</a><a href="/karta/" data-tab="map" data-i18n="seo_map">Карта штата</a><a href="/gaidy/" data-tab="guides" data-i18n="seo_guides">Гайды по игре</a><a href="/pomoshch/" data-tab="help" data-i18n="seo_help">Вопросы и ответы</a></nav>
     <p class="foot" data-i18n="foot">Штаб союза — фанатский сервис, не связан с разработчиками Tiles Survive.</p>
-  </section>
+  </section></template>
 
   <!-- DEMO: a guest's look at a section; the home page's big blocks moved here, live made-up data comes page by page -->
   <section class="view on" id="v-demo">
     <div class="vh"><div><span class="eyebrow" data-i18n="demo_eye">Знакомство с разделом</span><h1 class="vt" id="demoH">Боевая мощь (БМ) в Tiles Survive</h1><p id="demoP" hidden>Каждый вносит БМ своих отрядов и видит свой рост. У руководства — общая таблица, чтобы знать, кого ставить на событие.</p></div></div>
-    <div class="demo-part" data-demo="now" hidden>
+    <template data-lazy><div class="demo-part" data-demo="now" hidden>
       <section class="spot solo">
         <div class="spot-txt">
           <h2 data-i18n="sp1_h">Очередь бафов, которая двигается сама</h2>
@@ -2850,8 +2852,8 @@ body.work .panel{box-shadow:none}
         <div data-i18n="how2"><b>Норма считается сама</b>По числу дней в таймере. После нормы на таймере остаётся около 2,5 дня.</div>
         <div data-i18n="how3"><b>Свой баф раз в 2 дня</b>Отметить чаще нельзя. Получатель видит, кто отметился, и может сообщить, если баф не пришёл.</div>
       </div>
-    </div>
-    <div class="demo-part" data-demo="queue" hidden>
+    </div></template>
+    <template data-lazy><div class="demo-part" data-demo="queue" hidden>
       <section class="spot solo">
         <div class="spot-txt">
           <h2 data-i18n="dq_h">Вся очередь на одной странице<br>и всё, что с ней делают R4 и R5</h2>
@@ -2881,7 +2883,7 @@ body.work .panel{box-shadow:none}
       </div>
       <details class="panel coords-help demo-fold"><summary><svg aria-hidden="true"><use href="#i-note"/></svg><span data-i18n="demo_feats">Что ещё умеет раздел</span></summary><ul class="spot-pts"><li data-i18n="dq_l1"><b>Стройка, исследование, архив</b> — две очереди и все закрытые записи; в архиве у каждой записи видно, кто кидал бафы</li><li data-i18n="dq_l2"><b>Оценка дней</b> — пока игрок ждёт, сервис сам считает, сколько у него осталось: время идёт, а каждый полученный и отданный баф срезает таймер</li><li data-i18n="dq_l3"><b>Ждут проверки</b> — кто получил лимит бафов за заход, но не всю норму, или у кого к его очереди по оценке осталось меньше дня. Игрок вписывает, сколько осталось на самом деле: дней не меньше минимума союза — сайт вернёт его в очередь с новой нормой (после лимита — в конец, после «меньше дня» — вторым), меньше минимума — закроет запись. То же может сделать R4</li><li data-i18n="dq_l4"><b>Правка очереди</b> — R4/R5 меняют дни, двигают игроков вверх и вниз, исправляют координаты, убирают и добавляют вручную, например из таблицы прошлого сезона</li><li data-i18n="dq_l5"><b>Заморозка между сезонами</b> — очередь и запись на паузе, пока R4 её наполняют; запуск — одной кнопкой</li><li data-i18n="dq_l6"><b>Правила союза</b> — лимит бафов за заход для 5, 10 и 15% и минимум дней для записи R4 и R5 задают в Штабе</li></ul></details>
       <div class="demo-next"><span class="eyebrow" data-i18n="demo_next_l">Дальше</span><button class="btn ghost" type="button" data-tab="power"><span data-i18n="nav_power">БМ</span><b aria-hidden="true">→</b></button></div>
-    </div>
+    </div></template>
     <div class="demo-part" data-demo="power">
       <section class="spot solo">
         <div class="spot-txt">
@@ -2919,7 +2921,7 @@ body.work .panel{box-shadow:none}
       <details class="panel coords-help demo-fold"><summary><svg aria-hidden="true"><use href="#i-note"/></svg><span data-i18n="demo_feats">Что ещё умеет раздел</span></summary><ul class="spot-pts"><li data-i18n="dp_l1"><b>Мой БМ</b>: пять полей по отрядам, итог считается сразу. Недописанные цифры не пропадут, если закрыть вкладку или переключиться в игру</li><li data-i18n="dp_l2"><b>Сводка сверху</b>: общий БМ союза и его рост за неделю, сколько игроков обновились за 7 дней и ваше место в союзе</li><li data-i18n="dp_l3"><b>Таблица</b>: каждый отряд, итог, прирост за неделю и маленький график роста. Сортировка по любому столбцу, поиск по нику, фильтры «Давно не обновляли» и «Не вносили»</li><li data-i18n="dp_l4"><b>Карточка игрока</b>: нажмите на строку, и откроется график роста по датам, отряды и метка «Растёт», «Быстро растёт» или «Без роста» за последние недели. История БМ привязана к ID из игры и переходит с игроком в новый союз</li><li data-i18n="dp_l5"><span class="r45">R4/R5</span><b>Правка чужого БМ</b> в карточке игрока и <b>«Ещё не в Штабе»</b>: отряды игроков из состава игры, которые пока не зарегистрировались. По 1-му отряду сервис раскладывает группы на рейд</li></ul></details>
       <div class="demo-next"><span class="eyebrow" data-i18n="demo_next_l">Дальше</span><button class="btn ghost" type="button" data-tab="raid"><span data-i18n="nav_raid">Рейд</span><b aria-hidden="true">→</b></button></div>
     </div>
-    <div class="demo-part" data-demo="raid" hidden>
+    <template data-lazy><div class="demo-part" data-demo="raid" hidden>
       <section class="spot solo">
         <div class="spot-txt">
           <h2 data-i18n="dr_h">Состав, группы и маршрут по минутам<br>в одном плане на рейд</h2>
@@ -2941,8 +2943,8 @@ body.work .panel{box-shadow:none}
       </div>
       <details class="panel coords-help demo-fold"><summary><svg aria-hidden="true"><use href="#i-note"/></svg><span data-i18n="demo_feats">Что ещё умеет раздел</span></summary><ul class="spot-pts"><li data-i18n="dr_l1"><b>Мой план</b>: ваша группа и её лидер, вход в начале или из резерва позже, кто идёт с вами и маршрут по минутам: во сколько и какое здание брать</li><li data-i18n="dr_l2"><b>Вся раскладка</b> под вашим планом: кто в какой группе и кто стоит на замене. Вкладка <b>«История рейдов»</b>: с кем бились, победа или поражение и как стояли группы</li><li data-i18n="dr_l3"><span class="r45">R4/R5</span><b>Шаг «Пул»</b>: у каждого игрока кнопки «Основа», «Резерв» и «Нет» и заметка, поиск по нику и фильтры. Кнопка «Сообщить составу» заранее пишет каждому в бота, где он стоит</li><li data-i18n="dr_l4"><span class="r45">R4/R5</span><b>Шаг «Группы»</b>: «Разложить автоматически», своя группа под любое здание, перенос игрока нажатием на ник, лидер группы, вход из резерва и замены. На компьютере игроков можно перетаскивать мышкой</li><li data-i18n="dr_l5"><span class="r45">R4/R5</span><b>Шаг «План»</b>: свой маршрут каждой группе по времени и зданиям, текст к каждому этапу и указания группе</li><li data-i18n="dr_l6"><span class="r45">R4/R5</span><b>Публикация</b>: каждый игрок получает свой план в Telegram или ВК, а чат союза — всю раскладку. После правок план можно разослать ещё раз, и напишут только тем, чьё место изменилось</li></ul></details>
       <div class="demo-next"><span class="eyebrow" data-i18n="demo_next_l">Дальше</span><button class="btn ghost" type="button" data-tab="vs"><span data-i18n="nav_vs">VS</span><b aria-hidden="true">→</b></button></div>
-    </div>
-    <div class="demo-part" data-demo="vs" hidden>
+    </div></template>
+    <template data-lazy><div class="demo-part" data-demo="vs" hidden>
       <section class="spot solo spot-vs">
         <div class="spot-txt">
           <h2 data-i18n="dv_h">Очки каждого игрока за каждый день битвы<br>прямо со скринов рейтинга</h2>
@@ -2964,8 +2966,8 @@ body.work .panel{box-shadow:none}
       </div>
       <details class="panel coords-help demo-fold"><summary><svg aria-hidden="true"><use href="#i-note"/></svg><span data-i18n="demo_feats">Что ещё умеет раздел</span></summary><ul class="spot-pts"><li data-i18n="dv_l1"><b>Счёт недели</b>: победа в дне даёт союзу от 1 до 4 очков, всего их 13, для победы нужно 7. Итог каждого дня отмечают R4</li><li data-i18n="dv_l2"><b>Таблица очков</b>: каждый игрок по дням и за неделю, сортировка по любому дню и сравнение с прошлой неделей. Нажмите на ник — откроется история игрока за все недели</li><li data-i18n="dv_l3"><b>Кто отстаёт — видно сразу</b>: свой цвет у нуля, у результата меньше 5M (не все награды дня) и у результата ниже нормы союза. В таблице есть и те, кто вообще не попал в рейтинг</li><li data-i18n="dv_l4"><span class="r45">R4/R5</span><b>Скрины, проверка, сохранение</b>: сомнительные ники отмечены, пропущенные места и непрочитанные строки видны сразу. Выбранного вручную игрока сервис в следующий раз узнаёт сам</li><li data-i18n="dv_l5"><span class="r45">R4/R5</span><b>Предварительно и окончательно</b>: пока день открыт, скрины можно загружать заново. День под замком больше не меняется и идёт в статистику</li><li data-i18n="dv_l6"><span class="r45">R4/R5</span><b>Кто ничего не принёс за неделю</b> и <b>склейка ников</b>: если скрины прочитали ник по-разному, результаты собираются под одним именем. В Штабе — метки «кто отстаёт» за неделю, три недели или всё время</li></ul></details>
       <div class="demo-next"><span class="eyebrow" data-i18n="demo_next_l">Дальше</span><button class="btn ghost" type="button" data-tab="news"><span data-i18n="nav_news">Новости</span><b aria-hidden="true">→</b></button></div>
-    </div>
-    <div class="demo-part" data-demo="news" hidden>
+    </div></template>
+    <template data-lazy><div class="demo-part" data-demo="news" hidden>
       <section class="spot solo">
         <div class="spot-txt">
           <h2 data-i18n="dw_h">Объявления руководства и памятка союза<br>в одном месте, а не в сотне сообщений чата</h2>
@@ -3001,8 +3003,8 @@ body.work .panel{box-shadow:none}
       </div>
       <details class="panel coords-help demo-fold"><summary><svg aria-hidden="true"><use href="#i-note"/></svg><span data-i18n="demo_feats">Что ещё умеет раздел</span></summary><ul class="spot-pts"><li data-i18n="dw_l1"><b>Лента новостей</b>: свежие сверху, закреплённая всегда первой, у каждой видно, кто и когда её написал</li><li data-i18n="dw_l2"><b>Памятка союза</b>: правила и инструкции, каждая раскрывается нажатием, длинная показывается начало и кнопка «Показать полностью». Тут же кнопка калькуляторов героев</li><li data-i18n="dw_l3"><b>На языке читателя</b>: если игрок открыл сайт на английском, новости и памятка показываются ему в переводе, и наоборот. Оригинал можно открыть одним нажатием</li><li data-i18n="dw_l4"><span class="r45">R4/R5</span><b>Новость</b>: заголовок и текст, «Закрепить» и «Отправить уведомление игрокам» в приложение, Telegram и ВК. У готовой новости кнопки «Изменить», «Закрепить» и «Удалить», а «Отправить ещё раз» шлёт её игрокам или ботом в чат союза</li><li data-i18n="dw_l5"><span class="r45">R4/R5</span><b>Памятка</b>: добавить пункт, исправить его, поставить выше или ниже, удалить. Длина текста не ограничена</li></ul></details>
       <div class="demo-next"><span class="eyebrow" data-i18n="demo_next_l">Дальше</span><button class="btn ghost" type="button" data-tab="hq"><span data-i18n="nav_hq">Штаб</span><b aria-hidden="true">→</b></button></div>
-    </div>
-    <div class="demo-part" data-demo="hq" hidden>
+    </div></template>
+    <template data-lazy><div class="demo-part" data-demo="hq" hidden>
       <section class="spot solo">
         <div class="spot-txt">
           <h2 data-i18n="dh_h">Пульт руководства союзом:<br>всё на одной странице</h2>
@@ -3110,7 +3112,7 @@ body.work .panel{box-shadow:none}
         </div>
       </div>
       </div>
-    </div>
+    </div></template>
     <div class="panel cta-band">
       <div><h2 style="font-size:clamp(19px,3.6vw,24px)" data-i18n="demo_cta_h">Попробуйте в своём союзе</h2><p data-i18n="demo_cta_p">Бесплатно, подключение за пару минут.</p></div>
       <div class="ctas demo-ctas"><button class="btn bolt" data-goauth="create"><svg><use href="#i-add"/></svg><span data-i18n="land_cta_create">Подключить свой союз</span></button><button class="btn ghost" data-goauth="invite" data-i18n="land_cta_invite">У меня есть приглашение</button></div>
@@ -3118,15 +3120,15 @@ body.work .panel{box-shadow:none}
   </section>
 
   <!-- AUTH -->
-  <section class="view" id="v-auth">
+  <template data-lazy><section class="view" id="v-auth">
     <div class="auth">
       <img class="isl" src="/art/web/island.png" alt="" width="840" height="470">
       <div class="panel" id="authCard"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- NOW -->
-  <section class="view" id="v-now">
+  <template data-lazy><section class="view" id="v-now">
     <div class="vh"><div><h2 class="vt" data-i18n="now_h">Кому кидаем сейчас</h2><p data-i18n="now_p">Найдите поселение по координатам, киньте баф в игре и отметьте здесь.</p></div></div>
     <div class="pinslot"></div>
     <div id="evNow"></div>
@@ -3138,10 +3140,10 @@ body.work .panel{box-shadow:none}
       <div data-i18n="how2"><b>Норма считается сама</b>По числу дней в таймере. После нормы на таймере остаётся около 2,5 дня.</div>
       <div data-i18n="how3"><b>Свой баф раз в 2 дня</b>Отметить чаще нельзя. Получатель видит, кто отметился, и может сообщить, если баф не пришёл.</div>
     </div>
-  </section>
+  </section></template>
 
   <!-- QUEUE -->
-  <section class="view" id="v-queue">
+  <template data-lazy><section class="view" id="v-queue">
     <div class="vh">
       <div><h2 class="vt" data-i18n="q_h">Очередь</h2></div>
     </div>
@@ -3153,10 +3155,10 @@ body.work .panel{box-shadow:none}
     <div class="panel pad qcheck" id="qCheck" data-qw="check" hidden></div>
     <div class="panel qwrap" id="qwrap" data-qw="list"></div>
     <p class="qfoot" id="qsum" data-qw="sum"></p>
-  </section>
+  </section></template>
 
   <!-- JOIN -->
-  <section class="view" id="v-join">
+  <template data-lazy><section class="view" id="v-join">
     <div class="vh"><div><h2 class="vt" data-i18n="join_h">Записаться на бафы</h2><p data-i18n="join_p">Ник и координаты берутся из профиля. Проверьте, что они актуальны.</p></div></div>
     <div class="formgrid">
       <form class="panel pad stack g20" id="joinForm" novalidate>
@@ -3183,10 +3185,10 @@ body.work .panel{box-shadow:none}
         <div class="stack g12" id="myEntries"></div>
       </aside>
     </div>
-  </section>
+  </section></template>
 
   <!-- POWER -->
-  <section class="view" id="v-power">
+  <template data-lazy><section class="view" id="v-power">
     <div class="vh"><div><h2 class="vt" data-i18n="pw_h">Боевая мощь союза</h2><p data-i18n="pw_p">БМ в миллионах. Обновляйте 1–2 раза в неделю, таблица видна всему союзу.</p></div><div class="mascot" style="--glow:#3fe39a;--mw:150px;--sink:10%" aria-hidden="true"><img src="/art/web/heroes/brute.webp" alt="" width="460" height="413" loading="lazy"></div></div>
     <div class="pinslot"></div>
     <div class="stats" id="pwStats" data-pw="stats"></div>
@@ -3210,24 +3212,24 @@ body.work .panel{box-shadow:none}
     </div>
     <div class="panel pw-seed" id="pwSeed" data-pw="seed" hidden></div>
     <p class="hint" id="pwDemoNote" style="margin-top:16px" data-i18n="pw_demo_note">Демо: цифры БМ взяты из вашей таблицы, история роста и даты обновлений придуманы для графиков.</p>
-  </section>
+  </section></template>
 
   <!-- RAID -->
-  <section class="view" id="v-raid">
+  <template data-lazy><section class="view" id="v-raid">
     <div class="vh"><div><h2 class="vt" data-i18n="raid_h">Рейд на резервуар</h2><p id="raidSub" data-rw="sub"></p></div><div class="mascot" style="--glow:#ff6a4d;--sink:9%" aria-hidden="true"><img src="/art/web/heroes/boss.webp" alt="" width="300" height="400" loading="lazy"></div></div>
     <div id="raidBody" data-rw="body"></div>
-  </section>
+  </section></template>
 
   <!-- ALLIANCE VS -->
-  <section class="view" id="v-vs">
+  <template data-lazy><section class="view" id="v-vs">
     <div class="vh"><div><h2 class="vt" data-i18n="vs_h">Битва союзов</h2><p id="vsSub"></p></div><div class="mascot" style="--glow:#b47bff" aria-hidden="true"><img src="/art/web/heroes/gent.webp" alt="" width="292" height="400" loading="lazy"></div></div>
     <div id="vsBody" data-vw="body"></div>
     <input type="file" id="vsFiles" accept="image/*" multiple hidden>
     <input type="file" id="rosterFiles" accept="image/*" multiple hidden>
-  </section>
+  </section></template>
 
   <!-- NEWS -->
-  <section class="view" id="v-news">
+  <template data-lazy><section class="view" id="v-news">
     <div class="vh">
       <div><h2 class="vt" data-i18n="news_h">Новости и памятка</h2><p data-i18n="news_p">Объявления руководства союза и полезные инструкции.</p></div>
       <div class="mascot" style="--glow:#6fb8ff" aria-hidden="true"><img src="/art/web/heroes/news.webp" alt="" width="279" height="400" loading="lazy"></div>
@@ -3247,14 +3249,14 @@ body.work .panel{box-shadow:none}
       <div class="panel" id="newsList" data-nw="list"></div>
       <div class="panel" id="guidesBox" data-nw="guides"></div>
     </div>
-  </section>
+  </section></template>
 
-  <section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section>
-  <section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section>
-  <section class="view" id="v-guides"><div id="guidesBody"></div></section>
-  <section class="view" id="v-calc"><div class="calc-wrap">
+  <template data-lazy><section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-guides"><div id="guidesBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" data-home id="calcBack"></button>
-    <h2 class="vt" data-i18n="calc_h">Калькуляторы героев</h2>
+    <h2 class="vt" data-i18n="calc_h">Калькулятор героев Tiles Survive</h2>
     <div class="calc-mode" role="tablist">
       <button role="tab" id="calcTStars" data-i18n="calc_tab_stars">Звёзды</button>
       <button role="tab" id="calcTBooks" data-i18n="calc_tab_books">Навыки</button>
@@ -3328,13 +3330,13 @@ body.work .panel{box-shadow:none}
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Подключить свой союз</button>
     </div>
     <p class="hint m0" data-i18n="calc_note">Данные версии игры 2.6.200. Перед большими тратами сверяйте цену в игре.</p>
-  </div></section>
+  </div></section></template>
 
   <!-- PLAYER PAGE -->
-  <section class="view" id="v-player"><div id="pfBody" class="pf"></div></section>
+  <template data-lazy><section class="view" id="v-player"><div id="pfBody" class="pf"></div></section></template>
 
   <!-- PROFILE -->
-  <section class="view" id="v-profile">
+  <template data-lazy><section class="view" id="v-profile">
     <div class="vh"><div><h2 class="vt" data-i18n="prof_h">Профиль</h2><p id="profLead" data-i18n="prof_p">По этим координатам вас ищут, когда кидают бафы.</p></div></div>
     <div class="seg vs-tabs prof-tabs" role="tablist"><button role="tab" data-proftab="data" data-i18n="prof_tab_data">Мои данные</button><button role="tab" data-proftab="set" data-i18n="prof_tab_set">Настройки</button></div>
     <div id="pfMine" class="pf"></div>
@@ -3398,10 +3400,10 @@ body.work .panel{box-shadow:none}
       <div class="hd-pair"><button class="btn ghost sm" type="button" id="hdSpin" data-i18n="hd_spin">Показать оборот</button><button class="btn ghost sm" type="button" id="hdReset" data-i18n="hd_reset">Вернуть как было</button></div>
     </div>
     </div>
-  </section>
+  </section></template>
 
   <!-- OWNER (service creator) -->
-  <section class="view" id="v-owner">
+  <template data-lazy><section class="view" id="v-owner">
     <!-- one header for every tab: the tab's name, when the numbers were loaded, Refresh and Settings -->
     <div class="vh own-head">
       <div><h2 class="vt" id="ownTitle"></h2><p class="m0" id="ownUpd" aria-live="polite"></p></div>
@@ -3443,10 +3445,10 @@ body.work .panel{box-shadow:none}
       <div class="stack" style="gap:12px;max-width:720px" id="castList"></div>
       <div class="stack g12" id="castLog"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- HQ (R5 / R4) -->
-  <section class="view" id="v-hq">
+  <template data-lazy><section class="view" id="v-hq">
     <div class="vh"><div><h2 class="vt" data-i18n="hq_h">Штаб</h2><p data-i18n="hq_p">Участники, ранги, заявки, жалобы и настройки. Видят только R5 и R4.</p></div><div class="mascot float" style="--glow:#ffc83d" aria-hidden="true"><img src="/art/web/heroes/obelisk.webp" alt="" width="213" height="400" loading="lazy"></div></div>
     <!-- HQ is split into tabs by topic; counters show where something is waiting -->
     <div class="seg hq-tabs" role="tablist">
@@ -3583,7 +3585,7 @@ body.work .panel{box-shadow:none}
         <div class="panel pad stack" id="allyMore"></div>
       </div>
     </div>
-  </section>
+  </section></template>
   <div class="app-foot" id="appFoot" hidden><div class="foot-pair"><button class="btn ghost sm" type="button" data-tab="help"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="help_btn">Вопросы и ответы</span></button><button class="btn ghost sm" type="button" data-about><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="about_btn">О сервисе</span></button></div><p class="foot foot-own"><span data-i18n="foot_own">by Vasilev</span> · <a href="mailto:support@shtabsoyuza.ru">support@shtabsoyuza.ru</a></p><details class="foot foot-who"><summary data-i18n="foot_who">О владельце</summary><p data-i18n="foot_who_t">Владелец сайта — Васильев Иван Андреевич, частное лицо, Москва. Почта для писем, в том числе официальных: support@shtabsoyuza.ru</p></details></div>
 </div>
 
@@ -3594,7 +3596,8 @@ body.work .panel{box-shadow:none}
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" data-i18n="undo">Отменить</button></div>
 
 
+<script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=945b6b5e99"></script>
+<script src="/app.js?v=49a2e2654a"></script>
 </body>
 </html>

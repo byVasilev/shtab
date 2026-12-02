@@ -18,8 +18,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Штаб союза">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Помощь — как пользоваться Штабом союза | Штаб союза</title>
-<meta name="description" content="Короткие ответы на частые вопросы о Штабе союза: как подключить союз, встать в очередь на бафы, загрузить скрины VS, собрать рейд и включить уведомления в Telegram и ВК.">
+<title>Помощь: вопросы и ответы о сервисе | Штаб союза</title>
+<meta name="description" content="Ответы на частые вопросы о Штабе союза: как подключить союз, встать в очередь на бафы, загрузить скрины VS и включить уведомления.">
 <link rel="canonical" href="https://shtabsoyuza.ru/pomoshch/">
 <!-- the two languages of the same page; section_pages.py puts each section's own addresses here -->
 <link rel="alternate" hreflang="ru" href="https://shtabsoyuza.ru/pomoshch/">
@@ -30,7 +30,7 @@
 <meta property="og:site_name" content="Штаб союза">
 <meta property="og:url" content="https://shtabsoyuza.ru/pomoshch/">
 <meta property="og:title" content="Помощь по Штабу союза">
-<meta property="og:description" content="Короткие ответы на частые вопросы о Штабе союза: как подключить союз, встать в очередь на бафы, загрузить скрины VS, собрать рейд и включить уведомления в Telegram и ВК.">
+<meta property="og:description" content="Ответы на частые вопросы о Штабе союза: как подключить союз, встать в очередь на бафы, загрузить скрины VS и включить уведомления.">
 <meta property="og:image" content="https://shtabsoyuza.ru/art/web/og3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,7 +38,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/og3.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Помощь — как пользоваться Штабом союза", "url": "https://shtabsoyuza.ru/pomoshch/", "description": "Короткие ответы на частые вопросы о Штабе союза: как подключить союз, встать в очередь на бафы, загрузить скрины VS, собрать рейд и включить уведомления в Telegram и ВК.", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "Штаб союза", "url": "https://shtabsoyuza.ru/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Штаб союза", "item": "https://shtabsoyuza.ru/"}, {"@type": "ListItem", "position": 2, "name": "Помощь по Штабу союза", "item": "https://shtabsoyuza.ru/pomoshch/"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Помощь: вопросы и ответы о сервисе", "url": "https://shtabsoyuza.ru/pomoshch/", "description": "Ответы на частые вопросы о Штабе союза: как подключить союз, встать в очередь на бафы, загрузить скрины VS и включить уведомления.", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "Штаб союза", "url": "https://shtabsoyuza.ru/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Штаб союза", "item": "https://shtabsoyuza.ru/"}, {"@type": "ListItem", "position": 2, "name": "Помощь по Штабу союза", "item": "https://shtabsoyuza.ru/pomoshch/"}]}}</script>
 <script>
 // inside a function: a name declared here at the top would clash with a name of the minified app.js (the site once stopped loading over "th")
 (function(){
@@ -845,6 +845,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .cta-band p{color:var(--muted)}
 /* home page tiles: one per section, each opens its demo for a guest */
 .land-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.land-tools-h + .land-tiles{margin-top:0}
 .land-tiles > .tile{grid-column:span 2}.land-tiles > .tile-half{grid-column:span 3}
 .tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;align-items:center;gap:12px 12px;padding:20px;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
 .tile > :not(.ic):not(b):not(.tile-go){grid-column:1/-1}
@@ -2745,11 +2746,11 @@ body.work .panel{box-shadow:none}
     b.hidden = false;
   }, 15000);
   </script>
-  <section class="view" id="v-land">
+  <template data-lazy><section class="view" id="v-land">
     <div class="hero">
       <div class="stack g20">
-        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">Для союзов Tiles Survive</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">Что нового</span></button></div>
-        <h2 class="land-h" data-i18n="land_h">Бафы, БМ и порядок в союзе — <em>в одном штабе</em></h2>
+        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">Бесплатный сервис для союзов</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">Что нового</span></button></div>
+        <h2 class="land-h" data-i18n="land_h">Штаб союза для Tiles Survive: <em>бафы, битва союзов и рейд</em></h2>
         <p class="lead" data-i18n="land_lead">Очередь на бафы, уведомления и план на рейд — в браузере или в Telegram. А R5 и R4 ведут союз с телефона.</p>
         <div class="land-acts">
         <div class="ctas" id="landCtas">
@@ -2768,6 +2769,7 @@ body.work .panel{box-shadow:none}
     </div>
 
     <!-- short tiles: each opens the section's demo for a guest (the big blocks live in #v-demo now) -->
+    <div class="steps-h land-tools-h"><h2 style="font-size:clamp(20px,4vw,28px)" data-i18n="land_tools_h">Инструменты для союза Tiles Survive</h2></div>
     <div class="land-tiles" id="landTiles">
       <button class="panel tile" type="button" data-tab="now"><span class="ic"><img src="/art/web/build.png" alt="" width="40" height="40"></span><b data-i18n="nav_now">Бафы</b><span class="tp" data-i18n="tile_now">Очередь бафов двигается сама — чат читать не нужно.</span><i class="tile-go" aria-hidden="true"></i></button>
       <button class="panel tile" type="button" data-tab="power"><span class="ic"><svg class="t-grass"><use href="#i-shield"/></svg></span><b data-i18n="nav_power">БМ</b><span class="tp" data-i18n="tile_power">БМ отрядов за минуту и ваш рост неделя за неделей.</span><i class="tile-go" aria-hidden="true"></i></button>
@@ -2784,7 +2786,7 @@ body.work .panel{box-shadow:none}
     <section class="spot spot-nt spot-sm">
         <div class="spot-txt">
           <span class="eyebrow" data-i18n="sp3_eye">Telegram · ВКонтакте · браузер</span>
-          <h2 data-i18n="sp3_h">Бот в чате союза и личные уведомления</h2>
+          <h2 data-i18n="sp3_h">Бот для чата союза в Telegram и ВКонтакте</h2>
           <p data-i18n="sp3_p">Telegram, ВК или браузер телефона. Игроку приходит, что подошла его очередь, план рейда и новости, а бот в чате союза сам пишет, чья очередь и итоги битвы.</p>
         </div>
         <div class="spot-demo" aria-hidden="true">
@@ -2803,7 +2805,7 @@ body.work .panel{box-shadow:none}
         </div>
     </section>
 
-    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">Как подключиться</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">Четыре шага, и союз в деле</h2></div>
+    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">Как подключиться</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">Как подключить союз: четыре шага</h2></div>
     <div class="steps">
       <div class="panel step"><span class="num">1</span><div><h3 data-i18n="s1_h">R5 или R4 создаёт союз</h3><p data-i18n="s1_p">Название, тег и штат. Создатель становится R5 и может потом передать роль главе.</p></div></div>
       <div class="panel step"><span class="num">2</span><div><h3 data-i18n="sr_h">Загрузите состав из игры</h3><p data-i18n="sr_p">Несколько скринов списка союза — и Штаб знает всех: видно, кто ещё не зарегистрировался, а в битве союзов — кто не набрал ни очка.</p></div></div>
@@ -2822,10 +2824,10 @@ body.work .panel{box-shadow:none}
     <!-- every section has its own address; deploy.sh publishes a copy of this page at each one -->
     <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">Разделы Штаба</span><a href="/bafy/" data-tab="now" data-i18n="seo_bafy">Бафы</a><a href="/ochered/" data-tab="queue" data-i18n="seo_queue">Очередь бафов</a><a href="/bm/" data-tab="power" data-i18n="seo_bm">Боевая мощь (БМ)</a><a href="/rejd/" data-tab="raid" data-i18n="seo_rejd">Рейд на резервуар</a><a href="/vs/" data-tab="vs" data-i18n="seo_vs">Битва союзов (VS)</a><a href="/novosti/" data-tab="news" data-i18n="seo_news">Новости союза</a><a href="/shtab/" data-tab="hq" data-i18n="seo_hq">Штаб для R4 и R5</a><a href="/kalkulyator/" data-tab="calc" data-i18n="seo_calc">Калькулятор героев</a><a href="/karta/" data-tab="map" data-i18n="seo_map">Карта штата</a><a href="/gaidy/" data-tab="guides" data-i18n="seo_guides">Гайды по игре</a><a href="/pomoshch/" data-tab="help" data-i18n="seo_help">Вопросы и ответы</a></nav>
     <p class="foot" data-i18n="foot">Штаб союза — фанатский сервис, не связан с разработчиками Tiles Survive.</p>
-  </section>
+  </section></template>
 
   <!-- DEMO: a guest's look at a section; the home page's big blocks moved here, live made-up data comes page by page -->
-  <section class="view" id="v-demo">
+  <template data-lazy><section class="view" id="v-demo">
     <div class="vh"><div><span class="eyebrow" data-i18n="demo_eye">Знакомство с разделом</span><h2 class="vt" id="demoH"></h2><p id="demoP"></p></div></div>
     <div class="demo-part" data-demo="now" hidden>
       <section class="spot solo">
@@ -3115,18 +3117,18 @@ body.work .panel{box-shadow:none}
       <div><h2 style="font-size:clamp(19px,3.6vw,24px)" data-i18n="demo_cta_h">Попробуйте в своём союзе</h2><p data-i18n="demo_cta_p">Бесплатно, подключение за пару минут.</p></div>
       <div class="ctas demo-ctas"><button class="btn bolt" data-goauth="create"><svg><use href="#i-add"/></svg><span data-i18n="land_cta_create">Подключить свой союз</span></button><button class="btn ghost" data-goauth="invite" data-i18n="land_cta_invite">У меня есть приглашение</button></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- AUTH -->
-  <section class="view" id="v-auth">
+  <template data-lazy><section class="view" id="v-auth">
     <div class="auth">
       <img class="isl" src="/art/web/island.png" alt="" width="840" height="470">
       <div class="panel" id="authCard"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- NOW -->
-  <section class="view" id="v-now">
+  <template data-lazy><section class="view" id="v-now">
     <div class="vh"><div><h2 class="vt" data-i18n="now_h">Кому кидаем сейчас</h2><p data-i18n="now_p">Найдите поселение по координатам, киньте баф в игре и отметьте здесь.</p></div></div>
     <div class="pinslot"></div>
     <div id="evNow"></div>
@@ -3138,10 +3140,10 @@ body.work .panel{box-shadow:none}
       <div data-i18n="how2"><b>Норма считается сама</b>По числу дней в таймере. После нормы на таймере остаётся около 2,5 дня.</div>
       <div data-i18n="how3"><b>Свой баф раз в 2 дня</b>Отметить чаще нельзя. Получатель видит, кто отметился, и может сообщить, если баф не пришёл.</div>
     </div>
-  </section>
+  </section></template>
 
   <!-- QUEUE -->
-  <section class="view" id="v-queue">
+  <template data-lazy><section class="view" id="v-queue">
     <div class="vh">
       <div><h2 class="vt" data-i18n="q_h">Очередь</h2></div>
     </div>
@@ -3153,10 +3155,10 @@ body.work .panel{box-shadow:none}
     <div class="panel pad qcheck" id="qCheck" data-qw="check" hidden></div>
     <div class="panel qwrap" id="qwrap" data-qw="list"></div>
     <p class="qfoot" id="qsum" data-qw="sum"></p>
-  </section>
+  </section></template>
 
   <!-- JOIN -->
-  <section class="view" id="v-join">
+  <template data-lazy><section class="view" id="v-join">
     <div class="vh"><div><h2 class="vt" data-i18n="join_h">Записаться на бафы</h2><p data-i18n="join_p">Ник и координаты берутся из профиля. Проверьте, что они актуальны.</p></div></div>
     <div class="formgrid">
       <form class="panel pad stack g20" id="joinForm" novalidate>
@@ -3183,10 +3185,10 @@ body.work .panel{box-shadow:none}
         <div class="stack g12" id="myEntries"></div>
       </aside>
     </div>
-  </section>
+  </section></template>
 
   <!-- POWER -->
-  <section class="view" id="v-power">
+  <template data-lazy><section class="view" id="v-power">
     <div class="vh"><div><h2 class="vt" data-i18n="pw_h">Боевая мощь союза</h2><p data-i18n="pw_p">БМ в миллионах. Обновляйте 1–2 раза в неделю, таблица видна всему союзу.</p></div><div class="mascot" style="--glow:#3fe39a;--mw:150px;--sink:10%" aria-hidden="true"><img src="/art/web/heroes/brute.webp" alt="" width="460" height="413" loading="lazy"></div></div>
     <div class="pinslot"></div>
     <div class="stats" id="pwStats" data-pw="stats"></div>
@@ -3210,24 +3212,24 @@ body.work .panel{box-shadow:none}
     </div>
     <div class="panel pw-seed" id="pwSeed" data-pw="seed" hidden></div>
     <p class="hint" id="pwDemoNote" style="margin-top:16px" data-i18n="pw_demo_note">Демо: цифры БМ взяты из вашей таблицы, история роста и даты обновлений придуманы для графиков.</p>
-  </section>
+  </section></template>
 
   <!-- RAID -->
-  <section class="view" id="v-raid">
+  <template data-lazy><section class="view" id="v-raid">
     <div class="vh"><div><h2 class="vt" data-i18n="raid_h">Рейд на резервуар</h2><p id="raidSub" data-rw="sub"></p></div><div class="mascot" style="--glow:#ff6a4d;--sink:9%" aria-hidden="true"><img src="/art/web/heroes/boss.webp" alt="" width="300" height="400" loading="lazy"></div></div>
     <div id="raidBody" data-rw="body"></div>
-  </section>
+  </section></template>
 
   <!-- ALLIANCE VS -->
-  <section class="view" id="v-vs">
+  <template data-lazy><section class="view" id="v-vs">
     <div class="vh"><div><h2 class="vt" data-i18n="vs_h">Битва союзов</h2><p id="vsSub"></p></div><div class="mascot" style="--glow:#b47bff" aria-hidden="true"><img src="/art/web/heroes/gent.webp" alt="" width="292" height="400" loading="lazy"></div></div>
     <div id="vsBody" data-vw="body"></div>
     <input type="file" id="vsFiles" accept="image/*" multiple hidden>
     <input type="file" id="rosterFiles" accept="image/*" multiple hidden>
-  </section>
+  </section></template>
 
   <!-- NEWS -->
-  <section class="view" id="v-news">
+  <template data-lazy><section class="view" id="v-news">
     <div class="vh">
       <div><h2 class="vt" data-i18n="news_h">Новости и памятка</h2><p data-i18n="news_p">Объявления руководства союза и полезные инструкции.</p></div>
       <div class="mascot" style="--glow:#6fb8ff" aria-hidden="true"><img src="/art/web/heroes/news.webp" alt="" width="279" height="400" loading="lazy"></div>
@@ -3247,14 +3249,14 @@ body.work .panel{box-shadow:none}
       <div class="panel" id="newsList" data-nw="list"></div>
       <div class="panel" id="guidesBox" data-nw="guides"></div>
     </div>
-  </section>
+  </section></template>
 
-  <section class="view on" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"><h1 class="vt">Помощь по Штабу союза</h1><p>Короткие ответы на частые вопросы о Штабе союза: как подключить союз, встать в очередь на бафы, загрузить скрины VS, собрать рейд и включить уведомления в Telegram и ВК.</p></div></section>
-  <section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section>
-  <section class="view" id="v-guides"><div id="guidesBody"></div></section>
-  <section class="view" id="v-calc"><div class="calc-wrap">
+  <section class="view on" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"><h1 class="vt">Помощь по Штабу союза</h1><p>Ответы на частые вопросы о Штабе союза: как подключить союз, встать в очередь на бафы, загрузить скрины VS и включить уведомления.</p><h2>Вход и аккаунт</h2><h3>Как попасть в Штаб своего союза?</h3><p>Нужна ссылка-приглашение от R4 или R5 вашего союза — её дают в чате союза. Откройте её, укажите ID из игры, ник и координаты и придумайте PIN из 6 цифр. Заявку примет руководство союза. Если вашего союза в Штабе ещё нет, его подключает R5 или R4 — смотрите «С чего начать новому союзу».</p><h3>Как войти, если я уже регистрировался?</h3><p>Нажмите «Войти» вверху и введите ID из игры (или ник) и свой PIN.</p><h3>Я забыл PIN</h3><p>На экране входа нажмите «Забыли PIN?». Если вы привязали Telegram или ВК, туда придёт одноразовый код — он действует 15 минут. Можно и попросить R4 или R5 своего союза сбросить PIN: временный PIN пришлют вам в игре. Не получается ни так, ни так — «Не получается войти?» на том же экране, это сообщение придёт разработчику.</p><h3>Как сменить ник или координаты?</h3><p>Профиль → «Настройки». Сменили ник в игре — поменяйте и здесь: старый сохранится в истории, чтобы вас узнали. Координаты обновляйте после каждого переезда — по ним вас находят, когда кидают баф. R4 и R5 тоже могут поправить ник и координаты игрока.</p><h3>Как удалить аккаунт?</h3><p>Профиль → «Настройки» → «Удалить аккаунт». Удалятся профиль, PIN, история БМ и привязки Telegram и ВК. Очки VS прошлых недель останутся в таблице союза просто как ник.</p><h3>Как пройти обучение заново?</h3><p>Откройте «Вопросы и ответы» внизу любой страницы и нажмите «Пройти обучение заново» рядом с поиском. Обучение коротко покажет, где что на сайте: игрокам — бафы, очередь, БМ, рейд, VS и профиль, R4 и R5 — ещё и разделы руководства.</p><h2>Игрокам</h2><h3>Как встать в очередь на бафы?</h3><p>Только когда стройка или исследование в игре уже запущены. «Очередь» → «Записаться»: выберите, что ускоряем, и впишите, сколько дней в таймере, — норма бафов посчитается сама. Если запись закрыта и стоит снежинка, очередь на паузе до старта сезона: её пока составляют R4 и R5.</p><h3>Сколько бафов мне положено?</h3><p>Норма считается сама — столько бафов, чтобы на таймере осталось примерно 2,5 дня. Например, при бафах союза по 15%: 6 дней — 5 бафов, 10 дней — 9, 12 дней — 10. Если в союзе задан лимит бафов за заход, в карточке получения у каждого ровно этот лимит, не меньше и не больше. После него норма по дням решает дальше: набрана — запись закрывается, нет — «Ждут проверки». Лимит бафов за заход и минимум дней для записи задают R4 и R5 в «Штабе».</p><h3>Что значит «сейчас ≈ N дн.» в очереди?</h3><p>Это примерная оценка, сколько дней у игрока осталось сейчас. Сайт берёт дни, указанные при записи, вычитает время ожидания и учитывает бафы — и полученные, и те, что игрок кинул сам (в игре свой баф ускоряет и свою стройку). Когда подходит очередь, игрок получает бафы, даже если по оценке дней уже меньше минимума союза: он встал в очередь с нужными днями, а ожидание — не его вина. На проверку («Ждут проверки») он уходит, только если по оценке осталось меньше 1 дня (скорее всего, стройка или исследование уже закончились) — или если по его записи бафы уже получали по старым правилам, а дней меньше минимума. Если дни обновлены за последние 12 часов, проверки нет.</p><h3>Как обновить дни в очереди?</h3><p>«Очередь» → «Записаться» → «Ваши записи» → «Обновить дни» — впишите, сколько дней сейчас на таймере в игре. Когда вы становитесь вторым в очереди, бот сам напомнит об этом. Пока вы получаете бафы, свои дни поменять нельзя: это делают R4 или R5, а полученные бафы при этом сохраняются. Если не получается — попросите R4 или R5. Если дни так и не обновили, у первого в очереди и в сообщении «Кидаем бафы» в чате союза появится красная пометка «Дни не обновлялись с записи».</p><h3>Я получил лимит за заход, но норма не набрана</h3><p>Если в союзе задан лимит бафов за заход, после него вы не уходите сразу в конец очереди: запись попадает в «Очередь» → «Ждут проверки», а бафы получает следующий. Пока вы ждали, дней на таймере стало меньше, поэтому впишите там, сколько дней осталось сейчас, — любое число. Если дней не меньше минимума союза, вы сразу встанете в конец очереди с новой нормой. Если меньше — запись закроется: бафы получены. Вписать дни за вас могут и R4 или R5.</p><h3>Я кинул баф — что нажать?</h3><p>В разделе «Бафы» у игрока, который сейчас первый, нажмите «Я кинул баф». После этого 48 часов идёт перезарядка, как в игре. Нажали случайно — под кнопкой появится «Отменить», это можно сделать в течение часа. Если отметили, что кинули вам, а баф не пришёл, нажмите «Не пришло» — R4 и R5 разберутся. Через 48 часов бот напомнит, что перезарядка закончилась и можно кидать снова.</p><h3>Где посмотреть, кто мне кидал бафы?</h3><p>В профиле, в блоке «Бафы»: нажмите «Получено всего» — откроется список, кто кинул баф, на что (стройка или исследование) и когда; «Кинуто другим» — кому кидали вы. Так можно посмотреть и профиль любого соигрока. Ещё в «Очередь» → «Архив» нажмите на строку: в карточке видно, кто кидал игроку бафы и кто отметил, что его нет на координатах. Пометку «не пришёл» у отметок видят R4, R5 и сам игрок.</p><h3>Как внести БМ?</h3><p>Раздел «БМ» → «Мой БМ»: впишите мощь каждого отряда, как в игре, например 77,58. Отряда нет — оставьте поле пустым. Обновляйте раз-два в неделю: таблицу видит весь союз, а R4 и R5 собирают по ней рейд.</p><h3>Где мой план на рейд?</h3><p>Когда R4 или R5 опубликует план, в разделе «Рейд» появится «Мой план»: ваша группа, время входа, маршрут по зданиям и, если назначен, лидер группы (значок короны) — он подскажет, куда идти. Если включены уведомления, о плане придёт сообщение.</p><h3>Что за события на главной странице?</h3><p>Это события игры, которые запустили R4 или R5 (например, «Магнат»): видно, сколько осталось, и подсказку, на что тратить бонусы. За сутки до конца придёт напоминание «остались сутки — успейте потратить бонусы». Отключить его можно в «Профиль» → «Уведомления».</p><h3>Как получать уведомления?</h3><p>Профиль → «Уведомления». Включите уведомления на телефоне или компьютере и/или привяжите Telegram или ВК — бот будет присылать то же самое: ваша очередь на бафы, план на рейд, новости, события союза, конец перезарядки после вашего бафа и просьбу обновить дни, когда вы второй в очереди. Каждый вид можно выключить отдельно. На Huawei и Honor без сервисов Google уведомления сайта не работают — подключите Telegram или ВК.</p><h3>Я на время перестану играть</h3><p>Профиль → «Мои данные» → «Я временно не играю»: укажите причину и, если знаете, срок. Рядом с вашим ником появится «нет до …», чтобы вас не исключили по ошибке, а напоминания «Неделю без очков» о вас приходить не будут. Причину видят только R4 и R5.</p><h2>R4 и R5</h2><h3>С чего начать новому союзу?</h3><p>Три шага. 1) На главной «Подключить свой союз» — вы создаёте союз и становитесь R5. 2) «Штаб» → «Состав» → «Загрузить скрины списка»: Штаб узнает всех из игры, даже тех, кто ещё не зарегистрировался, — с их рангами. 3) Скопируйте в «Штабе» ссылку-приглашение и отправьте её в чат союза. Заявки игроков из загруженного списка принимаются одной кнопкой. Дальше стоит подключить чат союза в Telegram или ВК.</p><h3>Как принимать заявки?</h3><p>«Штаб» → «Состав» → «Новые игроки»: «Принять» или «Отклонить». Если игрок есть в загруженном списке, сайт покажет совпадение и его ранг, а всех таких можно принять кнопкой «Принять всех из списка».</p><h3>Как дать игроку права помощника?</h3><p>«Штаб» → «Состав» → кнопка «Действия» у игрока (или его профиль) → «Помощник». Так игрок R1–R3 помогает с частью работы R4, не получая ранг: отметьте разделы — игроки, очередь бафов, битва союзов, рейд, события, новости — и срок: без срока, 7 или 30 дней. У помощника рядом с ником появится «помощник» со значком ключа, а кнопки — только в отмеченных разделах. Принимать и исключать игроков, менять ранги, PIN, приглашения, чаты и настройки союза могут только R4 и R5. Снять права — «Права помощника» → «Снять права».</p><h3>Как загрузить результаты VS?</h3><p>«VS» → нужный день → «Загрузить скрины» рейтинга дня из игры, до 30 за раз. ИИ прочитает места, ники и очки, вы проверите и сохраните. Незнакомый ник выберите вручную — в следующий раз сайт узнает его сам. Игрок сменил ник — «Это новый ник игрока». Один игрок записан под двумя именами — в его карточке «Объединить с другим именем».</p><h3>Как сменить ник игроку, который не зарегистрирован?</h3><p>Если игрок есть в списке «Ещё не в Штабе» или у него есть только очки в битве союзов, ник меняют в его профиле. «VS» → нажмите на ник игрока в таблице → в окне нажмите на ник ещё раз — откроется профиль. Нажмите карандаш ✎ рядом с ником, впишите ник точно как в игре и сохраните. Новый ник получат строка в списке и все очки VS за прошлые недели, скрины со старым ником сайт узнает. Смена попадёт в «Историю объединений» в разделе VS. Это могут только R4 и R5. Если такой ник уже у зарегистрированного игрока — это один человек под двумя именами: в окне игрока в VS нажмите «Объединить с другим именем».</p><h3>Как собрать рейд?</h3><p>«Рейд», три шага. 1) Пул — отметьте, как в игре, кто в основе, кто в резерве. 2) Группы — «Разложить автоматически», затем поправьте: нажмите на игрока и выберите группу или на компьютере перетащите карточку мышкой. 3) План — проверьте тексты и нажмите «Опубликовать для союза»: игроки увидят «Мой план». В группах можно назначить лидера — смотрите «Как назначить лидера группы?».</p><h3>Как назначить лидера группы?</h3><p>«Рейд» → шаг «Группы»: нажмите на игрока в группе и выберите «Сделать лидером группы». Лидер в группе один — если выбрать другого, корона перейдёт к нему, а «Снять с лидера» убирает её. Игроки увидят в своём плане строку «Лидер группы — Ник». Лидера можно не назначать.</p><h3>Что такое «Ждут проверки» в очереди?</h3><p>Туда попадает игрок, который получил лимит бафов за заход, но не всю свою норму, а также тот, у кого по оценке сайта осталось меньше 1 дня, когда подошла его очередь. Очередь не стоит: бафы сразу получает следующий. Вам приходит уведомление, а игрок может сам вписать, сколько дней у него осталось, — любое число, и сайт сразу всё решит. Дней меньше минимума союза — запись закроется как полученная. Не меньше минимума — игрок вернётся в очередь с новой нормой: после лимита за заход в конец, а если на проверку он ушёл, когда подошла его очередь, — вторым, сразу за тем, кто сейчас получает. Если игрок молчит, впишите дни сами и нажмите «Сохранить дни» — правило то же, или сразу «Закрыть». Если за сутки никто не решил, придёт одно напоминание. Если после получения последнего бафа за заход по оценке сайта у игрока осталось меньше минимума союза, запись закрывается сама, без проверки: игроку и R4/R5 приходит уведомление. То же при повышении минимума: игроки на проверке после лимита, у которых по оценке (или по вписанным дням) меньше нового минимума, закрываются. Если на самом деле дней больше, игрок просто записывается снова.</p><h3>Отметку бафа поставили не туда</h3><p>«Штаб» → «Активность» → «Отметки бафов за 3 дня». «Отметить за игрока» — если игрок кинул баф, но не может войти. «Кинул другой» — если за игрока нажал союзник. «Удалить» — если бафа не было. Перезарядка проверяется у того, на кого записывается баф, а игроки получают уведомление об исправлении.</p><h3>Что такое «Неделю без очков»?</h3><p>Если у игрока нет очков ни в одном из 6 последних дней VS с загруженными результатами, R4 и R5 получают уведомление, а вверху раздела «VS» — выбор: «Оставить» (временно не играет), «Новый ник» (очки шли под другим именем) или «Исключить».</p><h3>Как запустить событие с напоминанием?</h3><p>«Штаб» → «События». Один раз заведите шаблон: название (например, «Магнат»), сколько дней идёт и, если нужно, подсказку, на что тратить бонусы. Когда событие началось в игре, нажмите «Запустить» — время уже подставлено; забыли нажать сразу — поставьте настоящее время старта, конец посчитается сам. Игроки увидят событие на главной с таймером, а за сутки до конца им и в чат союза придёт напоминание. Событие можно изменить, завершить раньше или «Напомнить» ещё раз вручную. Бывает и разовое событие без шаблона.</p><h3>Как подключить чат союза?</h3><p>«Штаб» → «Связь» → «Подключить чат союза» для Telegram или «Подключить беседу» для ВК. Сайт выдаст код, бот подключится сам. В чат будут приходить очередь на бафы с кнопкой «Я кинул баф», рейд, новости и итоги VS, а команды /queue, /vs и /raid покажут текущее. Если в группе Telegram включены темы, бот может писать каждый вид событий в свою тему — смотрите следующий вопрос.</p><h3>Как отправлять сообщения бота в разные темы Telegram?</h3><p>Откройте в группе нужную тему и отправьте в ней /here бафы (или /here рейд, /here новости, /here vs, /here события, /here все). /here без слов покажет, что куда идёт, а /here нет бафы вернёт бафы в общий чат. Настраивают админы чата или R4/R5 союза с привязанным Telegram. На /queue, /vs и /raid бот отвечает в той же теме. Подробно — «Штаб» → «Связь» → «Чат союза в Telegram» → «Группа с темами».</p><h2>Данные и безопасность</h2><h3>Это безопасно для моего аккаунта в игре?</h3><p>Сайт никак не подключается к игре и ничего в ней не делает. Пароль от игры, почту и телефон мы не спрашиваем никогда — только ID из игры, ник, координаты и PIN, который вы придумываете сами.</p><h3>Что хранит сайт и кто это видит?</h3><p>Ник и прежние ники, ID из игры, координаты, БМ, очки VS, участие в бафах и рейдах — это видят игроки вашего союза. Заявки, жалобы и журналы исправлений — только R4 и R5. Если вы привязали Telegram или ВК, хранится только их числовой ID, без имени пользователя.</p><h3>Что происходит со скриншотами VS?</h3><p>Скриншоты отправляются на распознавание внешнему ИИ-сервису и на сайте не сохраняются: остаются только места, ники и очки — после того как R4 или R5 их проверит.</p><h3>Как связаться с разработчиком?</h3><p>R4 и R5: «Штаб» → «Связь» → «Написать разработчику» — ответ появится там же, под сообщением. Не можете войти — на экране входа «Не получается войти?». Игрокам проще написать своим R4 или R5.</p></div></section>
+  <template data-lazy><section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-guides"><div id="guidesBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" data-home id="calcBack"></button>
-    <h2 class="vt" data-i18n="calc_h">Калькуляторы героев</h2>
+    <h2 class="vt" data-i18n="calc_h">Калькулятор героев Tiles Survive</h2>
     <div class="calc-mode" role="tablist">
       <button role="tab" id="calcTStars" data-i18n="calc_tab_stars">Звёзды</button>
       <button role="tab" id="calcTBooks" data-i18n="calc_tab_books">Навыки</button>
@@ -3328,13 +3330,13 @@ body.work .panel{box-shadow:none}
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Подключить свой союз</button>
     </div>
     <p class="hint m0" data-i18n="calc_note">Данные версии игры 2.6.200. Перед большими тратами сверяйте цену в игре.</p>
-  </div></section>
+  </div></section></template>
 
   <!-- PLAYER PAGE -->
-  <section class="view" id="v-player"><div id="pfBody" class="pf"></div></section>
+  <template data-lazy><section class="view" id="v-player"><div id="pfBody" class="pf"></div></section></template>
 
   <!-- PROFILE -->
-  <section class="view" id="v-profile">
+  <template data-lazy><section class="view" id="v-profile">
     <div class="vh"><div><h2 class="vt" data-i18n="prof_h">Профиль</h2><p id="profLead" data-i18n="prof_p">По этим координатам вас ищут, когда кидают бафы.</p></div></div>
     <div class="seg vs-tabs prof-tabs" role="tablist"><button role="tab" data-proftab="data" data-i18n="prof_tab_data">Мои данные</button><button role="tab" data-proftab="set" data-i18n="prof_tab_set">Настройки</button></div>
     <div id="pfMine" class="pf"></div>
@@ -3398,10 +3400,10 @@ body.work .panel{box-shadow:none}
       <div class="hd-pair"><button class="btn ghost sm" type="button" id="hdSpin" data-i18n="hd_spin">Показать оборот</button><button class="btn ghost sm" type="button" id="hdReset" data-i18n="hd_reset">Вернуть как было</button></div>
     </div>
     </div>
-  </section>
+  </section></template>
 
   <!-- OWNER (service creator) -->
-  <section class="view" id="v-owner">
+  <template data-lazy><section class="view" id="v-owner">
     <!-- one header for every tab: the tab's name, when the numbers were loaded, Refresh and Settings -->
     <div class="vh own-head">
       <div><h2 class="vt" id="ownTitle"></h2><p class="m0" id="ownUpd" aria-live="polite"></p></div>
@@ -3443,10 +3445,10 @@ body.work .panel{box-shadow:none}
       <div class="stack" style="gap:12px;max-width:720px" id="castList"></div>
       <div class="stack g12" id="castLog"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- HQ (R5 / R4) -->
-  <section class="view" id="v-hq">
+  <template data-lazy><section class="view" id="v-hq">
     <div class="vh"><div><h2 class="vt" data-i18n="hq_h">Штаб</h2><p data-i18n="hq_p">Участники, ранги, заявки, жалобы и настройки. Видят только R5 и R4.</p></div><div class="mascot float" style="--glow:#ffc83d" aria-hidden="true"><img src="/art/web/heroes/obelisk.webp" alt="" width="213" height="400" loading="lazy"></div></div>
     <!-- HQ is split into tabs by topic; counters show where something is waiting -->
     <div class="seg hq-tabs" role="tablist">
@@ -3583,7 +3585,7 @@ body.work .panel{box-shadow:none}
         <div class="panel pad stack" id="allyMore"></div>
       </div>
     </div>
-  </section>
+  </section></template>
   <div class="app-foot" id="appFoot" hidden><div class="foot-pair"><button class="btn ghost sm" type="button" data-tab="help"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="help_btn">Вопросы и ответы</span></button><button class="btn ghost sm" type="button" data-about><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="about_btn">О сервисе</span></button></div><p class="foot foot-own"><span data-i18n="foot_own">by Vasilev</span> · <a href="mailto:support@shtabsoyuza.ru">support@shtabsoyuza.ru</a></p><details class="foot foot-who"><summary data-i18n="foot_who">О владельце</summary><p data-i18n="foot_who_t">Владелец сайта — Васильев Иван Андреевич, частное лицо, Москва. Почта для писем, в том числе официальных: support@shtabsoyuza.ru</p></details></div>
 </div>
 
@@ -3594,7 +3596,8 @@ body.work .panel{box-shadow:none}
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" data-i18n="undo">Отменить</button></div>
 
 
+<script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=945b6b5e99"></script>
+<script src="/app.js?v=49a2e2654a"></script>
 </body>
 </html>

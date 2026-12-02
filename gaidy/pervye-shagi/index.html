@@ -38,7 +38,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/og3.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tiles Survive для новичков: с чего начать", "url": "https://shtabsoyuza.ru/gaidy/pervye-shagi/", "description": "Tiles Survive гайд для новичков: что делать в первый день, что строить, куда тратить ускорения и зачем сразу вступать в союз.", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "Штаб союза", "url": "https://shtabsoyuza.ru/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Штаб союза", "item": "https://shtabsoyuza.ru/"}, {"@type": "ListItem", "position": 2, "name": "Гайды по Tiles Survive", "item": "https://shtabsoyuza.ru/gaidy/"}, {"@type": "ListItem", "position": 3, "name": "Tiles Survive для новичков: с чего начать", "item": "https://shtabsoyuza.ru/gaidy/pervye-shagi/"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tiles Survive для новичков: с чего начать", "url": "https://shtabsoyuza.ru/gaidy/pervye-shagi/", "description": "Tiles Survive гайд для новичков: что делать в первый день, что строить, куда тратить ускорения и зачем сразу вступать в союз.", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "Штаб союза", "url": "https://shtabsoyuza.ru/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Штаб союза", "item": "https://shtabsoyuza.ru/"}, {"@type": "ListItem", "position": 2, "name": "Гайды по Tiles Survive", "item": "https://shtabsoyuza.ru/gaidy/"}, {"@type": "ListItem", "position": 3, "name": "Tiles Survive для новичков: с чего начать", "item": "https://shtabsoyuza.ru/gaidy/pervye-shagi/"}]}, "mainEntityOfPage": "https://shtabsoyuza.ru/gaidy/pervye-shagi/", "author": {"@type": "Organization", "name": "Штаб союза", "url": "https://shtabsoyuza.ru/", "logo": {"@type": "ImageObject", "url": "https://shtabsoyuza.ru/art/app/icon-512.png"}}, "publisher": {"@type": "Organization", "name": "Штаб союза", "url": "https://shtabsoyuza.ru/", "logo": {"@type": "ImageObject", "url": "https://shtabsoyuza.ru/art/app/icon-512.png"}}, "datePublished": "2026-11-26", "dateModified": "2026-11-26"}</script>
 <script>
 // inside a function: a name declared here at the top would clash with a name of the minified app.js (the site once stopped loading over "th")
 (function(){
@@ -845,6 +845,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .cta-band p{color:var(--muted)}
 /* home page tiles: one per section, each opens its demo for a guest */
 .land-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.land-tools-h + .land-tiles{margin-top:0}
 .land-tiles > .tile{grid-column:span 2}.land-tiles > .tile-half{grid-column:span 3}
 .tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;align-items:center;gap:12px 12px;padding:20px;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
 .tile > :not(.ic):not(b):not(.tile-go){grid-column:1/-1}
@@ -2745,11 +2746,11 @@ body.work .panel{box-shadow:none}
     b.hidden = false;
   }, 15000);
   </script>
-  <section class="view" id="v-land">
+  <template data-lazy><section class="view" id="v-land">
     <div class="hero">
       <div class="stack g20">
-        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">Для союзов Tiles Survive</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">Что нового</span></button></div>
-        <h2 class="land-h" data-i18n="land_h">Бафы, БМ и порядок в союзе — <em>в одном штабе</em></h2>
+        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">Бесплатный сервис для союзов</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">Что нового</span></button></div>
+        <h2 class="land-h" data-i18n="land_h">Штаб союза для Tiles Survive: <em>бафы, битва союзов и рейд</em></h2>
         <p class="lead" data-i18n="land_lead">Очередь на бафы, уведомления и план на рейд — в браузере или в Telegram. А R5 и R4 ведут союз с телефона.</p>
         <div class="land-acts">
         <div class="ctas" id="landCtas">
@@ -2768,6 +2769,7 @@ body.work .panel{box-shadow:none}
     </div>
 
     <!-- short tiles: each opens the section's demo for a guest (the big blocks live in #v-demo now) -->
+    <div class="steps-h land-tools-h"><h2 style="font-size:clamp(20px,4vw,28px)" data-i18n="land_tools_h">Инструменты для союза Tiles Survive</h2></div>
     <div class="land-tiles" id="landTiles">
       <button class="panel tile" type="button" data-tab="now"><span class="ic"><img src="/art/web/build.png" alt="" width="40" height="40"></span><b data-i18n="nav_now">Бафы</b><span class="tp" data-i18n="tile_now">Очередь бафов двигается сама — чат читать не нужно.</span><i class="tile-go" aria-hidden="true"></i></button>
       <button class="panel tile" type="button" data-tab="power"><span class="ic"><svg class="t-grass"><use href="#i-shield"/></svg></span><b data-i18n="nav_power">БМ</b><span class="tp" data-i18n="tile_power">БМ отрядов за минуту и ваш рост неделя за неделей.</span><i class="tile-go" aria-hidden="true"></i></button>
@@ -2784,7 +2786,7 @@ body.work .panel{box-shadow:none}
     <section class="spot spot-nt spot-sm">
         <div class="spot-txt">
           <span class="eyebrow" data-i18n="sp3_eye">Telegram · ВКонтакте · браузер</span>
-          <h2 data-i18n="sp3_h">Бот в чате союза и личные уведомления</h2>
+          <h2 data-i18n="sp3_h">Бот для чата союза в Telegram и ВКонтакте</h2>
           <p data-i18n="sp3_p">Telegram, ВК или браузер телефона. Игроку приходит, что подошла его очередь, план рейда и новости, а бот в чате союза сам пишет, чья очередь и итоги битвы.</p>
         </div>
         <div class="spot-demo" aria-hidden="true">
@@ -2803,7 +2805,7 @@ body.work .panel{box-shadow:none}
         </div>
     </section>
 
-    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">Как подключиться</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">Четыре шага, и союз в деле</h2></div>
+    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">Как подключиться</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">Как подключить союз: четыре шага</h2></div>
     <div class="steps">
       <div class="panel step"><span class="num">1</span><div><h3 data-i18n="s1_h">R5 или R4 создаёт союз</h3><p data-i18n="s1_p">Название, тег и штат. Создатель становится R5 и может потом передать роль главе.</p></div></div>
       <div class="panel step"><span class="num">2</span><div><h3 data-i18n="sr_h">Загрузите состав из игры</h3><p data-i18n="sr_p">Несколько скринов списка союза — и Штаб знает всех: видно, кто ещё не зарегистрировался, а в битве союзов — кто не набрал ни очка.</p></div></div>
@@ -2822,10 +2824,10 @@ body.work .panel{box-shadow:none}
     <!-- every section has its own address; deploy.sh publishes a copy of this page at each one -->
     <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">Разделы Штаба</span><a href="/bafy/" data-tab="now" data-i18n="seo_bafy">Бафы</a><a href="/ochered/" data-tab="queue" data-i18n="seo_queue">Очередь бафов</a><a href="/bm/" data-tab="power" data-i18n="seo_bm">Боевая мощь (БМ)</a><a href="/rejd/" data-tab="raid" data-i18n="seo_rejd">Рейд на резервуар</a><a href="/vs/" data-tab="vs" data-i18n="seo_vs">Битва союзов (VS)</a><a href="/novosti/" data-tab="news" data-i18n="seo_news">Новости союза</a><a href="/shtab/" data-tab="hq" data-i18n="seo_hq">Штаб для R4 и R5</a><a href="/kalkulyator/" data-tab="calc" data-i18n="seo_calc">Калькулятор героев</a><a href="/karta/" data-tab="map" data-i18n="seo_map">Карта штата</a><a href="/gaidy/" data-tab="guides" data-i18n="seo_guides">Гайды по игре</a><a href="/pomoshch/" data-tab="help" data-i18n="seo_help">Вопросы и ответы</a></nav>
     <p class="foot" data-i18n="foot">Штаб союза — фанатский сервис, не связан с разработчиками Tiles Survive.</p>
-  </section>
+  </section></template>
 
   <!-- DEMO: a guest's look at a section; the home page's big blocks moved here, live made-up data comes page by page -->
-  <section class="view" id="v-demo">
+  <template data-lazy><section class="view" id="v-demo">
     <div class="vh"><div><span class="eyebrow" data-i18n="demo_eye">Знакомство с разделом</span><h2 class="vt" id="demoH"></h2><p id="demoP"></p></div></div>
     <div class="demo-part" data-demo="now" hidden>
       <section class="spot solo">
@@ -3115,18 +3117,18 @@ body.work .panel{box-shadow:none}
       <div><h2 style="font-size:clamp(19px,3.6vw,24px)" data-i18n="demo_cta_h">Попробуйте в своём союзе</h2><p data-i18n="demo_cta_p">Бесплатно, подключение за пару минут.</p></div>
       <div class="ctas demo-ctas"><button class="btn bolt" data-goauth="create"><svg><use href="#i-add"/></svg><span data-i18n="land_cta_create">Подключить свой союз</span></button><button class="btn ghost" data-goauth="invite" data-i18n="land_cta_invite">У меня есть приглашение</button></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- AUTH -->
-  <section class="view" id="v-auth">
+  <template data-lazy><section class="view" id="v-auth">
     <div class="auth">
       <img class="isl" src="/art/web/island.png" alt="" width="840" height="470">
       <div class="panel" id="authCard"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- NOW -->
-  <section class="view" id="v-now">
+  <template data-lazy><section class="view" id="v-now">
     <div class="vh"><div><h2 class="vt" data-i18n="now_h">Кому кидаем сейчас</h2><p data-i18n="now_p">Найдите поселение по координатам, киньте баф в игре и отметьте здесь.</p></div></div>
     <div class="pinslot"></div>
     <div id="evNow"></div>
@@ -3138,10 +3140,10 @@ body.work .panel{box-shadow:none}
       <div data-i18n="how2"><b>Норма считается сама</b>По числу дней в таймере. После нормы на таймере остаётся около 2,5 дня.</div>
       <div data-i18n="how3"><b>Свой баф раз в 2 дня</b>Отметить чаще нельзя. Получатель видит, кто отметился, и может сообщить, если баф не пришёл.</div>
     </div>
-  </section>
+  </section></template>
 
   <!-- QUEUE -->
-  <section class="view" id="v-queue">
+  <template data-lazy><section class="view" id="v-queue">
     <div class="vh">
       <div><h2 class="vt" data-i18n="q_h">Очередь</h2></div>
     </div>
@@ -3153,10 +3155,10 @@ body.work .panel{box-shadow:none}
     <div class="panel pad qcheck" id="qCheck" data-qw="check" hidden></div>
     <div class="panel qwrap" id="qwrap" data-qw="list"></div>
     <p class="qfoot" id="qsum" data-qw="sum"></p>
-  </section>
+  </section></template>
 
   <!-- JOIN -->
-  <section class="view" id="v-join">
+  <template data-lazy><section class="view" id="v-join">
     <div class="vh"><div><h2 class="vt" data-i18n="join_h">Записаться на бафы</h2><p data-i18n="join_p">Ник и координаты берутся из профиля. Проверьте, что они актуальны.</p></div></div>
     <div class="formgrid">
       <form class="panel pad stack g20" id="joinForm" novalidate>
@@ -3183,10 +3185,10 @@ body.work .panel{box-shadow:none}
         <div class="stack g12" id="myEntries"></div>
       </aside>
     </div>
-  </section>
+  </section></template>
 
   <!-- POWER -->
-  <section class="view" id="v-power">
+  <template data-lazy><section class="view" id="v-power">
     <div class="vh"><div><h2 class="vt" data-i18n="pw_h">Боевая мощь союза</h2><p data-i18n="pw_p">БМ в миллионах. Обновляйте 1–2 раза в неделю, таблица видна всему союзу.</p></div><div class="mascot" style="--glow:#3fe39a;--mw:150px;--sink:10%" aria-hidden="true"><img src="/art/web/heroes/brute.webp" alt="" width="460" height="413" loading="lazy"></div></div>
     <div class="pinslot"></div>
     <div class="stats" id="pwStats" data-pw="stats"></div>
@@ -3210,24 +3212,24 @@ body.work .panel{box-shadow:none}
     </div>
     <div class="panel pw-seed" id="pwSeed" data-pw="seed" hidden></div>
     <p class="hint" id="pwDemoNote" style="margin-top:16px" data-i18n="pw_demo_note">Демо: цифры БМ взяты из вашей таблицы, история роста и даты обновлений придуманы для графиков.</p>
-  </section>
+  </section></template>
 
   <!-- RAID -->
-  <section class="view" id="v-raid">
+  <template data-lazy><section class="view" id="v-raid">
     <div class="vh"><div><h2 class="vt" data-i18n="raid_h">Рейд на резервуар</h2><p id="raidSub" data-rw="sub"></p></div><div class="mascot" style="--glow:#ff6a4d;--sink:9%" aria-hidden="true"><img src="/art/web/heroes/boss.webp" alt="" width="300" height="400" loading="lazy"></div></div>
     <div id="raidBody" data-rw="body"></div>
-  </section>
+  </section></template>
 
   <!-- ALLIANCE VS -->
-  <section class="view" id="v-vs">
+  <template data-lazy><section class="view" id="v-vs">
     <div class="vh"><div><h2 class="vt" data-i18n="vs_h">Битва союзов</h2><p id="vsSub"></p></div><div class="mascot" style="--glow:#b47bff" aria-hidden="true"><img src="/art/web/heroes/gent.webp" alt="" width="292" height="400" loading="lazy"></div></div>
     <div id="vsBody" data-vw="body"></div>
     <input type="file" id="vsFiles" accept="image/*" multiple hidden>
     <input type="file" id="rosterFiles" accept="image/*" multiple hidden>
-  </section>
+  </section></template>
 
   <!-- NEWS -->
-  <section class="view" id="v-news">
+  <template data-lazy><section class="view" id="v-news">
     <div class="vh">
       <div><h2 class="vt" data-i18n="news_h">Новости и памятка</h2><p data-i18n="news_p">Объявления руководства союза и полезные инструкции.</p></div>
       <div class="mascot" style="--glow:#6fb8ff" aria-hidden="true"><img src="/art/web/heroes/news.webp" alt="" width="279" height="400" loading="lazy"></div>
@@ -3247,14 +3249,56 @@ body.work .panel{box-shadow:none}
       <div class="panel" id="newsList" data-nw="list"></div>
       <div class="panel" id="guidesBox" data-nw="guides"></div>
     </div>
-  </section>
+  </section></template>
 
-  <section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section>
-  <section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section>
-  <section class="view on" id="v-guides"><div id="guidesBody"><h1>Tiles Survive для новичков: с чего начать</h1><p>Tiles Survive гайд для новичков: что делать в первый день, что строить, куда тратить ускорения и зачем сразу вступать в союз.</p></div></section>
-  <section class="view" id="v-calc"><div class="calc-wrap">
+  <template data-lazy><section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section></template>
+  <section class="view on" id="v-guides"><div id="guidesBody"><div style="max-width:820px;margin:0 auto;padding:0 16px 40px"><div>
+<header><span>Первые шаги</span><h1>С чего начать Tiles Survive: гайд для новичков</h1><div><span>6 мин чтения</span><span>26.11.2026</span></div></header>
+<aside><h2>Главное за 30 секунд</h2><ul><li>Главное здание — Электростанция. Всё остальное строится под неё.</li><li>Разделите героев на два отряда для добычи — пусть они не стоят без дела.</li><li>Качайте героев SSR из фракции силачей.</li><li>Ускорения копите и тратьте в нужный день.</li></ul></aside>
+<div><article>
+<section id="pervyj-den"><h2>Что делать в первый день</h2><p>Первый день задаёт темп на всю неделю. Идите по порядку:</p><ol><li><span>1</span><span>🎓</span><div><b>Пройдите обучение</b><span>Оно открывает игру по шагам — не пропускайте.</span></div></li><li><span>2</span><span>🎁</span><div><b>Заберите награды</b><span>Ежедневные и за задания — они бесплатные.</span></div></li><li><span>3</span><span>👥</span><div><b>Соберите отряды</b><span>Разделите героев на отряды — как, расскажем ниже.</span></div></li><li><span>4</span><span>⛏️</span><div><b>Отправьте отряды на добычу</b><span>Все до одного, дома никто не сидит.</span></div></li><li><span>5</span><span>⚡</span><div><b>Улучшайте Электростанцию</b><span>Поставьте её в очередь стройки.</span></div></li><li><span>6</span><span>🤝</span><div><b>Вступите в союз</b><span>Подробнее — ниже в статье.</span></div></li></ol><p>Дальше заходите три раза в день:</p><div><div>
+<div><span>🌅</span>Утром</div><div><span>🌇</span>Вечером</div><div><span>🌙</span>Перед сном</div>
+</div><div><small>Каждый раз проверяйте</small><div>
+<span><i>🏗️</i>Очередь стройки свободна?</span><span><i>⛏️</i>Отряды добывают?</span><span><i>🎁</i>Есть награды?</span>
+</div></div></div></section>
+<section id="otryady"><h2>Отряды и герои</h2><p>Со старта у вас немного героев. Герои собираются в отряды — до 5 героев в одном отряде. Для разных задач отряды собирают по-разному:</p><div>
+<div><b>Для добычи</b><div><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i></div><span>Распределите героев поровну по всем отрядам, которые можно отправить на добычу. Пусть работают все отряды, а не один.</span></div>
+<div><b>Для боёв</b><div><i></i><i></i><i></i><i></i><i></i></div><span>Для сражений и уровней в «Приключениях героев» соберите один отряд из основных героев. Их и качайте.</span></div>
+</div><p>Кого качать: в будущем вся боевая мощь будет на героях SSR. Поэтому:</p><div><div><span>⭐</span><b>Ставьте на SSR</b><span>Не качайте на максимум героев ниже SSR.</span></div><div><span>🧩</span><b>Берегите универсальные фрагменты</b><span>Тратьте их только на героев SSR.</span></div><div><span>💪</span><b>Начните с силачей</b><span>Это первая фракция, которую получится развивать со старта.</span></div></div><div><span></span><div><b>Совет</b>Собирайте героев SSR из фракции силачей и качайте их универсальными фрагментами и фрагментами самого героя — на них нарисован этот герой.</div></div></section>
+<section id="resursy"><h2>Ресурсы: что и где добывать</h2><p>Четыре основных ресурса добывают отряды. Отправьте отряд в нужную локацию на карте:</p><div>
+<div><img src="/art/web/guides/res-wood.png?v=6454bfc9" alt="Древесина" width="56" height="56" loading="lazy"><b>Древесина</b><span>заброшенная лесопилка</span></div>
+<div><img src="/art/web/guides/res-food.png?v=d00a927f" alt="Еда" width="56" height="56" loading="lazy"><b>Еда</b><span>заброшенная теплица</span></div>
+<div><img src="/art/web/guides/res-metal.png?v=d79afc5f" alt="Металл" width="56" height="56" loading="lazy"><b>Металл</b><span>заброшенная плавильня</span></div>
+<div><img src="/art/web/guides/res-fuel.png?v=152a48b2" alt="Топливо" width="56" height="56" loading="lazy"><b>Топливо</b><span>заброшенный завод</span></div>
+</div><figure><div><i></i></div><div>
+<div><span>📤</span><span>Отряд отправили на добычу</span></div><div><span>⛏️</span><span>Он добывает несколько часов</span></div><div><span>🎒</span><span>Возвращается с ресурсами</span></div>
+</div><figcaption>Чем выше уровень локации, тем дольше отряд добывает и тем больше приносит.</figcaption></figure><p>Древесина, еда, металл и топливо нужны везде: на стройку, исследования и обучение войск. Добывайте то, чего не хватает прямо сейчас.</p>
+<div><img src="/art/web/guides/res-coal.png?v=f81a53ae" alt="Уголь" width="56" height="56" loading="lazy"><div><b>Уголь</b><span>Его не добывают отрядами. Уголь приходит из ящиков приключений во вкладке «Приключения героев» — забирайте их регулярно. Тратится уголь в основном на исследования.</span></div></div></section>
+<section id="stroit"><h2>Что строить первым</h2><p>Электростанция ограничивает уровень остальных зданий: пока она отстаёт, всё остальное упирается в потолок.</p><figure><div><div><span>потолок</span></div>
+<div><i></i><span>Электростанция</span></div>
+<div><i></i><span>Лаборатория</span></div>
+<div><i></i><span>Казармы</span></div>
+<div><i></i><span>Госпиталь</span></div>
+</div><figcaption>Схема: остальные здания не поднимутся выше Электростанции.</figcaption></figure><p>Поэтому стройка идёт по кругу:</p><div>
+<div><span>⚡</span><b>Улучшайте</b><span>Электростанцию, пока получается</span></div>
+<div><span>🔍</span><b>Упёрлись?</b><span>Посмотрите, какое здание не пускает её выше</span></div>
+<div><span>🧱</span><b>Подтяните</b><span>это здание — и снова Электростанцию</span></div>
+<div><span>↻</span>и снова по кругу</div></div><p>Чем выше уровень Электростанции, тем дольше она строится. Не ждите — пока она строится, запустите во второй очереди стройки другое здание:</p>
+<div><div>⚡ Электростанция строится</div><small>а в это время, например:</small><div><span>🔬 Лаборатория</span><span>🛡️ Гарнизон</span><span>📡 Станция связи</span><span>🪖 Казармы</span></div></div></section>
+<section id="uskoreniya"><h2>Ускорения: копите</h2><p>Самая частая ошибка новичка — нажать ускорение сразу, как только оно появилось. Копите любые ускорения: стройки, исследований и общие.</p><p>Когда вы вступите в союз, откроется Дуэль союзов. В ней каждый день засчитывается своё, и если качать нужное в свой день, наград будет заметно больше. Как это устроено — в статье <a>«Дуэль союзов: как набирать очки»</a>.</p><div><span></span><div><b>Совет</b>Ещё есть «Игра по-крупному»: в определённые часы за прокачку нужного дают дополнительные сундуки. Привыкайте качаться не когда накопилось, а когда за это больше дают.</div></div></section>
+<section id="soyuz"><h2>Зачем сразу вступить в союз</h2><p>В союзе можно забирать сундуки с ускорениями:</p><div><span>🎁</span><div><span><i>🔨</i>стройки</span><span><i>🔬</i>исследований</span><span><i>⏩</i>общие</span><span><i>🪖</i>обучения войск</span><span><i>❤️‍🩹</i>лечения войск</span></div></div>
+<p>А ещё через союз идут события — например, Дуэль союзов.</p><p>Как выбрать союз — смотрите на место в топе штата:</p><ol><li><span>1</span><span>🏆</span><div><b>Вступайте как можно выше</b><span>Чем выше союз в топе штата, тем он активнее: там отвечают в чате, помогают, есть правила.</span></div></li><li><span>2</span><span>💪</span><div><b>Попали в тихий союз?</b><span>Ничего страшного: покачайтесь в нём немного.</span></div></li><li><span>3</span><span>⬆️</span><div><b>Проситесь выше</b><span>Когда подрастёте, просите принять вас в союз выше в топе.</span></div></li></ol><div><span></span><div><b>Важно</b>В сильном союзе есть свои нормы: от вас тоже будут ждать участия в делах союза.</div></div></section>
+<section id="oshibki"><h2>Частые ошибки новичков</h2><ul><li>Тратить ускорения сразу, а не в нужный день</li><li>Держать всех героев в одном отряде на добыче</li><li>Тратить универсальные фрагменты на героев ниже SSR</li><li>Оставлять вторую очередь стройки пустой</li><li>Забывать про ящики в «Приключениях героев»</li><li>Долго играть без союза</li></ul></section>
+<section id="naposledok"><h2>Напоследок</h2><div><p>Tiles Survive — игра не на один вечер. Здесь выигрывает не тот, кто тратит всё сразу, а тот, кто копит и качается в нужный день.</p><p>Держите Электростанцию в работе, не давайте отрядам простаивать и найдите свой союз. Остальное придёт с опытом — а мы поможем следующими гайдами.</p></div></section>
+</article><aside><b>Содержание</b><div></div></aside></div>
+<nav><span></span><a href="/gaidy/issledovaniya/"><small>Следующая статья</small><b>Исследования: что изучать первым</b></a></nav>
+<section><h2>Читайте также</h2><div><a><span>Союз и события</span><b>Дуэль союзов: как набирать очки</b><span>скоро</span></a><a href="/gaidy/rejd-rezervuar/"><span>Союз и события</span><b>Рейд на резервуар: гайд для союза</b><span>8 мин</span></a><a><span>Союз и события</span><b>Союз: ранги, бафы и порядок</b><span>скоро</span></a></div></section>
+<div></div>
+</div></div></div></section>
+  <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" data-home id="calcBack"></button>
-    <h2 class="vt" data-i18n="calc_h">Калькуляторы героев</h2>
+    <h2 class="vt" data-i18n="calc_h">Калькулятор героев Tiles Survive</h2>
     <div class="calc-mode" role="tablist">
       <button role="tab" id="calcTStars" data-i18n="calc_tab_stars">Звёзды</button>
       <button role="tab" id="calcTBooks" data-i18n="calc_tab_books">Навыки</button>
@@ -3328,13 +3372,13 @@ body.work .panel{box-shadow:none}
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Подключить свой союз</button>
     </div>
     <p class="hint m0" data-i18n="calc_note">Данные версии игры 2.6.200. Перед большими тратами сверяйте цену в игре.</p>
-  </div></section>
+  </div></section></template>
 
   <!-- PLAYER PAGE -->
-  <section class="view" id="v-player"><div id="pfBody" class="pf"></div></section>
+  <template data-lazy><section class="view" id="v-player"><div id="pfBody" class="pf"></div></section></template>
 
   <!-- PROFILE -->
-  <section class="view" id="v-profile">
+  <template data-lazy><section class="view" id="v-profile">
     <div class="vh"><div><h2 class="vt" data-i18n="prof_h">Профиль</h2><p id="profLead" data-i18n="prof_p">По этим координатам вас ищут, когда кидают бафы.</p></div></div>
     <div class="seg vs-tabs prof-tabs" role="tablist"><button role="tab" data-proftab="data" data-i18n="prof_tab_data">Мои данные</button><button role="tab" data-proftab="set" data-i18n="prof_tab_set">Настройки</button></div>
     <div id="pfMine" class="pf"></div>
@@ -3398,10 +3442,10 @@ body.work .panel{box-shadow:none}
       <div class="hd-pair"><button class="btn ghost sm" type="button" id="hdSpin" data-i18n="hd_spin">Показать оборот</button><button class="btn ghost sm" type="button" id="hdReset" data-i18n="hd_reset">Вернуть как было</button></div>
     </div>
     </div>
-  </section>
+  </section></template>
 
   <!-- OWNER (service creator) -->
-  <section class="view" id="v-owner">
+  <template data-lazy><section class="view" id="v-owner">
     <!-- one header for every tab: the tab's name, when the numbers were loaded, Refresh and Settings -->
     <div class="vh own-head">
       <div><h2 class="vt" id="ownTitle"></h2><p class="m0" id="ownUpd" aria-live="polite"></p></div>
@@ -3443,10 +3487,10 @@ body.work .panel{box-shadow:none}
       <div class="stack" style="gap:12px;max-width:720px" id="castList"></div>
       <div class="stack g12" id="castLog"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- HQ (R5 / R4) -->
-  <section class="view" id="v-hq">
+  <template data-lazy><section class="view" id="v-hq">
     <div class="vh"><div><h2 class="vt" data-i18n="hq_h">Штаб</h2><p data-i18n="hq_p">Участники, ранги, заявки, жалобы и настройки. Видят только R5 и R4.</p></div><div class="mascot float" style="--glow:#ffc83d" aria-hidden="true"><img src="/art/web/heroes/obelisk.webp" alt="" width="213" height="400" loading="lazy"></div></div>
     <!-- HQ is split into tabs by topic; counters show where something is waiting -->
     <div class="seg hq-tabs" role="tablist">
@@ -3583,7 +3627,7 @@ body.work .panel{box-shadow:none}
         <div class="panel pad stack" id="allyMore"></div>
       </div>
     </div>
-  </section>
+  </section></template>
   <div class="app-foot" id="appFoot" hidden><div class="foot-pair"><button class="btn ghost sm" type="button" data-tab="help"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="help_btn">Вопросы и ответы</span></button><button class="btn ghost sm" type="button" data-about><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="about_btn">О сервисе</span></button></div><p class="foot foot-own"><span data-i18n="foot_own">by Vasilev</span> · <a href="mailto:support@shtabsoyuza.ru">support@shtabsoyuza.ru</a></p><details class="foot foot-who"><summary data-i18n="foot_who">О владельце</summary><p data-i18n="foot_who_t">Владелец сайта — Васильев Иван Андреевич, частное лицо, Москва. Почта для писем, в том числе официальных: support@shtabsoyuza.ru</p></details></div>
 </div>
 
@@ -3594,7 +3638,8 @@ body.work .panel{box-shadow:none}
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" data-i18n="undo">Отменить</button></div>
 
 
+<script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=945b6b5e99"></script>
+<script src="/app.js?v=49a2e2654a"></script>
 </body>
 </html>

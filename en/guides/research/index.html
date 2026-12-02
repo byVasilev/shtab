@@ -31,14 +31,14 @@
 <meta property="og:url" content="https://shtabsoyuza.ru/en/guides/research/">
 <meta property="og:title" content="Tiles Survive research guide: what to research first">
 <meta property="og:description" content="What to research first in Tiles Survive: research branches, the order for beginners, Competition Medals, when to use speed-ups and common mistakes.">
-<meta property="og:image" content="https://shtabsoyuza.ru/art/web/og3-en.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://shtabsoyuza.ru/art/web/guides/cover-issledovaniya.jpg">
+<meta property="og:image:width" content="923">
+<meta property="og:image:height" content="405">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/og3-en.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tiles Survive research guide: what to research first", "url": "https://shtabsoyuza.ru/en/guides/research/", "description": "What to research first in Tiles Survive: research branches, the order for beginners, Competition Medals, when to use speed-ups and common mistakes.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Alliance HQ", "item": "https://shtabsoyuza.ru/en/"}, {"@type": "ListItem", "position": 2, "name": "Tiles Survive guides", "item": "https://shtabsoyuza.ru/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Tiles Survive research guide: what to research first", "item": "https://shtabsoyuza.ru/en/guides/research/"}]}}</script>
+<meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/guides/cover-issledovaniya.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tiles Survive research guide: what to research first", "url": "https://shtabsoyuza.ru/en/guides/research/", "description": "What to research first in Tiles Survive: research branches, the order for beginners, Competition Medals, when to use speed-ups and common mistakes.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Alliance HQ", "item": "https://shtabsoyuza.ru/en/"}, {"@type": "ListItem", "position": 2, "name": "Tiles Survive guides", "item": "https://shtabsoyuza.ru/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Tiles Survive research guide: what to research first", "item": "https://shtabsoyuza.ru/en/guides/research/"}]}, "mainEntityOfPage": "https://shtabsoyuza.ru/en/guides/research/", "author": {"@type": "Organization", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/", "logo": {"@type": "ImageObject", "url": "https://shtabsoyuza.ru/art/app/icon-512.png"}}, "publisher": {"@type": "Organization", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/", "logo": {"@type": "ImageObject", "url": "https://shtabsoyuza.ru/art/app/icon-512.png"}}, "datePublished": "2026-11-27", "dateModified": "2026-11-27", "image": "https://shtabsoyuza.ru/art/web/guides/cover-issledovaniya.jpg"}</script>
 <script>
 // inside a function: a name declared here at the top would clash with a name of the minified app.js (the site once stopped loading over "th")
 (function(){
@@ -845,6 +845,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .cta-band p{color:var(--muted)}
 /* home page tiles: one per section, each opens its demo for a guest */
 .land-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.land-tools-h + .land-tiles{margin-top:0}
 .land-tiles > .tile{grid-column:span 2}.land-tiles > .tile-half{grid-column:span 3}
 .tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;align-items:center;gap:12px 12px;padding:20px;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
 .tile > :not(.ic):not(b):not(.tile-go){grid-column:1/-1}
@@ -2745,11 +2746,11 @@ body.work .panel{box-shadow:none}
     b.hidden = false;
   }, 15000);
   </script>
-  <section class="view" id="v-land">
+  <template data-lazy><section class="view" id="v-land">
     <div class="hero">
       <div class="stack g20">
-        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">For Tiles Survive alliances</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">What's new</span></button></div>
-        <h2 class="land-h" data-i18n="land_h">Buffs, power and order in your alliance, <em>all in one HQ</em></h2>
+        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">A free service for alliances</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">What's new</span></button></div>
+        <h2 class="land-h" data-i18n="land_h">Alliance HQ for Tiles Survive: <em>buffs, alliance duel and raid</em></h2>
         <p class="lead" data-i18n="land_lead">Your buff turn, notifications and raid plan, in a browser or in Telegram. And your R5 and R4 run the alliance from their phone.</p>
         <div class="land-acts">
         <div class="ctas" id="landCtas">
@@ -2768,6 +2769,7 @@ body.work .panel{box-shadow:none}
     </div>
 
     <!-- short tiles: each opens the section's demo for a guest (the big blocks live in #v-demo now) -->
+    <div class="steps-h land-tools-h"><h2 style="font-size:clamp(20px,4vw,28px)" data-i18n="land_tools_h">Tools for your Tiles Survive alliance</h2></div>
     <div class="land-tiles" id="landTiles">
       <button class="panel tile" type="button" data-tab="now"><span class="ic"><img src="/art/web/build.png" alt="" width="40" height="40"></span><b data-i18n="nav_now">Buffs</b><span class="tp" data-i18n="tile_now">The buff queue moves by itself, no need to watch the chat.</span><i class="tile-go" aria-hidden="true"></i></button>
       <button class="panel tile" type="button" data-tab="power"><span class="ic"><svg class="t-grass"><use href="#i-shield"/></svg></span><b data-i18n="nav_power">Power</b><span class="tp" data-i18n="tile_power">Log your squads' power in a minute and see your growth week by week.</span><i class="tile-go" aria-hidden="true"></i></button>
@@ -2784,7 +2786,7 @@ body.work .panel{box-shadow:none}
     <section class="spot spot-nt spot-sm">
         <div class="spot-txt">
           <span class="eyebrow" data-i18n="sp3_eye">Telegram · VK · browser</span>
-          <h2 data-i18n="sp3_h">A bot in your alliance chat, and personal notifications</h2>
+          <h2 data-i18n="sp3_h">A bot for your alliance chat in Telegram and VK</h2>
           <p data-i18n="sp3_p">Telegram, VK or your phone's browser. Players hear when their turn comes, get the raid plan and news, and the bot in the alliance chat posts whose turn it is and the duel results.</p>
         </div>
         <div class="spot-demo" aria-hidden="true">
@@ -2803,7 +2805,7 @@ Next: Velmora</p>
         </div>
     </section>
 
-    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">How to start</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">Four steps and your alliance is in</h2></div>
+    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">How to start</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">How to add your alliance: four steps</h2></div>
     <div class="steps">
       <div class="panel step"><span class="num">1</span><div><h3 data-i18n="s1_h">R5 or R4 creates the alliance</h3><p data-i18n="s1_p">Name, tag and state. The creator becomes R5 and can hand the role to the leader later.</p></div></div>
       <div class="panel step"><span class="num">2</span><div><h3 data-i18n="sr_h">Load the alliance list</h3><p data-i18n="sr_p">A few screenshots of the alliance list and HQ knows everyone: who hasn't signed up yet, and who scored nothing in the alliance duel.</p></div></div>
@@ -2822,10 +2824,10 @@ Next: Velmora</p>
     <!-- every section has its own address; deploy.sh publishes a copy of this page at each one -->
     <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">The HQ's sections</span><a href="/en/buffs/" data-tab="now" data-i18n="seo_bafy">Buffs</a><a href="/en/buff-queue/" data-tab="queue" data-i18n="seo_queue">Buff queue</a><a href="/en/squad-power/" data-tab="power" data-i18n="seo_bm">Squad power</a><a href="/en/reservoir-raid/" data-tab="raid" data-i18n="seo_rejd">Reservoir raid</a><a href="/en/alliance-duel/" data-tab="vs" data-i18n="seo_vs">Alliance duel (VS)</a><a href="/en/news/" data-tab="news" data-i18n="seo_news">Alliance news</a><a href="/en/leaders/" data-tab="hq" data-i18n="seo_hq">HQ for R4 and R5</a><a href="/en/hero-calculator/" data-tab="calc" data-i18n="seo_calc">Hero calculator</a><a href="/en/state-map/" data-tab="map" data-i18n="seo_map">State map</a><a href="/en/guides/" data-tab="guides" data-i18n="seo_guides">Game guides</a><a href="/en/help/" data-tab="help" data-i18n="seo_help">FAQ</a></nav>
     <p class="foot" data-i18n="foot">Alliance HQ is a fan-made service, not affiliated with the makers of Tiles Survive.</p>
-  </section>
+  </section></template>
 
   <!-- DEMO: a guest's look at a section; the home page's big blocks moved here, live made-up data comes page by page -->
-  <section class="view" id="v-demo">
+  <template data-lazy><section class="view" id="v-demo">
     <div class="vh"><div><span class="eyebrow" data-i18n="demo_eye">Section preview</span><h2 class="vt" id="demoH"></h2><p id="demoP"></p></div></div>
     <div class="demo-part" data-demo="now" hidden>
       <section class="spot solo">
@@ -3115,18 +3117,18 @@ Next: Velmora</p>
       <div><h2 style="font-size:clamp(19px,3.6vw,24px)" data-i18n="demo_cta_h">Try it in your alliance</h2><p data-i18n="demo_cta_p">Free, and it takes a couple of minutes to set up.</p></div>
       <div class="ctas demo-ctas"><button class="btn bolt" data-goauth="create"><svg><use href="#i-add"/></svg><span data-i18n="land_cta_create">Add your alliance</span></button><button class="btn ghost" data-goauth="invite" data-i18n="land_cta_invite">I have an invite</button></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- AUTH -->
-  <section class="view" id="v-auth">
+  <template data-lazy><section class="view" id="v-auth">
     <div class="auth">
       <img class="isl" src="/art/web/island.png" alt="" width="840" height="470">
       <div class="panel" id="authCard"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- NOW -->
-  <section class="view" id="v-now">
+  <template data-lazy><section class="view" id="v-now">
     <div class="vh"><div><h2 class="vt" data-i18n="now_h">Who gets buffs now</h2><p data-i18n="now_p">Find the settlement by its coordinates, send the buff in the game, then mark it here.</p></div></div>
     <div class="pinslot"></div>
     <div id="evNow"></div>
@@ -3138,10 +3140,10 @@ Next: Velmora</p>
       <div data-i18n="how2"><b>The quota is calculated for you</b>It's based on the days left on the timer. About 2.5 days remain after the quota.</div>
       <div data-i18n="how3"><b>Your buff every 2 days</b>You can't mark more often. The recipient sees who marked and can report a buff that never arrived.</div>
     </div>
-  </section>
+  </section></template>
 
   <!-- QUEUE -->
-  <section class="view" id="v-queue">
+  <template data-lazy><section class="view" id="v-queue">
     <div class="vh">
       <div><h2 class="vt" data-i18n="q_h">Queue</h2></div>
     </div>
@@ -3153,10 +3155,10 @@ Next: Velmora</p>
     <div class="panel pad qcheck" id="qCheck" data-qw="check" hidden></div>
     <div class="panel qwrap" id="qwrap" data-qw="list"></div>
     <p class="qfoot" id="qsum" data-qw="sum"></p>
-  </section>
+  </section></template>
 
   <!-- JOIN -->
-  <section class="view" id="v-join">
+  <template data-lazy><section class="view" id="v-join">
     <div class="vh"><div><h2 class="vt" data-i18n="join_h">Sign up for buffs</h2><p data-i18n="join_p">Your nickname and coordinates come from your profile. Make sure they're up to date.</p></div></div>
     <div class="formgrid">
       <form class="panel pad stack g20" id="joinForm" novalidate>
@@ -3183,10 +3185,10 @@ Next: Velmora</p>
         <div class="stack g12" id="myEntries"></div>
       </aside>
     </div>
-  </section>
+  </section></template>
 
   <!-- POWER -->
-  <section class="view" id="v-power">
+  <template data-lazy><section class="view" id="v-power">
     <div class="vh"><div><h2 class="vt" data-i18n="pw_h">Alliance power</h2><p data-i18n="pw_p">Power is in millions. Update it once or twice a week; the whole alliance sees the table.</p></div><div class="mascot" style="--glow:#3fe39a;--mw:150px;--sink:10%" aria-hidden="true"><img src="/art/web/heroes/brute.webp" alt="" width="460" height="413" loading="lazy"></div></div>
     <div class="pinslot"></div>
     <div class="stats" id="pwStats" data-pw="stats"></div>
@@ -3210,24 +3212,24 @@ Next: Velmora</p>
     </div>
     <div class="panel pw-seed" id="pwSeed" data-pw="seed" hidden></div>
     <p class="hint" id="pwDemoNote" style="margin-top:16px" data-i18n="pw_demo_note">Demo: power numbers come from your spreadsheet; growth history and dates are made up for the charts.</p>
-  </section>
+  </section></template>
 
   <!-- RAID -->
-  <section class="view" id="v-raid">
+  <template data-lazy><section class="view" id="v-raid">
     <div class="vh"><div><h2 class="vt" data-i18n="raid_h">Reservoir Raid</h2><p id="raidSub" data-rw="sub"></p></div><div class="mascot" style="--glow:#ff6a4d;--sink:9%" aria-hidden="true"><img src="/art/web/heroes/boss.webp" alt="" width="300" height="400" loading="lazy"></div></div>
     <div id="raidBody" data-rw="body"></div>
-  </section>
+  </section></template>
 
   <!-- ALLIANCE VS -->
-  <section class="view" id="v-vs">
+  <template data-lazy><section class="view" id="v-vs">
     <div class="vh"><div><h2 class="vt" data-i18n="vs_h">Alliance VS</h2><p id="vsSub"></p></div><div class="mascot" style="--glow:#b47bff" aria-hidden="true"><img src="/art/web/heroes/gent.webp" alt="" width="292" height="400" loading="lazy"></div></div>
     <div id="vsBody" data-vw="body"></div>
     <input type="file" id="vsFiles" accept="image/*" multiple hidden>
     <input type="file" id="rosterFiles" accept="image/*" multiple hidden>
-  </section>
+  </section></template>
 
   <!-- NEWS -->
-  <section class="view" id="v-news">
+  <template data-lazy><section class="view" id="v-news">
     <div class="vh">
       <div><h2 class="vt" data-i18n="news_h">News and notes</h2><p data-i18n="news_p">Announcements from alliance leaders and useful how-tos.</p></div>
       <div class="mascot" style="--glow:#6fb8ff" aria-hidden="true"><img src="/art/web/heroes/news.webp" alt="" width="279" height="400" loading="lazy"></div>
@@ -3247,14 +3249,29 @@ Next: Velmora</p>
       <div class="panel" id="newsList" data-nw="list"></div>
       <div class="panel" id="guidesBox" data-nw="guides"></div>
     </div>
-  </section>
+  </section></template>
 
-  <section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section>
-  <section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section>
-  <section class="view on" id="v-guides"><div id="guidesBody"><h1>Tiles Survive research guide: what to research first</h1><p>What to research first in Tiles Survive: research branches, the order for beginners, Competition Medals, when to use speed-ups and common mistakes.</p></div></section>
-  <section class="view" id="v-calc"><div class="calc-wrap">
+  <template data-lazy><section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section></template>
+  <section class="view on" id="v-guides"><div id="guidesBody"><div style="max-width:820px;margin:0 auto;padding:0 16px 40px"><div>
+<header><span>Research</span><h1>Tiles Survive research: what to research first</h1><div><span>5 min read</span><span>27.11.2026</span></div></header>
+<aside><h2>Key points in 30 seconds</h2><ul><li>Research Economy and Development first, then Heroes and Squads.</li><li>Spend Competition Medals on Alliance Duel first, then on Special Ops Squads. Research them on Wednesdays.</li><li>The last research in Special Ops Squads unlocks level 10 troops.</li><li>Don't spend medals on Doomsday Express: it gives almost nothing.</li><li>Unlock Random Box in Infected Conquest as early as you can.</li></ul></aside>
+<div><article>
+<section id="en-lab"><h2>The Lab: where research happens</h2><p>Research happens in the <b>Lab</b>. The Lab's level is capped by your Power Plant: until the Power Plant grows, the Lab can't go higher. So keep the Power Plant upgrading at all times.</p><p>You can have two Labs:</p><div><div><span>free</span><b>🔬 First Lab</b><span>Everyone has it from the start. It runs one research at a time.</span></div><div><span>paid</span><b>🔬 Second Lab</b><span>Lets you run two researches at the same time, even in the same branch.</span></div></div><p>Research costs all five resources. How much of each depends on what you research:</p><div><div><img src="/art/web/guides/res-food.png?v=d00a927f" alt="" width="40" height="40" loading="lazy">Food</div><div><img src="/art/web/guides/res-wood.png?v=6454bfc9" alt="" width="40" height="40" loading="lazy">Wood</div><div><img src="/art/web/guides/res-metal.png?v=d79afc5f" alt="" width="40" height="40" loading="lazy">Metal</div><div><img src="/art/web/guides/res-fuel.png?v=152a48b2" alt="" width="40" height="40" loading="lazy">Fuel</div><div><img src="/art/web/guides/res-coal.png?v=f81a53ae" alt="" width="40" height="40" loading="lazy">Coal</div></div><div><span></span><div><b>Research doesn't depend on the season</b>The branches are the same from day one. Everything below works in any season.</div></div></section>
+<section id="en-branches"><h2>Research branches</h2><p>There are nine branches. Three of them need <b>Competition Medals</b> on top of resources:</p><div><span>🏅 — also needs Competition Medals</span></div><div><div><span>🏠</span><b>Development</b><span>Building, research and training speed, training and hospital limits, and more.</span></div><div><span>🍅</span><b>Economy</b><span>Faster gathering, more base resource production, and more.</span></div><div><span>🧔</span><b>Heroes</b><span>Hero stats by type: for example, sniper health or less damage taken by shooters, and more.</span></div><div><span>🪖</span><b>Squads</b><span>The troops you train get stronger, and more.</span></div><div><span>📡</span><b>Recon Post</b><span>More radar tasks per refresh, and more.</span></div><div><span>🏅</span><span>⚡</span><b>Alliance Duel</b><span>The branch of the Alliance Duel event. Research it among the first.</span></div><div><span>🏅</span><span>🎖️</span><b>Special Ops Squads</b><span>A big boost. At the end of the branch: level 10 troops.</span></div><div><span>🧟</span><b>Infected Conquest</b><span>At the end: the Random Box skill, which drops medals.</span></div><div><span>🏅</span><span>🚚</span><b>Doomsday Express</b><span>Eats medals and gives almost nothing. Skip it.</span></div></div><p>Once Special Ops Squads reaches 100%, four more branches open, one per hero faction. They also need medals:</p><div><span><i>💪</i>Strongmen Power</span><span><i>🗡️</i>Bandits Power</span><span><i>🎈</i>Aeronauts Power</span><span><i>🌊</i>Ocean Power</span></div></section>
+<section id="en-order"><h2>What to research first</h2><p>Medal branches have their own order: on top of resources, they use Competition Medals, and those are always short.</p><div><b>🍅 Regular branches</b><small>Every day, in the Lab.</small><ol><li><span>1</span><span>🍅</span><div><b>Economy and Development</b><span>Economy as fast as you can: more resources for everything else. Development next to it, to build faster.</span></div></li><li><span>2</span><span>🪖</span><div><b>Heroes and Squads</b><span>Combat power. Start once Economy is about 60–75% done.</span></div></li><li><span>3</span><span>📡</span><div><b>Recon Post</b><span>More rewards from the radar.</span></div></li></ol></div><div><b>🏅 Medal branches</b><small>Wednesdays only: that day, Alliance Duel gives points for research speed-ups and for spent Competition Medals.</small><ol><li><span>1</span><span>⚡</span><div><b>Alliance Duel</b><span>Among the first, as soon as you have the medals.</span></div></li><li><span>2</span><span>🎖️</span><div><b>Special Ops Squads</b><span>For level 10 troops at the end of the branch.</span></div></li><li><span>3</span><span>💪</span><div><b>Your faction's Power</b><span>Pick a faction and research its branch.</span></div></li><li><span>✕</span><span>🚚</span><div><b>Doomsday Express</b><span>Don't spend medals or time on it.</span></div></li></ol></div><h3>Why rush Special Ops Squads</h3><p>Barracks train troops up to level 9 at most. The last research in Special Ops Squads unlocks training and upgrading to level 10, a very noticeable jump in power.</p><div><div><span>9</span>Troop cap without the research</div><span>➜</span><div><span>10</span>After the branch's last research</div></div><div><span></span><div><b>No skipping to level 10</b>The skill that unlocks level 10 is the last one in Special Ops Squads. You can't reach it without every skill before it.</div></div><div><span></span><div><b>Random Box: early</b>Unlock the last skill in Infected Conquest as early as you can: it brings medals every day. More in the next section.</div></div></section>
+<section id="en-medals"><h2>Competition Medals</h2><p>Three branches and the faction branches need Competition Medals. Resources you can gather, but medals are always short, so spend them with a plan. There are two sources:</p><div><div><span>🎁</span><b>Alliance Duel chests</b><span>Open them in the event every day, don't skip any.</span></div><div><span>🧟</span><b>Random Box skill</b><span>The last one in Infected Conquest. Defeating regular infected drops boxes, up to 100 a day, and some contain medals.</span></div></div><p>Unlock Random Box and defeat 100 regular infected every day. How many medals drop is pure luck: sometimes none, often 150–250, sometimes about 350 a day.</p></section>
+<section id="en-speedups"><h2>Speed-ups and buffs: when to speed up</h2><div><div>day<b>WED</b></div><div><b>Wednesday is research day in Alliance Duel</b><span>Spend research speed-ups on Wednesday: that way they also earn Duel points. Research the medal branches the same day: spent medals score points too.</span></div></div><div><div><span>⏳</span><b>Long research</b><span>Don't speed it up right away. Wait for alliance buffs and Wednesday.</span></div><div><span>⚡</span><b>Short research</b><span>Speed it up any time. Just start the branches you need.</span></div><div><span>🎯</span><b>Before you start</b><span>Ask yourself why you need this research right now.</span></div></div><h3>Alliance research buffs</h3><p>At the start of a season, a seasonal building appears in the state, different every season. The alliance upgrades it and unlocks buffs step by step:</p><ol><li><b>5%</b>building</li><li><b>10%</b>building</li><li><b>5%</b>research</li><li><b>10%</b>research</li><li><b>15%</b>building</li><li><b>15%</b>research</li><small>Without paying, reaching 15% takes about a week and a half.</small></ol><a href="/en/buff-queue/"><span>🛰️</span><div><b>The buff queue in Alliance HQ</b><span>Join the queue and enter the days on your research timer: the site works out your share of buffs and reminds you when it's your turn.</span></div></a></section>
+<section id="en-mistakes"><h2>Common mistakes</h2><ul><li>Researching Heroes and Squads before Economy</li><li>Speeding up long research without buffs and not on Wednesday</li><li>Researching medal branches on a day other than Wednesday</li><li>Spending medals on Doomsday Express</li><li>Researching Special Ops Squads before Alliance Duel</li><li>Putting off Random Box in Infected Conquest</li><li>Skipping Alliance Duel chests</li><li>Investing in tiny upgrades like "+1 limit": the effect is close to zero</li></ul><div><span></span><div><b>Tip</b>Flat damage upgrades only help early in the game; later you barely notice them.</div></div></section>
+<section id="en-final"><h2>Final word</h2><div><p>Resources first, power second. Economy and Development feed everything else, and Competition Medals work best in Alliance Duel and Special Ops Squads.</p><p>Save speed-ups for Wednesday, wait for alliance buffs and collect boxes from the infected every day.</p></div></section>
+</article><aside><b>Contents</b><div></div></aside></div>
+<nav><span></span><a><small>Next guide</small><b>Alliance Duel: how to score points</b></a></nav>
+<section><h2>Read also</h2><div><a><span>Alliance &amp; events</span><b>Alliance Duel: how to score points</b><span>soon</span></a><a href="/en/guides/reservoir-raid/"><span>Alliance &amp; events</span><b>Reservoir raid: alliance guide</b><span>7 min</span></a><a><span>Heroes</span><b>Heroes: factions and who to upgrade</b><span>soon</span></a></div></section>
+<div></div>
+</div></div></div></section>
+  <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" data-home id="calcBack"></button>
-    <h2 class="vt" data-i18n="calc_h">Hero calculators</h2>
+    <h2 class="vt" data-i18n="calc_h">Tiles Survive hero calculator</h2>
     <div class="calc-mode" role="tablist">
       <button role="tab" id="calcTStars" data-i18n="calc_tab_stars">Stars</button>
       <button role="tab" id="calcTBooks" data-i18n="calc_tab_books">Skills</button>
@@ -3328,13 +3345,13 @@ Next: Velmora</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Add your alliance</button>
     </div>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
-  </div></section>
+  </div></section></template>
 
   <!-- PLAYER PAGE -->
-  <section class="view" id="v-player"><div id="pfBody" class="pf"></div></section>
+  <template data-lazy><section class="view" id="v-player"><div id="pfBody" class="pf"></div></section></template>
 
   <!-- PROFILE -->
-  <section class="view" id="v-profile">
+  <template data-lazy><section class="view" id="v-profile">
     <div class="vh"><div><h2 class="vt" data-i18n="prof_h">Profile</h2><p id="profLead" data-i18n="prof_p">Players use these coordinates to find you when they send buffs.</p></div></div>
     <div class="seg vs-tabs prof-tabs" role="tablist"><button role="tab" data-proftab="data" data-i18n="prof_tab_data">My data</button><button role="tab" data-proftab="set" data-i18n="prof_tab_set">Settings</button></div>
     <div id="pfMine" class="pf"></div>
@@ -3398,10 +3415,10 @@ Next: Velmora</p>
       <div class="hd-pair"><button class="btn ghost sm" type="button" id="hdSpin" data-i18n="hd_spin">Show a turn</button><button class="btn ghost sm" type="button" id="hdReset" data-i18n="hd_reset">Reset</button></div>
     </div>
     </div>
-  </section>
+  </section></template>
 
   <!-- OWNER (service creator) -->
-  <section class="view" id="v-owner">
+  <template data-lazy><section class="view" id="v-owner">
     <!-- one header for every tab: the tab's name, when the numbers were loaded, Refresh and Settings -->
     <div class="vh own-head">
       <div><h2 class="vt" id="ownTitle"></h2><p class="m0" id="ownUpd" aria-live="polite"></p></div>
@@ -3443,10 +3460,10 @@ Next: Velmora</p>
       <div class="stack" style="gap:12px;max-width:720px" id="castList"></div>
       <div class="stack g12" id="castLog"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- HQ (R5 / R4) -->
-  <section class="view" id="v-hq">
+  <template data-lazy><section class="view" id="v-hq">
     <div class="vh"><div><h2 class="vt" data-i18n="hq_h">HQ</h2><p data-i18n="hq_p">Members, ranks, requests, reports and settings. Only R5 and R4 see this.</p></div><div class="mascot float" style="--glow:#ffc83d" aria-hidden="true"><img src="/art/web/heroes/obelisk.webp" alt="" width="213" height="400" loading="lazy"></div></div>
     <!-- HQ is split into tabs by topic; counters show where something is waiting -->
     <div class="seg hq-tabs" role="tablist">
@@ -3583,7 +3600,7 @@ Next: Velmora</p>
         <div class="panel pad stack" id="allyMore"></div>
       </div>
     </div>
-  </section>
+  </section></template>
   <div class="app-foot" id="appFoot" hidden><div class="foot-pair"><button class="btn ghost sm" type="button" data-tab="help"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="help_btn">FAQ</span></button><button class="btn ghost sm" type="button" data-about><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="about_btn">About the service</span></button></div><p class="foot foot-own"><span data-i18n="foot_own">by Vasilev</span> · <a href="mailto:support@shtabsoyuza.ru">support@shtabsoyuza.ru</a></p><details class="foot foot-who"><summary data-i18n="foot_who">About the owner</summary><p data-i18n="foot_who_t">Site owner: Ivan Vasilev, a private person, Moscow, Russia. Email for any letters, including official ones: support@shtabsoyuza.ru</p></details></div>
 </div>
 
@@ -3594,7 +3611,8 @@ Next: Velmora</p>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" data-i18n="undo">Undo</button></div>
 
 
+<script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=945b6b5e99"></script>
+<script src="/app.js?v=49a2e2654a"></script>
 </body>
 </html>

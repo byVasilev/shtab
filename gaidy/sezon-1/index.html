@@ -31,14 +31,14 @@
 <meta property="og:url" content="https://shtabsoyuza.ru/gaidy/sezon-1/">
 <meta property="og:title" content="Первый сезон Tiles Survive «Море волнуется»: гайд">
 <meta property="og:description" content="Первый сезон Tiles Survive по неделям: какой корабль выбрать, как качать кабину экипажа и устойчивость, Битва за нефть, рыбалка и Лаки до SSR.">
-<meta property="og:image" content="https://shtabsoyuza.ru/art/web/og3.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://shtabsoyuza.ru/art/web/guides/cover-sezon-1.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="791">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/og3.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Первый сезон Tiles Survive «Море волнуется»: гайд", "url": "https://shtabsoyuza.ru/gaidy/sezon-1/", "description": "Первый сезон Tiles Survive по неделям: какой корабль выбрать, как качать кабину экипажа и устойчивость, Битва за нефть, рыбалка и Лаки до SSR.", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "Штаб союза", "url": "https://shtabsoyuza.ru/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Штаб союза", "item": "https://shtabsoyuza.ru/"}, {"@type": "ListItem", "position": 2, "name": "Гайды по Tiles Survive", "item": "https://shtabsoyuza.ru/gaidy/"}, {"@type": "ListItem", "position": 3, "name": "Первый сезон Tiles Survive «Море волнуется»: гайд", "item": "https://shtabsoyuza.ru/gaidy/sezon-1/"}]}}</script>
+<meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/guides/cover-sezon-1.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Первый сезон Tiles Survive «Море волнуется»: гайд", "url": "https://shtabsoyuza.ru/gaidy/sezon-1/", "description": "Первый сезон Tiles Survive по неделям: какой корабль выбрать, как качать кабину экипажа и устойчивость, Битва за нефть, рыбалка и Лаки до SSR.", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "Штаб союза", "url": "https://shtabsoyuza.ru/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Штаб союза", "item": "https://shtabsoyuza.ru/"}, {"@type": "ListItem", "position": 2, "name": "Гайды по Tiles Survive", "item": "https://shtabsoyuza.ru/gaidy/"}, {"@type": "ListItem", "position": 3, "name": "Первый сезон Tiles Survive «Море волнуется»: гайд", "item": "https://shtabsoyuza.ru/gaidy/sezon-1/"}]}, "mainEntityOfPage": "https://shtabsoyuza.ru/gaidy/sezon-1/", "author": {"@type": "Organization", "name": "Штаб союза", "url": "https://shtabsoyuza.ru/", "logo": {"@type": "ImageObject", "url": "https://shtabsoyuza.ru/art/app/icon-512.png"}}, "publisher": {"@type": "Organization", "name": "Штаб союза", "url": "https://shtabsoyuza.ru/", "logo": {"@type": "ImageObject", "url": "https://shtabsoyuza.ru/art/app/icon-512.png"}}, "datePublished": "2026-12-01", "dateModified": "2026-12-01", "image": "https://shtabsoyuza.ru/art/web/guides/cover-sezon-1.jpg"}</script>
 <script>
 // inside a function: a name declared here at the top would clash with a name of the minified app.js (the site once stopped loading over "th")
 (function(){
@@ -845,6 +845,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .cta-band p{color:var(--muted)}
 /* home page tiles: one per section, each opens its demo for a guest */
 .land-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.land-tools-h + .land-tiles{margin-top:0}
 .land-tiles > .tile{grid-column:span 2}.land-tiles > .tile-half{grid-column:span 3}
 .tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;align-items:center;gap:12px 12px;padding:20px;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
 .tile > :not(.ic):not(b):not(.tile-go){grid-column:1/-1}
@@ -2745,11 +2746,11 @@ body.work .panel{box-shadow:none}
     b.hidden = false;
   }, 15000);
   </script>
-  <section class="view" id="v-land">
+  <template data-lazy><section class="view" id="v-land">
     <div class="hero">
       <div class="stack g20">
-        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">Для союзов Tiles Survive</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">Что нового</span></button></div>
-        <h2 class="land-h" data-i18n="land_h">Бафы, БМ и порядок в союзе — <em>в одном штабе</em></h2>
+        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">Бесплатный сервис для союзов</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">Что нового</span></button></div>
+        <h2 class="land-h" data-i18n="land_h">Штаб союза для Tiles Survive: <em>бафы, битва союзов и рейд</em></h2>
         <p class="lead" data-i18n="land_lead">Очередь на бафы, уведомления и план на рейд — в браузере или в Telegram. А R5 и R4 ведут союз с телефона.</p>
         <div class="land-acts">
         <div class="ctas" id="landCtas">
@@ -2768,6 +2769,7 @@ body.work .panel{box-shadow:none}
     </div>
 
     <!-- short tiles: each opens the section's demo for a guest (the big blocks live in #v-demo now) -->
+    <div class="steps-h land-tools-h"><h2 style="font-size:clamp(20px,4vw,28px)" data-i18n="land_tools_h">Инструменты для союза Tiles Survive</h2></div>
     <div class="land-tiles" id="landTiles">
       <button class="panel tile" type="button" data-tab="now"><span class="ic"><img src="/art/web/build.png" alt="" width="40" height="40"></span><b data-i18n="nav_now">Бафы</b><span class="tp" data-i18n="tile_now">Очередь бафов двигается сама — чат читать не нужно.</span><i class="tile-go" aria-hidden="true"></i></button>
       <button class="panel tile" type="button" data-tab="power"><span class="ic"><svg class="t-grass"><use href="#i-shield"/></svg></span><b data-i18n="nav_power">БМ</b><span class="tp" data-i18n="tile_power">БМ отрядов за минуту и ваш рост неделя за неделей.</span><i class="tile-go" aria-hidden="true"></i></button>
@@ -2784,7 +2786,7 @@ body.work .panel{box-shadow:none}
     <section class="spot spot-nt spot-sm">
         <div class="spot-txt">
           <span class="eyebrow" data-i18n="sp3_eye">Telegram · ВКонтакте · браузер</span>
-          <h2 data-i18n="sp3_h">Бот в чате союза и личные уведомления</h2>
+          <h2 data-i18n="sp3_h">Бот для чата союза в Telegram и ВКонтакте</h2>
           <p data-i18n="sp3_p">Telegram, ВК или браузер телефона. Игроку приходит, что подошла его очередь, план рейда и новости, а бот в чате союза сам пишет, чья очередь и итоги битвы.</p>
         </div>
         <div class="spot-demo" aria-hidden="true">
@@ -2803,7 +2805,7 @@ body.work .panel{box-shadow:none}
         </div>
     </section>
 
-    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">Как подключиться</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">Четыре шага, и союз в деле</h2></div>
+    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">Как подключиться</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">Как подключить союз: четыре шага</h2></div>
     <div class="steps">
       <div class="panel step"><span class="num">1</span><div><h3 data-i18n="s1_h">R5 или R4 создаёт союз</h3><p data-i18n="s1_p">Название, тег и штат. Создатель становится R5 и может потом передать роль главе.</p></div></div>
       <div class="panel step"><span class="num">2</span><div><h3 data-i18n="sr_h">Загрузите состав из игры</h3><p data-i18n="sr_p">Несколько скринов списка союза — и Штаб знает всех: видно, кто ещё не зарегистрировался, а в битве союзов — кто не набрал ни очка.</p></div></div>
@@ -2822,10 +2824,10 @@ body.work .panel{box-shadow:none}
     <!-- every section has its own address; deploy.sh publishes a copy of this page at each one -->
     <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">Разделы Штаба</span><a href="/bafy/" data-tab="now" data-i18n="seo_bafy">Бафы</a><a href="/ochered/" data-tab="queue" data-i18n="seo_queue">Очередь бафов</a><a href="/bm/" data-tab="power" data-i18n="seo_bm">Боевая мощь (БМ)</a><a href="/rejd/" data-tab="raid" data-i18n="seo_rejd">Рейд на резервуар</a><a href="/vs/" data-tab="vs" data-i18n="seo_vs">Битва союзов (VS)</a><a href="/novosti/" data-tab="news" data-i18n="seo_news">Новости союза</a><a href="/shtab/" data-tab="hq" data-i18n="seo_hq">Штаб для R4 и R5</a><a href="/kalkulyator/" data-tab="calc" data-i18n="seo_calc">Калькулятор героев</a><a href="/karta/" data-tab="map" data-i18n="seo_map">Карта штата</a><a href="/gaidy/" data-tab="guides" data-i18n="seo_guides">Гайды по игре</a><a href="/pomoshch/" data-tab="help" data-i18n="seo_help">Вопросы и ответы</a></nav>
     <p class="foot" data-i18n="foot">Штаб союза — фанатский сервис, не связан с разработчиками Tiles Survive.</p>
-  </section>
+  </section></template>
 
   <!-- DEMO: a guest's look at a section; the home page's big blocks moved here, live made-up data comes page by page -->
-  <section class="view" id="v-demo">
+  <template data-lazy><section class="view" id="v-demo">
     <div class="vh"><div><span class="eyebrow" data-i18n="demo_eye">Знакомство с разделом</span><h2 class="vt" id="demoH"></h2><p id="demoP"></p></div></div>
     <div class="demo-part" data-demo="now" hidden>
       <section class="spot solo">
@@ -3115,18 +3117,18 @@ body.work .panel{box-shadow:none}
       <div><h2 style="font-size:clamp(19px,3.6vw,24px)" data-i18n="demo_cta_h">Попробуйте в своём союзе</h2><p data-i18n="demo_cta_p">Бесплатно, подключение за пару минут.</p></div>
       <div class="ctas demo-ctas"><button class="btn bolt" data-goauth="create"><svg><use href="#i-add"/></svg><span data-i18n="land_cta_create">Подключить свой союз</span></button><button class="btn ghost" data-goauth="invite" data-i18n="land_cta_invite">У меня есть приглашение</button></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- AUTH -->
-  <section class="view" id="v-auth">
+  <template data-lazy><section class="view" id="v-auth">
     <div class="auth">
       <img class="isl" src="/art/web/island.png" alt="" width="840" height="470">
       <div class="panel" id="authCard"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- NOW -->
-  <section class="view" id="v-now">
+  <template data-lazy><section class="view" id="v-now">
     <div class="vh"><div><h2 class="vt" data-i18n="now_h">Кому кидаем сейчас</h2><p data-i18n="now_p">Найдите поселение по координатам, киньте баф в игре и отметьте здесь.</p></div></div>
     <div class="pinslot"></div>
     <div id="evNow"></div>
@@ -3138,10 +3140,10 @@ body.work .panel{box-shadow:none}
       <div data-i18n="how2"><b>Норма считается сама</b>По числу дней в таймере. После нормы на таймере остаётся около 2,5 дня.</div>
       <div data-i18n="how3"><b>Свой баф раз в 2 дня</b>Отметить чаще нельзя. Получатель видит, кто отметился, и может сообщить, если баф не пришёл.</div>
     </div>
-  </section>
+  </section></template>
 
   <!-- QUEUE -->
-  <section class="view" id="v-queue">
+  <template data-lazy><section class="view" id="v-queue">
     <div class="vh">
       <div><h2 class="vt" data-i18n="q_h">Очередь</h2></div>
     </div>
@@ -3153,10 +3155,10 @@ body.work .panel{box-shadow:none}
     <div class="panel pad qcheck" id="qCheck" data-qw="check" hidden></div>
     <div class="panel qwrap" id="qwrap" data-qw="list"></div>
     <p class="qfoot" id="qsum" data-qw="sum"></p>
-  </section>
+  </section></template>
 
   <!-- JOIN -->
-  <section class="view" id="v-join">
+  <template data-lazy><section class="view" id="v-join">
     <div class="vh"><div><h2 class="vt" data-i18n="join_h">Записаться на бафы</h2><p data-i18n="join_p">Ник и координаты берутся из профиля. Проверьте, что они актуальны.</p></div></div>
     <div class="formgrid">
       <form class="panel pad stack g20" id="joinForm" novalidate>
@@ -3183,10 +3185,10 @@ body.work .panel{box-shadow:none}
         <div class="stack g12" id="myEntries"></div>
       </aside>
     </div>
-  </section>
+  </section></template>
 
   <!-- POWER -->
-  <section class="view" id="v-power">
+  <template data-lazy><section class="view" id="v-power">
     <div class="vh"><div><h2 class="vt" data-i18n="pw_h">Боевая мощь союза</h2><p data-i18n="pw_p">БМ в миллионах. Обновляйте 1–2 раза в неделю, таблица видна всему союзу.</p></div><div class="mascot" style="--glow:#3fe39a;--mw:150px;--sink:10%" aria-hidden="true"><img src="/art/web/heroes/brute.webp" alt="" width="460" height="413" loading="lazy"></div></div>
     <div class="pinslot"></div>
     <div class="stats" id="pwStats" data-pw="stats"></div>
@@ -3210,24 +3212,24 @@ body.work .panel{box-shadow:none}
     </div>
     <div class="panel pw-seed" id="pwSeed" data-pw="seed" hidden></div>
     <p class="hint" id="pwDemoNote" style="margin-top:16px" data-i18n="pw_demo_note">Демо: цифры БМ взяты из вашей таблицы, история роста и даты обновлений придуманы для графиков.</p>
-  </section>
+  </section></template>
 
   <!-- RAID -->
-  <section class="view" id="v-raid">
+  <template data-lazy><section class="view" id="v-raid">
     <div class="vh"><div><h2 class="vt" data-i18n="raid_h">Рейд на резервуар</h2><p id="raidSub" data-rw="sub"></p></div><div class="mascot" style="--glow:#ff6a4d;--sink:9%" aria-hidden="true"><img src="/art/web/heroes/boss.webp" alt="" width="300" height="400" loading="lazy"></div></div>
     <div id="raidBody" data-rw="body"></div>
-  </section>
+  </section></template>
 
   <!-- ALLIANCE VS -->
-  <section class="view" id="v-vs">
+  <template data-lazy><section class="view" id="v-vs">
     <div class="vh"><div><h2 class="vt" data-i18n="vs_h">Битва союзов</h2><p id="vsSub"></p></div><div class="mascot" style="--glow:#b47bff" aria-hidden="true"><img src="/art/web/heroes/gent.webp" alt="" width="292" height="400" loading="lazy"></div></div>
     <div id="vsBody" data-vw="body"></div>
     <input type="file" id="vsFiles" accept="image/*" multiple hidden>
     <input type="file" id="rosterFiles" accept="image/*" multiple hidden>
-  </section>
+  </section></template>
 
   <!-- NEWS -->
-  <section class="view" id="v-news">
+  <template data-lazy><section class="view" id="v-news">
     <div class="vh">
       <div><h2 class="vt" data-i18n="news_h">Новости и памятка</h2><p data-i18n="news_p">Объявления руководства союза и полезные инструкции.</p></div>
       <div class="mascot" style="--glow:#6fb8ff" aria-hidden="true"><img src="/art/web/heroes/news.webp" alt="" width="279" height="400" loading="lazy"></div>
@@ -3247,14 +3249,73 @@ body.work .panel{box-shadow:none}
       <div class="panel" id="newsList" data-nw="list"></div>
       <div class="panel" id="guidesBox" data-nw="guides"></div>
     </div>
-  </section>
+  </section></template>
 
-  <section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section>
-  <section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section>
-  <section class="view on" id="v-guides"><div id="guidesBody"><h1>Первый сезон Tiles Survive «Море волнуется»: гайд</h1><p>Первый сезон Tiles Survive по неделям: какой корабль выбрать, как качать кабину экипажа и устойчивость, Битва за нефть, рыбалка и Лаки до SSR.</p></div></section>
-  <section class="view" id="v-calc"><div class="calc-wrap">
+  <template data-lazy><section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section></template>
+  <section class="view on" id="v-guides"><div id="guidesBody"><div style="max-width:820px;margin:0 auto;padding:0 16px 40px"><div>
+<header><span></span><span><i></i><i></i></span><span>Сезоны и штат</span><h1>Первый сезон Tiles Survive «Море волнуется»: корабль, устойчивость и план на 8 недель</h1><div><span>9 мин чтения</span><span>01.12.2026</span></div></header>
+<aside><h2>Главное за 30 секунд</h2><ul><li>Первый сезон длится 8 недель и стартует по прогрессу штата. Карта становится морем, у каждого игрока появляется корабль.</li><li>Главная цель — <b>кабина экипажа до 30-го уровня</b>. Она поднимает устойчивость к разъеданию, а от устойчивости зависит урон по заражённым.</li><li>Почти всем подходит <b>экономический корабль</b>: вода и бензин, ускорение стройки и бонус союзникам. Сменить корабль можно три раза за сезон.</li><li>При устойчивости 6500 приходят все 50 медалей повышения. <b>Лаки</b> повышайте в день героев Дуэли союзов: книги навыков вернутся и сработают ещё раз.</li><li>В конце сезона здания корабля отзываются, вода и бензин сгорают. Остаётся декор «Покоритель волн» с постоянными бонусами.</li></ul></aside>
+<div><article>
+<section id="start"><h2>Что меняется на старте</h2><p>Первый сезон tiles survive называется <b>«Море волнуется»</b>. Он открывается не по календарю, а по прогрессу штата, поэтому у друзей из соседних штатов сезон может начаться раньше или позже. Таймер до конца сезона виден вверху окна сезона.</p>
+<div><div><span>🌊</span><b>Карта становится морем</b><span>Города превращаются в острова и снова становятся свободными. Союзы захватывают их заново.</span></div><div><span>🧟</span><b>Заражённые сильнее</b><span>У них 30 уровней и своя устойчивость к разъеданию. Без устойчивости урон почти не проходит.</span></div><div><span>🚢</span><b>У каждого корабль</b><span>За стеной поселения появляются кабина экипажа, очиститель воды и нефтеперерабатывающий завод.</span></div></div>
+<div><span><i>💧</i>Очищенная вода — на стройку</span><span><i>⛽</i>Бензин — на стройку</span><span><i>🛢️</i>Глубоководная нефть — рейтинг союзов</span><span><i>🔧</i>Бесплатный сезонный слот стройки</span></div>
+<p>Со второй недели появляется новый титан — <b>Морской дракон</b>. Он встаёт в отряд рядом с Грифоном, его роль — лекарь.</p>
+<figure><img src="/art/web/guides/s1-season.webp?v=aeb23776" width="1200" height="996" alt="Окно сезона «Сезон I: море волнуется»: корабль, кабина экипажа 30-го уровня и шкала устойчивости к разъеданию до 8500" loading="lazy"><figcaption>Окно сезона: главная шкала — устойчивость к разъеданию</figcaption></figure></section>
+<section id="korabl"><h2>Какой корабль выбрать</h2><p>Тип корабля выбирают в начале сезона, у каждого свой набор навыков. Выбор не окончательный: за сезон корабль можно сменить <b>три раза</b>, для этого выдают купоны смены класса.</p>
+<div><div><div><span>📦</span><div><small>Для роста</small><b>Экономический корабль</b></div></div><ul><li>2000 / 3000 / 4000 воды и бензина<small>мгновенно, раз в сутки</small></li><li>10 000 солдат самого высокого уровня<small>мгновенно</small></li><li>Ускорение стройки на 1 / 2 / 4 часа<small>раз в сутки</small></li><li>Союзнику: скорость стройки или исследований +5 / +10 / +15%<small>на 1 час</small></li></ul><p>Подходит <b>почти всем</b> — примерно 97% игроков.</p></div>
+<div><div><span>⚔️</span><div><small>Для боя</small><b>Военный корабль</b></div></div><ul><li>Лечит 20 000 раненых<small>мгновенно</small></li><li>Урон +5%<small>на 1 час</small></li><li>Урон +5% всем участникам рейда<small>на 1 час</small></li><li>Получаемый урон −2 / −3 / −5%<small>на 1 час</small></li><li>Ранить 5% войск на чужой базе вне союза<small>на одну базу — только раз</small></li></ul><p>Только если у вас <b>уже есть боевая роль</b> в союзе.</p></div></div>
+<p>Навыки качаются за <b>монеты океана</b>. За каждый уровень корабля дают три монеты — этого хватает, чтобы сразу поднять навык до третьего уровня. Поэтому монеты вкладывайте сразу, не копите.</p>
+<div><span></span><div><b>Бонус действует и на идущие улучшения</b>Если исследование идёт 20 дней и несколько союзников по очереди дают вам бонус скорости, остаток времени сокращается пропорционально. Договоритесь в союзе, кто кому даёт бонус на долгие улучшения.</div></div>
+<div><span></span><div><b>Не берите военный корабль «потому что сильнее»</b>Без сильного аккаунта бонус к урону мало что даёт, а без воды и бензина кабина экипажа отстаёт на всю неделю.</div></div>
+<figure><img src="/art/web/guides/s1-ship-skills.webp?v=523f68b2" width="600" height="896" alt="Ветка навыков экономического корабля и счётчик монет океана" loading="lazy"><figcaption>Навыки корабля качаются за монеты океана</figcaption></figure></section>
+<section id="kabina"><h2>Кабина экипажа и устойчивость</h2><p><b>Кабина экипажа</b> — главное здание сезона, максимальный уровень 30. Каждый уровень поднимает <b>устойчивость к разъеданию</b> и открывает награды цели.</p>
+<p>Чем ниже устойчивость, тем сильнее штраф к вашему урону по заражённым и их боссам. Равняться врагу не обязательно: если у заражённого 5000, то при ваших 2000–3000 бой почти не идёт, а при 4500 врага уже можно продавить общей силой.</p>
+<h3>Что даёт рост устойчивости</h3>
+<div><div></div><span>0</span><span>6500</span><span>8500</span></div><ul><li><b>6500</b>все 50 медалей повышения</li><li><b>7000</b>сундук цели</li><li><b>7500</b>сундук цели</li><li><b>8000</b>сундук цели</li><li><b>8500</b>последний сундук</li><small>Кабина 30-го уровня: 40 фрагментов Рэя, 50 руководств навыков героя, бензин и купон смены класса</small></ul>
+<h3>Порядок действий</h3>
+<ol><li><span>1</span><span>🪙</span><div><b>Вложите монеты океана в «воду и бензин»</b><span>Навык срабатывает раз в сутки и закрывает нехватку сезонных ресурсов.</span></div></li><li><span>2</span><span>🔨</span><div><b>Качайте кабину без простоя</b><span>Как только хватает воды и бензина, ставьте следующий уровень.</span></div></li><li><span>3</span><span>🎁</span><div><b>Забирайте сундуки цели</b><span>На вкладке «Личные» по мере роста устойчивости.</span></div></li><li><span>4</span><span>🦸</span><div><b>К 26-му уровню подготовьте Лаки</b><span>Звёзды и книги навыков — заранее, подробности ниже.</span></div></li><li><span>5</span><span>🏁</span><div><b>Дойдите до 30-го уровня</b><span>Последняя награда — фрагменты Рэя и руководства навыков.</span></div></li></ol>
+<div><span></span><div><b>Не начинайте то, что не успеете закончить</b>Сезонные ресурсы не возвращаются, а в конце сезона здания отзываются. Сначала кабина, потом остальные здания в порядке открытия.</div></div></section>
+<section id="zdaniya"><h2>Сезонные здания</h2><p>Кроме кабины, у корабля ещё шесть зданий. Очиститель воды и нефтеперерабатывающий завод стоят с первого дня, остальные открываются по ходу сезона и дают бонусы скорости.</p>
+<div><table><thead><tr><th>Здание</th><th>Что даёт</th><th>Когда</th></tr></thead><tbody><tr><td>Кабина экипажа</td><td>устойчивость, навыки корабля, награды цели</td><td>с 1-го дня</td></tr><tr><td>Очиститель воды</td><td>очищенная вода</td><td>с 1-го дня</td></tr><tr><td>Нефтеперерабатывающий завод</td><td>бензин</td><td>с 1-го дня</td></tr><tr><td>Грузовой отсек</td><td>бонус скорости</td><td>после кабины</td></tr><tr><td>Нос корабля</td><td>бонус скорости</td><td>3-я неделя</td></tr><tr><td>Шлюпка</td><td>бонус скорости</td><td>около 5-й недели</td></tr><tr><td>Гребной винт</td><td>скорость строительства</td><td>около 5-й недели</td></tr></tbody></table></div>
+<p>Требования к улучшению видны в окне здания. Например, гребной винт с 8-го на 9-й уровень требует кабину 20-го уровня, воду и бензин, а взамен даёт +5300 боевой мощи и поднимает скорость стройки с 4,0 до 4,5%.</p>
+</section>
+<section id="sobytiya"><h2>События сезона</h2>
+<div><table><thead><tr><th>Событие</th><th>Когда</th><th>Что делать</th></tr></thead><tbody><tr><td>Истребление монстров</td><td>с 1-й недели</td><td>бить заражённых 1–30 ур.</td></tr><tr><td>Битва за нефть</td><td>со 2-й недели</td><td>союзом захватывать вышки и копить нефть</td></tr><tr><td>Рыболовный турнир</td><td>с 3-й недели</td><td>ловить рыбу, улучшать снасти</td></tr><tr><td>Прогресс за сезон</td><td>каждую неделю</td><td>задания штата, пожертвования</td></tr></tbody></table></div>
+<h3>🧟 Истребление монстров</h3><p>Главный боевой блок сезона, он напрямую связан с устойчивостью. За победы над заражёнными дают личные награды, а за место в таблице — отдельную награду за рейтинг. Рекорды и рейтинг лежат на разных вкладках — забирайте обе.</p><p>Начинайте <b>с первой недели</b>, пока награды достаются легче. Награды здесь рейтинговые, а не крупные накопительные, поэтому гнаться за первым местом за счёт доната не стоит.</p>
+<h3>🛢️ Битва за нефть</h3><p>Союзное событие морского сезона, открывается со второй недели. Участвуют лучшие союзы штата: сначала четыре, потом восемь. Союзы стартуют из разных углов карты и пробиваются к центральным вышкам.</p>
+<div><div><span>⚓</span><b>Якоря</b><span>Одна атака — один якорь. В день приходит 8, с сезонным пропуском 10. Больше 15 не копится.</span></div><div><span>🏗️</span><b>Вышки</b><span>Очки идут каждую минуту, пока вы держите точку. Центр вышки даёт больше крана, а большие вышки ценнее малых.</span></div><div><span>🏝️</span><b>Нефть с карты</b><span>Нефть идёт и вне события: обычный город даёт 4 в час, военная база — 20.</span></div></div>
+<div><span></span><div><b>Не держите 15 из 15</b>Если запас полный, новая порция сгорит. Перед выдачей потратьте часть якорей, а основной запас берегите на финал события.</div></div>
+<div><span></span><div><b>Не меняйте союз перед событием</b>После выхода из союза участвовать в Битве за нефть можно только через 48 часов.</div></div>
+<p>Распределите роли заранее: сильные держат центр и большие вышки, средние добивают ослабленные цели, слабые забирают логова и заполняют гарнизоны по команде.</p>
+<h3>🎣 Рыболовный турнир</h3><p>Лёгкое дополнительное событие с третьей недели. Если сезонных ресурсов не хватает, его лучше не пропускать: в наградах ускорения, материалы для карт и чертежи.</p><ul><li>Турнир идёт четыре дня, потом снасти сбрасываются на первый уровень.</li><li>Леска отвечает за длину заброса, крючок — за количество рыбы, грузило — за глубину.</li><li>Иллюстрации пойманных рыб остаются навсегда. На 800 звёздах дают 10 точных чертежей.</li><li>Ландшафт «Голос дельфина» на максимуме добавляет около 1000 атаки героя.</li><li>Карта трофеев даёт один заброс с максимальными снастями — берегите её до удачного момента.</li></ul>
+<h3>📅 Прогресс за сезон</h3><p>Это календарь штата. Каждый новый блок открывает задания на 2–3 дня. Если штат выполняет их вместе, награды получают все. Заходите каждую неделю и жертвуйте ресурсы.</p></section>
+<section id="laki"><h2>Лаки до SSR</h2><p>Главный геройский приз сезона — повышение <b>Лаки</b> из SR в SSR. Лаки — стрелок из фракции воздухоплавателей.</p>
+<div><div><span>SR</span>10 золотых звёзд</div><span>➜</span><div><span>SSR</span>6 звёзд, навсегда</div></div>
+<div><table><tbody><tr><td>Здание</td><td>кабина экипажа 26-го уровня</td></tr><tr><td>Материалы</td><td>50 медалей повышения — все приходят при устойчивости 6500</td></tr><tr><td>Навыки</td><td>усиливаются один активный и один пассивный навык; автоатака и затраты энергии не меняются</td></tr><tr><td>Книги</td><td>уровни навыков сбрасываются, потраченные книги возвращаются письмом полностью</td></tr><tr><td>Дальше</td><td>фрагменты на звёзды SSR дороже: 7-я звезда — 540, 8-я — 600</td></tr></tbody></table></div>
+<p>Чем Лаки полезна: она опытная охотница. Её пассивный навык снижает расход выносливости шефа на атаку заражённых и увеличивает урон по ним, оба бонуса растут с уровнем навыка. Обычно его качают до 21–23 уровня. Выносливость копится максимум до 200, поэтому каждая сэкономленная единица — это лишние атаки по заражённым.</p>
+<div><span></span><div><b>Книги работают дважды</b>Повышайте Лаки в день героев Дуэли союзов. Сначала вложите все книги в Лаки SR и наберите очки, потом повысьте её до SSR. Книги вернутся, и их можно потратить на очки ещё раз.</div></div>
+</section>
+<section id="propuska"><h2>Пропуска: нужны ли они</h2><p>Сезон можно пройти <b>без покупок</b>: цель, события и рейтинг открыты всем, а бесплатная ветка абонемента выдаёт награды каждый день. Пропуска лишь ускоряют накопление воды и бензина.</p>
+<div><table><thead><tr><th>Что</th><th>Что даёт</th><th>Условия</th></tr></thead><tbody><tr><td>Продвинутая ветка абонемента</td><td>награды сезонного абонемента</td><td>раз за сезон</td></tr><tr><td>Премиум-ветка</td><td>второй очиститель воды</td><td>после продвинутой</td></tr><tr><td>Недельный пропуск</td><td>второй нефтеперерабатывающий завод, +150 устойчивости в бою</td><td>7 дней, можно продлевать</td></tr></tbody></table></div>
+<p>Неиспользованные дни недельного пропуска переходят на пропуск следующего сезона. Пробный купон на неделю можно подарить другу.</p>
+<div><span></span><div><b>Заглядывайте в абонемент каждый день</b>Красная отметка значит, что награды ждут. Бесплатные награды и сундуки недель можно забрать и позже — на второй неделе они ещё доступны.</div></div></section>
+<section id="nedeli"><h2>План по неделям</h2><p>Порядок открытия в штатах может немного отличаться, но общая схема такая:</p>
+<div><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><ul><li><i></i><b>1</b><span>Выбор корабля, кабина без простоя, первые заражённые.</span></li><li><i></i><b>2–3</b><span>Битва за нефть и Морской дракон, затем рыболовный турнир и нос корабля.</span></li><li><i></i><b>4–5</b><span>Подготовка Лаки: звёзды, книги, медали. Шлюпка и гребной винт.</span></li><li><i></i><b>6–8</b><span>Подготовка штата к Аркадии, финал сезона, сбор всех наград.</span></li></ul></div>
+<h3>🏰 Аркадия в конце сезона</h3><p>В конце сезона штат сражается с другим штатом. Это событие называется <b>Аркадия</b> — так же, как здание, за которое идёт бой. Штат, набравший больше очков, получает право атаковать Аркадию соперника.</p><ul><li>Побеждайте в союзных соревнованиях — они приносят очки штату.</li><li>Всем штатом атакуйте грузовики другого штата.</li><li>Личный бой вторичен: решают общий счёт и слаженность атак.</li></ul><p>Проигрыш не означает, что вы теряете что-то навсегда: прямых потерь вроде сброса пакета лидера нет.</p></section>
+<section id="konec"><h2>Конец сезона: что сгорит</h2><div><div><b>Пропадает</b><ul><li>Здания корабля — по таймеру в окне здания</li><li>Бонусы характеристик сезона</li><li>Остатки очищенной воды и бензина</li></ul></div><div><b>Остаётся</b><ul><li>База, войска и герои, в том числе Лаки SSR</li><li>Декор «Покоритель волн» — его бонусы работают и в следующих сезонах</li><li>Монумент сезона в Зале славы</li><li>Неиспользованные дни недельного пропуска</li></ul></div></div>
+<p>В последние дни потратьте воду и бензин, заберите награды абонемента и сундуки цели. Следующий сезон, «Пробуждение драконов», переносит те же механики в драконью тему.</p>
+<a href="/gaidy/sezony/"><span>🗓️</span><div><b>Все сезоны Tiles Survive</b><span>Что общего у всех четырёх сезонов и как к ним готовиться</span></div></a></section>
+<section id="voprosy"><h2>Частые вопросы</h2><details><summary>Сколько длится первый сезон?</summary><p>Восемь недель, около двух месяцев. Старт зависит от прогресса штата.</p></details><details><summary>Какой корабль выбрать?</summary><p>Экономический — почти всем. Военный — тем, у кого уже есть боевая роль. Сменить корабль можно три раза за сезон.</p></details><details><summary>Как повысить Лаки до SSR?</summary><p>Нужны Лаки SR с 10 звёздами, кабина экипажа 26-го уровня и 50 медалей повышения. Все медали приходят при устойчивости 6500.</p></details><details><summary>Когда начинается Битва за нефть?</summary><p>Со второй недели. После выхода из союза участвовать можно только через 48 часов.</p></details><details><summary>Можно ли пройти сезон без доната?</summary><p>Да. Цель, события и рейтинг открыты всем, пропуска лишь ускоряют накопление воды и бензина.</p></details></section>
+<section id="naposledok"><h2>Напоследок</h2><ul><li>До старта прокачайте звёзды Лаки и накопите книги навыков</li><li>В первый день возьмите экономический корабль и вложите монеты океана в «воду и бензин»</li><li>Качайте кабину экипажа без простоя, цель — 30-й уровень</li><li>Не начинайте здания, которые не успеете закончить</li><li>Бейте заражённых с первой недели</li><li>В Битве за нефть берегите якоря и не меняйте союз перед событием</li><li>Повысьте Лаки в день героев и потратьте книги дважды</li><li>В последнюю неделю потратьте воду и бензин и заберите все награды</li></ul></section>
+</article><aside><b>Содержание</b><div></div></aside></div>
+<nav><span></span><a href="/gaidy/sezony/"><small>Следующая статья</small><b>Сезоны в Tiles Survive: что меняется</b></a></nav>
+<section><h2>Читайте также</h2><div><a href="/gaidy/sezony/"><span>Сезоны и штат</span><b>Сезоны в Tiles Survive: что меняется и как готовиться</b><span>7 мин</span></a><a href="/gaidy/rejd-rezervuar/"><span>Союз и события</span><b>Рейд на резервуар: гайд для союза</b><span>8 мин</span></a><a href="/gaidy/pervye-shagi/"><span>Старт</span><b>С чего начать: гайд для новичков</b><span>6 мин</span></a></div></section>
+<div></div>
+</div></div></div></section>
+  <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" data-home id="calcBack"></button>
-    <h2 class="vt" data-i18n="calc_h">Калькуляторы героев</h2>
+    <h2 class="vt" data-i18n="calc_h">Калькулятор героев Tiles Survive</h2>
     <div class="calc-mode" role="tablist">
       <button role="tab" id="calcTStars" data-i18n="calc_tab_stars">Звёзды</button>
       <button role="tab" id="calcTBooks" data-i18n="calc_tab_books">Навыки</button>
@@ -3328,13 +3389,13 @@ body.work .panel{box-shadow:none}
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Подключить свой союз</button>
     </div>
     <p class="hint m0" data-i18n="calc_note">Данные версии игры 2.6.200. Перед большими тратами сверяйте цену в игре.</p>
-  </div></section>
+  </div></section></template>
 
   <!-- PLAYER PAGE -->
-  <section class="view" id="v-player"><div id="pfBody" class="pf"></div></section>
+  <template data-lazy><section class="view" id="v-player"><div id="pfBody" class="pf"></div></section></template>
 
   <!-- PROFILE -->
-  <section class="view" id="v-profile">
+  <template data-lazy><section class="view" id="v-profile">
     <div class="vh"><div><h2 class="vt" data-i18n="prof_h">Профиль</h2><p id="profLead" data-i18n="prof_p">По этим координатам вас ищут, когда кидают бафы.</p></div></div>
     <div class="seg vs-tabs prof-tabs" role="tablist"><button role="tab" data-proftab="data" data-i18n="prof_tab_data">Мои данные</button><button role="tab" data-proftab="set" data-i18n="prof_tab_set">Настройки</button></div>
     <div id="pfMine" class="pf"></div>
@@ -3398,10 +3459,10 @@ body.work .panel{box-shadow:none}
       <div class="hd-pair"><button class="btn ghost sm" type="button" id="hdSpin" data-i18n="hd_spin">Показать оборот</button><button class="btn ghost sm" type="button" id="hdReset" data-i18n="hd_reset">Вернуть как было</button></div>
     </div>
     </div>
-  </section>
+  </section></template>
 
   <!-- OWNER (service creator) -->
-  <section class="view" id="v-owner">
+  <template data-lazy><section class="view" id="v-owner">
     <!-- one header for every tab: the tab's name, when the numbers were loaded, Refresh and Settings -->
     <div class="vh own-head">
       <div><h2 class="vt" id="ownTitle"></h2><p class="m0" id="ownUpd" aria-live="polite"></p></div>
@@ -3443,10 +3504,10 @@ body.work .panel{box-shadow:none}
       <div class="stack" style="gap:12px;max-width:720px" id="castList"></div>
       <div class="stack g12" id="castLog"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- HQ (R5 / R4) -->
-  <section class="view" id="v-hq">
+  <template data-lazy><section class="view" id="v-hq">
     <div class="vh"><div><h2 class="vt" data-i18n="hq_h">Штаб</h2><p data-i18n="hq_p">Участники, ранги, заявки, жалобы и настройки. Видят только R5 и R4.</p></div><div class="mascot float" style="--glow:#ffc83d" aria-hidden="true"><img src="/art/web/heroes/obelisk.webp" alt="" width="213" height="400" loading="lazy"></div></div>
     <!-- HQ is split into tabs by topic; counters show where something is waiting -->
     <div class="seg hq-tabs" role="tablist">
@@ -3583,7 +3644,7 @@ body.work .panel{box-shadow:none}
         <div class="panel pad stack" id="allyMore"></div>
       </div>
     </div>
-  </section>
+  </section></template>
   <div class="app-foot" id="appFoot" hidden><div class="foot-pair"><button class="btn ghost sm" type="button" data-tab="help"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="help_btn">Вопросы и ответы</span></button><button class="btn ghost sm" type="button" data-about><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="about_btn">О сервисе</span></button></div><p class="foot foot-own"><span data-i18n="foot_own">by Vasilev</span> · <a href="mailto:support@shtabsoyuza.ru">support@shtabsoyuza.ru</a></p><details class="foot foot-who"><summary data-i18n="foot_who">О владельце</summary><p data-i18n="foot_who_t">Владелец сайта — Васильев Иван Андреевич, частное лицо, Москва. Почта для писем, в том числе официальных: support@shtabsoyuza.ru</p></details></div>
 </div>
 
@@ -3594,7 +3655,8 @@ body.work .panel{box-shadow:none}
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" data-i18n="undo">Отменить</button></div>
 
 
+<script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=945b6b5e99"></script>
+<script src="/app.js?v=49a2e2654a"></script>
 </body>
 </html>

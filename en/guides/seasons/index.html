@@ -19,7 +19,7 @@
 <meta name="apple-mobile-web-app-title" content="Alliance HQ">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Tiles Survive seasons: what changes and how to prepare | Alliance HQ</title>
-<meta name="description" content="All four Tiles Survive seasons: Wave of Fury, Awakening of Dragons, Noctis Descent and Blizzard Era. What changes at the start, what disappears at the end and how to prepare.">
+<meta name="description" content="All four Tiles Survive seasons: Wave of Fury, Awakening of Dragons, Noctis Descent and Blizzard Era. What changes at the start and how to prepare.">
 <link rel="canonical" href="https://shtabsoyuza.ru/en/guides/seasons/">
 <!-- the two languages of the same page; section_pages.py puts each section's own addresses here -->
 <link rel="alternate" hreflang="ru" href="https://shtabsoyuza.ru/gaidy/sezony/">
@@ -30,15 +30,15 @@
 <meta property="og:site_name" content="Alliance HQ">
 <meta property="og:url" content="https://shtabsoyuza.ru/en/guides/seasons/">
 <meta property="og:title" content="Tiles Survive seasons: what changes and how to prepare">
-<meta property="og:description" content="All four Tiles Survive seasons: Wave of Fury, Awakening of Dragons, Noctis Descent and Blizzard Era. What changes at the start, what disappears at the end and how to prepare.">
-<meta property="og:image" content="https://shtabsoyuza.ru/art/web/og3-en.jpg">
+<meta property="og:description" content="All four Tiles Survive seasons: Wave of Fury, Awakening of Dragons, Noctis Descent and Blizzard Era. What changes at the start and how to prepare.">
+<meta property="og:image" content="https://shtabsoyuza.ru/art/web/guides/cover-sezony.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="678">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/og3-en.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tiles Survive seasons: what changes and how to prepare", "url": "https://shtabsoyuza.ru/en/guides/seasons/", "description": "All four Tiles Survive seasons: Wave of Fury, Awakening of Dragons, Noctis Descent and Blizzard Era. What changes at the start, what disappears at the end and how to prepare.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Alliance HQ", "item": "https://shtabsoyuza.ru/en/"}, {"@type": "ListItem", "position": 2, "name": "Tiles Survive guides", "item": "https://shtabsoyuza.ru/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Tiles Survive seasons: what changes and how to prepare", "item": "https://shtabsoyuza.ru/en/guides/seasons/"}]}}</script>
+<meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/guides/cover-sezony.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tiles Survive seasons: what changes and how to prepare", "url": "https://shtabsoyuza.ru/en/guides/seasons/", "description": "All four Tiles Survive seasons: Wave of Fury, Awakening of Dragons, Noctis Descent and Blizzard Era. What changes at the start and how to prepare.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Alliance HQ", "item": "https://shtabsoyuza.ru/en/"}, {"@type": "ListItem", "position": 2, "name": "Tiles Survive guides", "item": "https://shtabsoyuza.ru/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Tiles Survive seasons: what changes and how to prepare", "item": "https://shtabsoyuza.ru/en/guides/seasons/"}]}, "mainEntityOfPage": "https://shtabsoyuza.ru/en/guides/seasons/", "author": {"@type": "Organization", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/", "logo": {"@type": "ImageObject", "url": "https://shtabsoyuza.ru/art/app/icon-512.png"}}, "publisher": {"@type": "Organization", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/", "logo": {"@type": "ImageObject", "url": "https://shtabsoyuza.ru/art/app/icon-512.png"}}, "datePublished": "2026-11-27", "dateModified": "2026-11-27", "image": "https://shtabsoyuza.ru/art/web/guides/cover-sezony.jpg"}</script>
 <script>
 // inside a function: a name declared here at the top would clash with a name of the minified app.js (the site once stopped loading over "th")
 (function(){
@@ -845,6 +845,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .cta-band p{color:var(--muted)}
 /* home page tiles: one per section, each opens its demo for a guest */
 .land-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.land-tools-h + .land-tiles{margin-top:0}
 .land-tiles > .tile{grid-column:span 2}.land-tiles > .tile-half{grid-column:span 3}
 .tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;align-items:center;gap:12px 12px;padding:20px;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
 .tile > :not(.ic):not(b):not(.tile-go){grid-column:1/-1}
@@ -2745,11 +2746,11 @@ body.work .panel{box-shadow:none}
     b.hidden = false;
   }, 15000);
   </script>
-  <section class="view" id="v-land">
+  <template data-lazy><section class="view" id="v-land">
     <div class="hero">
       <div class="stack g20">
-        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">For Tiles Survive alliances</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">What's new</span></button></div>
-        <h2 class="land-h" data-i18n="land_h">Buffs, power and order in your alliance, <em>all in one HQ</em></h2>
+        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">A free service for alliances</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">What's new</span></button></div>
+        <h2 class="land-h" data-i18n="land_h">Alliance HQ for Tiles Survive: <em>buffs, alliance duel and raid</em></h2>
         <p class="lead" data-i18n="land_lead">Your buff turn, notifications and raid plan, in a browser or in Telegram. And your R5 and R4 run the alliance from their phone.</p>
         <div class="land-acts">
         <div class="ctas" id="landCtas">
@@ -2768,6 +2769,7 @@ body.work .panel{box-shadow:none}
     </div>
 
     <!-- short tiles: each opens the section's demo for a guest (the big blocks live in #v-demo now) -->
+    <div class="steps-h land-tools-h"><h2 style="font-size:clamp(20px,4vw,28px)" data-i18n="land_tools_h">Tools for your Tiles Survive alliance</h2></div>
     <div class="land-tiles" id="landTiles">
       <button class="panel tile" type="button" data-tab="now"><span class="ic"><img src="/art/web/build.png" alt="" width="40" height="40"></span><b data-i18n="nav_now">Buffs</b><span class="tp" data-i18n="tile_now">The buff queue moves by itself, no need to watch the chat.</span><i class="tile-go" aria-hidden="true"></i></button>
       <button class="panel tile" type="button" data-tab="power"><span class="ic"><svg class="t-grass"><use href="#i-shield"/></svg></span><b data-i18n="nav_power">Power</b><span class="tp" data-i18n="tile_power">Log your squads' power in a minute and see your growth week by week.</span><i class="tile-go" aria-hidden="true"></i></button>
@@ -2784,7 +2786,7 @@ body.work .panel{box-shadow:none}
     <section class="spot spot-nt spot-sm">
         <div class="spot-txt">
           <span class="eyebrow" data-i18n="sp3_eye">Telegram · VK · browser</span>
-          <h2 data-i18n="sp3_h">A bot in your alliance chat, and personal notifications</h2>
+          <h2 data-i18n="sp3_h">A bot for your alliance chat in Telegram and VK</h2>
           <p data-i18n="sp3_p">Telegram, VK or your phone's browser. Players hear when their turn comes, get the raid plan and news, and the bot in the alliance chat posts whose turn it is and the duel results.</p>
         </div>
         <div class="spot-demo" aria-hidden="true">
@@ -2803,7 +2805,7 @@ Next: Velmora</p>
         </div>
     </section>
 
-    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">How to start</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">Four steps and your alliance is in</h2></div>
+    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">How to start</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">How to add your alliance: four steps</h2></div>
     <div class="steps">
       <div class="panel step"><span class="num">1</span><div><h3 data-i18n="s1_h">R5 or R4 creates the alliance</h3><p data-i18n="s1_p">Name, tag and state. The creator becomes R5 and can hand the role to the leader later.</p></div></div>
       <div class="panel step"><span class="num">2</span><div><h3 data-i18n="sr_h">Load the alliance list</h3><p data-i18n="sr_p">A few screenshots of the alliance list and HQ knows everyone: who hasn't signed up yet, and who scored nothing in the alliance duel.</p></div></div>
@@ -2822,10 +2824,10 @@ Next: Velmora</p>
     <!-- every section has its own address; deploy.sh publishes a copy of this page at each one -->
     <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">The HQ's sections</span><a href="/en/buffs/" data-tab="now" data-i18n="seo_bafy">Buffs</a><a href="/en/buff-queue/" data-tab="queue" data-i18n="seo_queue">Buff queue</a><a href="/en/squad-power/" data-tab="power" data-i18n="seo_bm">Squad power</a><a href="/en/reservoir-raid/" data-tab="raid" data-i18n="seo_rejd">Reservoir raid</a><a href="/en/alliance-duel/" data-tab="vs" data-i18n="seo_vs">Alliance duel (VS)</a><a href="/en/news/" data-tab="news" data-i18n="seo_news">Alliance news</a><a href="/en/leaders/" data-tab="hq" data-i18n="seo_hq">HQ for R4 and R5</a><a href="/en/hero-calculator/" data-tab="calc" data-i18n="seo_calc">Hero calculator</a><a href="/en/state-map/" data-tab="map" data-i18n="seo_map">State map</a><a href="/en/guides/" data-tab="guides" data-i18n="seo_guides">Game guides</a><a href="/en/help/" data-tab="help" data-i18n="seo_help">FAQ</a></nav>
     <p class="foot" data-i18n="foot">Alliance HQ is a fan-made service, not affiliated with the makers of Tiles Survive.</p>
-  </section>
+  </section></template>
 
   <!-- DEMO: a guest's look at a section; the home page's big blocks moved here, live made-up data comes page by page -->
-  <section class="view" id="v-demo">
+  <template data-lazy><section class="view" id="v-demo">
     <div class="vh"><div><span class="eyebrow" data-i18n="demo_eye">Section preview</span><h2 class="vt" id="demoH"></h2><p id="demoP"></p></div></div>
     <div class="demo-part" data-demo="now" hidden>
       <section class="spot solo">
@@ -3115,18 +3117,18 @@ Next: Velmora</p>
       <div><h2 style="font-size:clamp(19px,3.6vw,24px)" data-i18n="demo_cta_h">Try it in your alliance</h2><p data-i18n="demo_cta_p">Free, and it takes a couple of minutes to set up.</p></div>
       <div class="ctas demo-ctas"><button class="btn bolt" data-goauth="create"><svg><use href="#i-add"/></svg><span data-i18n="land_cta_create">Add your alliance</span></button><button class="btn ghost" data-goauth="invite" data-i18n="land_cta_invite">I have an invite</button></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- AUTH -->
-  <section class="view" id="v-auth">
+  <template data-lazy><section class="view" id="v-auth">
     <div class="auth">
       <img class="isl" src="/art/web/island.png" alt="" width="840" height="470">
       <div class="panel" id="authCard"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- NOW -->
-  <section class="view" id="v-now">
+  <template data-lazy><section class="view" id="v-now">
     <div class="vh"><div><h2 class="vt" data-i18n="now_h">Who gets buffs now</h2><p data-i18n="now_p">Find the settlement by its coordinates, send the buff in the game, then mark it here.</p></div></div>
     <div class="pinslot"></div>
     <div id="evNow"></div>
@@ -3138,10 +3140,10 @@ Next: Velmora</p>
       <div data-i18n="how2"><b>The quota is calculated for you</b>It's based on the days left on the timer. About 2.5 days remain after the quota.</div>
       <div data-i18n="how3"><b>Your buff every 2 days</b>You can't mark more often. The recipient sees who marked and can report a buff that never arrived.</div>
     </div>
-  </section>
+  </section></template>
 
   <!-- QUEUE -->
-  <section class="view" id="v-queue">
+  <template data-lazy><section class="view" id="v-queue">
     <div class="vh">
       <div><h2 class="vt" data-i18n="q_h">Queue</h2></div>
     </div>
@@ -3153,10 +3155,10 @@ Next: Velmora</p>
     <div class="panel pad qcheck" id="qCheck" data-qw="check" hidden></div>
     <div class="panel qwrap" id="qwrap" data-qw="list"></div>
     <p class="qfoot" id="qsum" data-qw="sum"></p>
-  </section>
+  </section></template>
 
   <!-- JOIN -->
-  <section class="view" id="v-join">
+  <template data-lazy><section class="view" id="v-join">
     <div class="vh"><div><h2 class="vt" data-i18n="join_h">Sign up for buffs</h2><p data-i18n="join_p">Your nickname and coordinates come from your profile. Make sure they're up to date.</p></div></div>
     <div class="formgrid">
       <form class="panel pad stack g20" id="joinForm" novalidate>
@@ -3183,10 +3185,10 @@ Next: Velmora</p>
         <div class="stack g12" id="myEntries"></div>
       </aside>
     </div>
-  </section>
+  </section></template>
 
   <!-- POWER -->
-  <section class="view" id="v-power">
+  <template data-lazy><section class="view" id="v-power">
     <div class="vh"><div><h2 class="vt" data-i18n="pw_h">Alliance power</h2><p data-i18n="pw_p">Power is in millions. Update it once or twice a week; the whole alliance sees the table.</p></div><div class="mascot" style="--glow:#3fe39a;--mw:150px;--sink:10%" aria-hidden="true"><img src="/art/web/heroes/brute.webp" alt="" width="460" height="413" loading="lazy"></div></div>
     <div class="pinslot"></div>
     <div class="stats" id="pwStats" data-pw="stats"></div>
@@ -3210,24 +3212,24 @@ Next: Velmora</p>
     </div>
     <div class="panel pw-seed" id="pwSeed" data-pw="seed" hidden></div>
     <p class="hint" id="pwDemoNote" style="margin-top:16px" data-i18n="pw_demo_note">Demo: power numbers come from your spreadsheet; growth history and dates are made up for the charts.</p>
-  </section>
+  </section></template>
 
   <!-- RAID -->
-  <section class="view" id="v-raid">
+  <template data-lazy><section class="view" id="v-raid">
     <div class="vh"><div><h2 class="vt" data-i18n="raid_h">Reservoir Raid</h2><p id="raidSub" data-rw="sub"></p></div><div class="mascot" style="--glow:#ff6a4d;--sink:9%" aria-hidden="true"><img src="/art/web/heroes/boss.webp" alt="" width="300" height="400" loading="lazy"></div></div>
     <div id="raidBody" data-rw="body"></div>
-  </section>
+  </section></template>
 
   <!-- ALLIANCE VS -->
-  <section class="view" id="v-vs">
+  <template data-lazy><section class="view" id="v-vs">
     <div class="vh"><div><h2 class="vt" data-i18n="vs_h">Alliance VS</h2><p id="vsSub"></p></div><div class="mascot" style="--glow:#b47bff" aria-hidden="true"><img src="/art/web/heroes/gent.webp" alt="" width="292" height="400" loading="lazy"></div></div>
     <div id="vsBody" data-vw="body"></div>
     <input type="file" id="vsFiles" accept="image/*" multiple hidden>
     <input type="file" id="rosterFiles" accept="image/*" multiple hidden>
-  </section>
+  </section></template>
 
   <!-- NEWS -->
-  <section class="view" id="v-news">
+  <template data-lazy><section class="view" id="v-news">
     <div class="vh">
       <div><h2 class="vt" data-i18n="news_h">News and notes</h2><p data-i18n="news_p">Announcements from alliance leaders and useful how-tos.</p></div>
       <div class="mascot" style="--glow:#6fb8ff" aria-hidden="true"><img src="/art/web/heroes/news.webp" alt="" width="279" height="400" loading="lazy"></div>
@@ -3247,14 +3249,33 @@ Next: Velmora</p>
       <div class="panel" id="newsList" data-nw="list"></div>
       <div class="panel" id="guidesBox" data-nw="guides"></div>
     </div>
-  </section>
+  </section></template>
 
-  <section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section>
-  <section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section>
-  <section class="view on" id="v-guides"><div id="guidesBody"><h1>Tiles Survive seasons: what changes and how to prepare</h1><p>All four Tiles Survive seasons: Wave of Fury, Awakening of Dragons, Noctis Descent and Blizzard Era. What changes at the start, what disappears at the end and how to prepare.</p></div></section>
-  <section class="view" id="v-calc"><div class="calc-wrap">
+  <template data-lazy><section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section></template>
+  <section class="view on" id="v-guides"><div id="guidesBody"><div style="max-width:820px;margin:0 auto;padding:0 16px 40px"><div>
+<header><span>Seasons &amp; state</span><h1>Tiles Survive seasons: what changes and how to prepare</h1><div><span>6 min read</span><span>27.11.2026</span></div></header>
+<aside><h2>Key points in 30 seconds</h2><ul><li>There are four seasons: Wave of Fury, Awakening of Dragons, Noctis Descent and Blizzard Era.</li><li>A season lasts 8 weeks. It starts when your state is ready, so a neighbouring state may be in a different season.</li><li>At the start, every city on the map is free again, and the season has its own main stat: without it, you barely hurt the infected.</li><li>The season hero is promoted from SR to SSR and stays with you for good.</li><li>At the end, seasonal buildings and bonuses are gone: spend seasonal resources before the finale.</li></ul></aside>
+<div><article>
+<section id="en-what"><h2>What a season is</h2><p>A <b>season</b> is a big <b>8-week</b> cycle on top of the regular game. It changes the map and the rules: each season has its own goal, buildings, resources and alliance battles.</p><p>A season doesn't start by the calendar but by your <b>state's progress</b>. So one state can be in season three while the next one is already in season four. For the season ranking, states are grouped in eights.</p><p>Everything about the season sits in one window, the <b>Season Center</b>. Its tabs:</p><div><span><i>🎯</i>Goal and main stat</span><span><i>📅</i>Season progress</span><span><i>🏆</i>Ranking and groups</span><span><i>🏗️</i>Seasonal buildings</span><span><i>🎁</i>Pass and weekly pass</span></div><div><span></span><div><b>Which season you're in</b>The season's number and name are in the Season Center, along with the timer to the end.</div></div></section>
+<section id="en-four"><h2>The four seasons in order</h2><p>The themes differ, the structure doesn't: a main stat that grows from the seasonal building, seasonal resources, a hero to promote and an alliance battle.</p><div><div><div><span>I</span><div><small>Season 1</small><b>Wave of Fury</b></div><span>🚢</span></div><p>The map turns into sea and cities into islands. Every player gets a ship: economy or war.</p><dl><div><dt>Main stat</dt><dd>Corrosion Resistance</dd></div><div><dt>What to upgrade</dt><dd>the ship and its crew cabin to level 30</dd></div><div><dt>Resources</dt><dd>purified water, gasoline, deep-sea oil</dd></div><div><dt>Hero</dt><dd>Lucky, SR → SSR</dd></div><div><dt>Alliance battle</dt><dd>Oil Battle, fishing tournament</dd></div></dl><a href="/en/guides/season-1/">Full season guide →</a></div><div><div><span>II</span><div><small>Season 2</small><b>Awakening of Dragons</b></div><span>🐉</span></div><p>Dragons broke loose from the Flying Island. Every player raises a dragon companion and feeds it all season.</p><dl><div><dt>Main stat</dt><dd>Dragon Power Resistance</dd></div><div><dt>What to upgrade</dt><dd>the dragon companion and seven seasonal buildings</dd></div><div><dt>Resources</dt><dd>dragon DNA, dragon fruit</dd></div><div><dt>Hero</dt><dd>Sergeant, SR → SSR</dd></div><div><dt>Alliance battle</dt><dd>Gene Clash, Dragon Isle Clash</dd></div></dl></div><div><div><span>III</span><div><small>Season 3</small><b>Noctis Descent</b></div><span>🗼</span></div><p>Darkness covers the map. The Lighthouse lights up the area, and states split into two factions: Blade of Light and Scythe of Night.</p><dl><div><dt>Main stat</dt><dd>Darkness Resistance</dd></div><div><dt>What to upgrade</dt><dd>the Lighthouse, seasonal buildings and the owl companion</dd></div><div><dt>Resources</dt><dd>red copper (alliances fight for it), quartz, tungsten</dd></div><div><dt>Hero</dt><dd>Chef, SR → SSR</dd></div><div><dt>Alliance battle</dt><dd>Copper Battle, Clash of Light and Night, Trade Contest</dd></div></dl></div><div><div><span>IV</span><div><small>Season 4</small><b>Blizzard Era</b></div><span>❄️</span></div><p>The darkness broke the day-night cycle, and frost and blizzards came. Fuel runs short, supplies travel by sled, and states split into Frost Court and Coal League.</p><dl><div><dt>Main stat</dt><dd>season progress points</dd></div><div><dt>What to upgrade</dt><dd>the Inferno Furnace, seasonal stations and the Ice Giant</dd></div><div><dt>Resources</dt><dd>gas (alliances fight for it), coal, foil</dd></div><div><dt>Hero</dt><dd>Travis, SR → SSR</dd></div><div><dt>Alliance battle</dt><dd>Battle of Ice and Flame for gas, Doomsday Express by sled</dd></div></dl></div></div><div><span></span><div><b>Seasons go in order</b>Every state goes through them one by one: sea first, then dragons, darkness and blizzard.</div></div></section>
+<section id="en-start"><h2>What changes at the start</h2><div><div><span>🏙️</span><b>Cities are free again</b><span>Every city on the map resets. Alliances capture them all over again.</span></div><div><span>🧟</span><b>Infected get tougher</b><span>They have their own resistance. If your main stat is far lower, you deal almost no damage.</span></div><div><span>🏗️</span><b>Seasonal buildings</b><span>The main building raises your stat, the rest give resources and speed bonuses. Some open week by week.</span></div></div><p>You don't have to match an infected's resistance exactly. If the gap is small, your squad's overall power can push through. If it's big, the fight barely moves.</p><h3>Alliance buffs</h3><p>The alliance upgrades its seasonal building and unlocks building and research buffs step by step:</p><ol><li><b>5%</b>building</li><li><b>10%</b>building</li><li><b>5%</b>research</li><li><b>10%</b>research</li><li><b>15%</b>building</li><li><b>15%</b>research</li><small>Without paying, reaching 15% takes about a week and a half.</small></ol><a href="/en/buff-queue/"><span>🛰️</span><div><b>The buff queue in Alliance HQ</b><span>Join the queue, and the site reminds you when it's your turn.</span></div></a></section>
+<section id="en-rhythm"><h2>Season rhythm, week by week</h2><p>The order of events can differ a little between states, but the outline is the same:</p><div><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><ul><li><i></i><b>1</b><span>Start: pick a ship or lighthouse, first goal rewards, hunting the infected.</span></li><li><i></i><b>2–3</b><span>Alliance battles and side events open.</span></li><li><i></i><b>4–5</b><span>Getting the season hero ready for promotion.</span></li><li><i></i><b>6–8</b><span>State vs state, the season finale, last rewards.</span></li></ul></div><h3>State vs state at the end</h3><p>In the last weeks, a state-vs-state contest (KvK) joins the alliance scores. The state with more points gets to attack the rival's capital. Total score and coordinated attacks decide it, not personal power.</p><div><span></span><div><b>Don't switch alliances before battles</b>After leaving an alliance, you can't join seasonal alliance battles or attack alliance centers for 48 hours.</div></div></section>
+<section id="en-hero"><h2>The season hero: SR → SSR</h2><p>Season goal chests contain <b>promotion medals</b>. They promote an SR hero to SSR. Each season has its own: Lucky in season one, Sergeant in season two, Chef in season three and Travis in season four.</p><div><div><span>SR</span>season hero</div><span>➜</span><div><span>SSR</span>yours for good</div></div><p>Save hero shards and skill books in advance. On promotion, skill levels reset and every spent book comes back.</p><div><span></span><div><b>Books that count twice</b>Promote on hero development day in Alliance Duel. Put all your books into the SR hero first and score the points, then promote. The books come back, and you can spend them again.</div></div></section>
+<section id="en-end"><h2>Season end: what's gone</h2><div><div><b>Gone</b><ul><li>Seasonal buildings, on the timer shown in the building's window</li><li>Season stat bonuses</li><li>Unspent seasonal resources</li></ul></div><div><b>Stays</b><ul><li>Your settlement, troops and heroes</li><li>The promoted season hero</li><li>Seasonal decor: at higher levels it gives bonuses in later seasons too</li><li>The season monument, in the Hall of Glory</li></ul></div></div><div><span></span><div><b>Don't leave it to the last day</b>Seasonal resources can't be refunded. Don't sink them into a building you won't finish, and spend everything before the season ends.</div></div></section>
+<section id="en-prep"><h2>How to prepare for a season</h2><ol><li><span>1</span><span>🔎</span><div><b>Find out which season and when</b><span>The number and timer are in the Season Center. If the previous one is still on, spend its resources.</span></div></li><li><span>2</span><span>⚡</span><div><b>Save speed-ups and resources</b><span>Seasonal buildings need investment from day one and open week by week.</span></div></li><li><span>3</span><span>🦸</span><div><b>Get the season hero ready</b><span>Shards, stars and skill books, before promotion opens.</span></div></li><li><span>4</span><span>🤝</span><div><b>Agree with your alliance</b><span>Who goes where in alliance battles. Don't switch alliances before fights.</span></div></li><li><span>5</span><span>🎁</span><div><b>Collect rewards every day</b><span>A red dot on a Season Center tab means rewards are waiting. Anything missed one week can still be claimed the next.</span></div></li></ol></section>
+<section id="en-mistakes"><h2>Common mistakes</h2><ul><li>Hoarding seasonal resources "for later": they vanish at the end</li><li>Investing in a building you won't finish</li><li>Fighting infected when your stat is far below their resistance</li><li>Spending skill books before the season hero's promotion</li><li>Switching alliances right before an alliance battle</li><li>Taking the war ship while you still need to grow: most players need the economy one</li></ul></section>
+<section id="en-map"><h2>The state map</h2><p>The map changes with the season: sea and islands in season one, darkness around lighthouses in season three, snow in season four. Cities give the alliance seasonal resources, so the map shapes how your alliance moves toward the center.</p><a href="/en/state-map/"><span>🗺️</span><div><b>The state map in Alliance HQ</b><span>Mark alliance targets, rally points and neighbours on your season's map and share the picture in chat.</span></div></a></section>
+<section id="en-faq"><h2>FAQ</h2><details><summary>How many seasons are in Tiles Survive?</summary><p>Four: Wave of Fury, Awakening of Dragons, Noctis Descent and Blizzard Era.</p></details><details><summary>Why are my friends in a different season?</summary><p>A season starts by state progress, not by the calendar. If your friends are in another state, their season can differ.</p></details><details><summary>Do I have to pay for the season?</summary><p>No, you can play without paying: the goal, events and ranking are open to everyone, and free rewards come every day. With season passes, though, all the building goes much faster.</p></details></section>
+<section id="en-final"><h2>Final word</h2><div><p>Every season is 8 weeks built around one main stat. Raise it through the seasonal building, fight infected you can handle and stick together in alliance battles.</p><p>By the finale, turn everything seasonal into something permanent: the hero, decor and rewards. The rest leaves with the season.</p></div></section>
+</article><aside><b>Contents</b><div></div></aside></div>
+<nav><span></span><a href="/en/guides/reservoir-raid/"><small>Next guide</small><b>Reservoir raid: alliance guide</b></a></nav>
+<section><h2>Read also</h2><div><a href="/en/guides/reservoir-raid/"><span>Alliance &amp; events</span><b>Reservoir raid: alliance guide</b><span>7 min</span></a><a href="/en/guides/research/"><span>Research</span><b>Research: what to research first</b><span>5 min</span></a><a href="/en/guides/first-steps/"><span>Start</span><b>How to start: beginner guide</b><span>5 min</span></a></div></section>
+<div></div>
+</div></div></div></section>
+  <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" data-home id="calcBack"></button>
-    <h2 class="vt" data-i18n="calc_h">Hero calculators</h2>
+    <h2 class="vt" data-i18n="calc_h">Tiles Survive hero calculator</h2>
     <div class="calc-mode" role="tablist">
       <button role="tab" id="calcTStars" data-i18n="calc_tab_stars">Stars</button>
       <button role="tab" id="calcTBooks" data-i18n="calc_tab_books">Skills</button>
@@ -3328,13 +3349,13 @@ Next: Velmora</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Add your alliance</button>
     </div>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
-  </div></section>
+  </div></section></template>
 
   <!-- PLAYER PAGE -->
-  <section class="view" id="v-player"><div id="pfBody" class="pf"></div></section>
+  <template data-lazy><section class="view" id="v-player"><div id="pfBody" class="pf"></div></section></template>
 
   <!-- PROFILE -->
-  <section class="view" id="v-profile">
+  <template data-lazy><section class="view" id="v-profile">
     <div class="vh"><div><h2 class="vt" data-i18n="prof_h">Profile</h2><p id="profLead" data-i18n="prof_p">Players use these coordinates to find you when they send buffs.</p></div></div>
     <div class="seg vs-tabs prof-tabs" role="tablist"><button role="tab" data-proftab="data" data-i18n="prof_tab_data">My data</button><button role="tab" data-proftab="set" data-i18n="prof_tab_set">Settings</button></div>
     <div id="pfMine" class="pf"></div>
@@ -3398,10 +3419,10 @@ Next: Velmora</p>
       <div class="hd-pair"><button class="btn ghost sm" type="button" id="hdSpin" data-i18n="hd_spin">Show a turn</button><button class="btn ghost sm" type="button" id="hdReset" data-i18n="hd_reset">Reset</button></div>
     </div>
     </div>
-  </section>
+  </section></template>
 
   <!-- OWNER (service creator) -->
-  <section class="view" id="v-owner">
+  <template data-lazy><section class="view" id="v-owner">
     <!-- one header for every tab: the tab's name, when the numbers were loaded, Refresh and Settings -->
     <div class="vh own-head">
       <div><h2 class="vt" id="ownTitle"></h2><p class="m0" id="ownUpd" aria-live="polite"></p></div>
@@ -3443,10 +3464,10 @@ Next: Velmora</p>
       <div class="stack" style="gap:12px;max-width:720px" id="castList"></div>
       <div class="stack g12" id="castLog"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- HQ (R5 / R4) -->
-  <section class="view" id="v-hq">
+  <template data-lazy><section class="view" id="v-hq">
     <div class="vh"><div><h2 class="vt" data-i18n="hq_h">HQ</h2><p data-i18n="hq_p">Members, ranks, requests, reports and settings. Only R5 and R4 see this.</p></div><div class="mascot float" style="--glow:#ffc83d" aria-hidden="true"><img src="/art/web/heroes/obelisk.webp" alt="" width="213" height="400" loading="lazy"></div></div>
     <!-- HQ is split into tabs by topic; counters show where something is waiting -->
     <div class="seg hq-tabs" role="tablist">
@@ -3583,7 +3604,7 @@ Next: Velmora</p>
         <div class="panel pad stack" id="allyMore"></div>
       </div>
     </div>
-  </section>
+  </section></template>
   <div class="app-foot" id="appFoot" hidden><div class="foot-pair"><button class="btn ghost sm" type="button" data-tab="help"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="help_btn">FAQ</span></button><button class="btn ghost sm" type="button" data-about><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="about_btn">About the service</span></button></div><p class="foot foot-own"><span data-i18n="foot_own">by Vasilev</span> · <a href="mailto:support@shtabsoyuza.ru">support@shtabsoyuza.ru</a></p><details class="foot foot-who"><summary data-i18n="foot_who">About the owner</summary><p data-i18n="foot_who_t">Site owner: Ivan Vasilev, a private person, Moscow, Russia. Email for any letters, including official ones: support@shtabsoyuza.ru</p></details></div>
 </div>
 
@@ -3594,7 +3615,8 @@ Next: Velmora</p>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" data-i18n="undo">Undo</button></div>
 
 
+<script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=945b6b5e99"></script>
+<script src="/app.js?v=49a2e2654a"></script>
 </body>
 </html>

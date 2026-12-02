@@ -18,8 +18,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Alliance HQ">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Alliance HQ: tools for Tiles Survive alliances — buffs, duel, raid, state map</title>
-<meta name="description" content="Free tools for Tiles Survive alliances: a buff queue with fair shares, alliance duel (VS) points read from screenshots by AI, squad power, reservoir raid groups, a hero calculator, a state map planner and a Telegram bot.">
+<title>Tiles Survive alliance tools — buff queue, duel (VS) and raid | Alliance HQ</title>
+<meta name="description" content="Free tools for Tiles Survive alliances: a buff queue, alliance duel (VS) points from screenshots, squad power, reservoir raid groups and a Telegram bot.">
 <link rel="canonical" href="https://shtabsoyuza.ru/en/">
 <!-- the two languages of the same page; section_pages.py puts each section's own addresses here -->
 <link rel="alternate" hreflang="ru" href="https://shtabsoyuza.ru/">
@@ -38,7 +38,7 @@
 <meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/og3-en.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Alliance HQ", "alternateName": "Штаб союза", "url": "https://shtabsoyuza.ru/en/", "applicationCategory": "GameApplication", "operatingSystem": "Web, iOS, Android, Telegram", "inLanguage": "en", "description": "Free tools for Tiles Survive alliances: a buff queue with fair shares, alliance duel (VS) points read from screenshots by AI, squad power, reservoir raid groups, a hero calculator, a state map planner and a Telegram bot.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Alliance HQ", "alternateName": "Штаб союза", "url": "https://shtabsoyuza.ru/en/", "applicationCategory": "GameApplication", "operatingSystem": "Web, iOS, Android, Telegram", "inLanguage": "en", "description": "Free tools for Tiles Survive alliances: a buff queue, alliance duel (VS) points from screenshots, squad power, reservoir raid groups and a Telegram bot.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script>
 // inside a function: a name declared here at the top would clash with a name of the minified app.js (the site once stopped loading over "th")
 (function(){
@@ -845,6 +845,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .cta-band p{color:var(--muted)}
 /* home page tiles: one per section, each opens its demo for a guest */
 .land-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.land-tools-h + .land-tiles{margin-top:0}
 .land-tiles > .tile{grid-column:span 2}.land-tiles > .tile-half{grid-column:span 3}
 .tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;align-items:center;gap:12px 12px;padding:20px;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
 .tile > :not(.ic):not(b):not(.tile-go){grid-column:1/-1}
@@ -2748,8 +2749,8 @@ body.work .panel{box-shadow:none}
   <section class="view on" id="v-land">
     <div class="hero">
       <div class="stack g20">
-        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">For Tiles Survive alliances</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">What's new</span></button></div>
-        <h1 data-i18n="land_h">Buffs, power and order in your alliance, <em>all in one HQ</em></h1>
+        <div class="hero-top"><span class="eyebrow" data-i18n="land_eyebrow">A free service for alliances</span><button class="ver-pill" type="button" data-chg><i></i><b id="verPill"></b><span data-i18n="chg_open">What's new</span></button></div>
+        <h1 data-i18n="land_h">Alliance HQ for Tiles Survive: <em>buffs, alliance duel and raid</em></h1>
         <p class="lead" data-i18n="land_lead">Your buff turn, notifications and raid plan, in a browser or in Telegram. And your R5 and R4 run the alliance from their phone.</p>
         <div class="land-acts">
         <div class="ctas" id="landCtas">
@@ -2768,6 +2769,7 @@ body.work .panel{box-shadow:none}
     </div>
 
     <!-- short tiles: each opens the section's demo for a guest (the big blocks live in #v-demo now) -->
+    <div class="steps-h land-tools-h"><h2 style="font-size:clamp(20px,4vw,28px)" data-i18n="land_tools_h">Tools for your Tiles Survive alliance</h2></div>
     <div class="land-tiles" id="landTiles">
       <button class="panel tile" type="button" data-tab="now"><span class="ic"><img src="/art/web/build.png" alt="" width="40" height="40"></span><b data-i18n="nav_now">Buffs</b><span class="tp" data-i18n="tile_now">The buff queue moves by itself, no need to watch the chat.</span><i class="tile-go" aria-hidden="true"></i></button>
       <button class="panel tile" type="button" data-tab="power"><span class="ic"><svg class="t-grass"><use href="#i-shield"/></svg></span><b data-i18n="nav_power">Power</b><span class="tp" data-i18n="tile_power">Log your squads' power in a minute and see your growth week by week.</span><i class="tile-go" aria-hidden="true"></i></button>
@@ -2784,7 +2786,7 @@ body.work .panel{box-shadow:none}
     <section class="spot spot-nt spot-sm">
         <div class="spot-txt">
           <span class="eyebrow" data-i18n="sp3_eye">Telegram · VK · browser</span>
-          <h2 data-i18n="sp3_h">A bot in your alliance chat, and personal notifications</h2>
+          <h2 data-i18n="sp3_h">A bot for your alliance chat in Telegram and VK</h2>
           <p data-i18n="sp3_p">Telegram, VK or your phone's browser. Players hear when their turn comes, get the raid plan and news, and the bot in the alliance chat posts whose turn it is and the duel results.</p>
         </div>
         <div class="spot-demo" aria-hidden="true">
@@ -2803,7 +2805,7 @@ Next: Velmora</p>
         </div>
     </section>
 
-    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">How to start</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">Four steps and your alliance is in</h2></div>
+    <div class="steps-h"><span class="eyebrow" data-i18n="how_eyebrow">How to start</span><h2 style="font-size:clamp(20px,4vw,28px);margin-top:8px" data-i18n="how_h">How to add your alliance: four steps</h2></div>
     <div class="steps">
       <div class="panel step"><span class="num">1</span><div><h3 data-i18n="s1_h">R5 or R4 creates the alliance</h3><p data-i18n="s1_p">Name, tag and state. The creator becomes R5 and can hand the role to the leader later.</p></div></div>
       <div class="panel step"><span class="num">2</span><div><h3 data-i18n="sr_h">Load the alliance list</h3><p data-i18n="sr_p">A few screenshots of the alliance list and HQ knows everyone: who hasn't signed up yet, and who scored nothing in the alliance duel.</p></div></div>
@@ -2825,7 +2827,7 @@ Next: Velmora</p>
   </section>
 
   <!-- DEMO: a guest's look at a section; the home page's big blocks moved here, live made-up data comes page by page -->
-  <section class="view" id="v-demo">
+  <template data-lazy><section class="view" id="v-demo">
     <div class="vh"><div><span class="eyebrow" data-i18n="demo_eye">Section preview</span><h2 class="vt" id="demoH"></h2><p id="demoP"></p></div></div>
     <div class="demo-part" data-demo="now" hidden>
       <section class="spot solo">
@@ -3115,18 +3117,18 @@ Next: Velmora</p>
       <div><h2 style="font-size:clamp(19px,3.6vw,24px)" data-i18n="demo_cta_h">Try it in your alliance</h2><p data-i18n="demo_cta_p">Free, and it takes a couple of minutes to set up.</p></div>
       <div class="ctas demo-ctas"><button class="btn bolt" data-goauth="create"><svg><use href="#i-add"/></svg><span data-i18n="land_cta_create">Add your alliance</span></button><button class="btn ghost" data-goauth="invite" data-i18n="land_cta_invite">I have an invite</button></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- AUTH -->
-  <section class="view" id="v-auth">
+  <template data-lazy><section class="view" id="v-auth">
     <div class="auth">
       <img class="isl" src="/art/web/island.png" alt="" width="840" height="470">
       <div class="panel" id="authCard"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- NOW -->
-  <section class="view" id="v-now">
+  <template data-lazy><section class="view" id="v-now">
     <div class="vh"><div><h2 class="vt" data-i18n="now_h">Who gets buffs now</h2><p data-i18n="now_p">Find the settlement by its coordinates, send the buff in the game, then mark it here.</p></div></div>
     <div class="pinslot"></div>
     <div id="evNow"></div>
@@ -3138,10 +3140,10 @@ Next: Velmora</p>
       <div data-i18n="how2"><b>The quota is calculated for you</b>It's based on the days left on the timer. About 2.5 days remain after the quota.</div>
       <div data-i18n="how3"><b>Your buff every 2 days</b>You can't mark more often. The recipient sees who marked and can report a buff that never arrived.</div>
     </div>
-  </section>
+  </section></template>
 
   <!-- QUEUE -->
-  <section class="view" id="v-queue">
+  <template data-lazy><section class="view" id="v-queue">
     <div class="vh">
       <div><h2 class="vt" data-i18n="q_h">Queue</h2></div>
     </div>
@@ -3153,10 +3155,10 @@ Next: Velmora</p>
     <div class="panel pad qcheck" id="qCheck" data-qw="check" hidden></div>
     <div class="panel qwrap" id="qwrap" data-qw="list"></div>
     <p class="qfoot" id="qsum" data-qw="sum"></p>
-  </section>
+  </section></template>
 
   <!-- JOIN -->
-  <section class="view" id="v-join">
+  <template data-lazy><section class="view" id="v-join">
     <div class="vh"><div><h2 class="vt" data-i18n="join_h">Sign up for buffs</h2><p data-i18n="join_p">Your nickname and coordinates come from your profile. Make sure they're up to date.</p></div></div>
     <div class="formgrid">
       <form class="panel pad stack g20" id="joinForm" novalidate>
@@ -3183,10 +3185,10 @@ Next: Velmora</p>
         <div class="stack g12" id="myEntries"></div>
       </aside>
     </div>
-  </section>
+  </section></template>
 
   <!-- POWER -->
-  <section class="view" id="v-power">
+  <template data-lazy><section class="view" id="v-power">
     <div class="vh"><div><h2 class="vt" data-i18n="pw_h">Alliance power</h2><p data-i18n="pw_p">Power is in millions. Update it once or twice a week; the whole alliance sees the table.</p></div><div class="mascot" style="--glow:#3fe39a;--mw:150px;--sink:10%" aria-hidden="true"><img src="/art/web/heroes/brute.webp" alt="" width="460" height="413" loading="lazy"></div></div>
     <div class="pinslot"></div>
     <div class="stats" id="pwStats" data-pw="stats"></div>
@@ -3210,24 +3212,24 @@ Next: Velmora</p>
     </div>
     <div class="panel pw-seed" id="pwSeed" data-pw="seed" hidden></div>
     <p class="hint" id="pwDemoNote" style="margin-top:16px" data-i18n="pw_demo_note">Demo: power numbers come from your spreadsheet; growth history and dates are made up for the charts.</p>
-  </section>
+  </section></template>
 
   <!-- RAID -->
-  <section class="view" id="v-raid">
+  <template data-lazy><section class="view" id="v-raid">
     <div class="vh"><div><h2 class="vt" data-i18n="raid_h">Reservoir Raid</h2><p id="raidSub" data-rw="sub"></p></div><div class="mascot" style="--glow:#ff6a4d;--sink:9%" aria-hidden="true"><img src="/art/web/heroes/boss.webp" alt="" width="300" height="400" loading="lazy"></div></div>
     <div id="raidBody" data-rw="body"></div>
-  </section>
+  </section></template>
 
   <!-- ALLIANCE VS -->
-  <section class="view" id="v-vs">
+  <template data-lazy><section class="view" id="v-vs">
     <div class="vh"><div><h2 class="vt" data-i18n="vs_h">Alliance VS</h2><p id="vsSub"></p></div><div class="mascot" style="--glow:#b47bff" aria-hidden="true"><img src="/art/web/heroes/gent.webp" alt="" width="292" height="400" loading="lazy"></div></div>
     <div id="vsBody" data-vw="body"></div>
     <input type="file" id="vsFiles" accept="image/*" multiple hidden>
     <input type="file" id="rosterFiles" accept="image/*" multiple hidden>
-  </section>
+  </section></template>
 
   <!-- NEWS -->
-  <section class="view" id="v-news">
+  <template data-lazy><section class="view" id="v-news">
     <div class="vh">
       <div><h2 class="vt" data-i18n="news_h">News and notes</h2><p data-i18n="news_p">Announcements from alliance leaders and useful how-tos.</p></div>
       <div class="mascot" style="--glow:#6fb8ff" aria-hidden="true"><img src="/art/web/heroes/news.webp" alt="" width="279" height="400" loading="lazy"></div>
@@ -3247,14 +3249,14 @@ Next: Velmora</p>
       <div class="panel" id="newsList" data-nw="list"></div>
       <div class="panel" id="guidesBox" data-nw="guides"></div>
     </div>
-  </section>
+  </section></template>
 
-  <section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section>
-  <section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section>
-  <section class="view" id="v-guides"><div id="guidesBody"></div></section>
-  <section class="view" id="v-calc"><div class="calc-wrap">
+  <template data-lazy><section class="view" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-guides"><div id="guidesBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" data-home id="calcBack"></button>
-    <h2 class="vt" data-i18n="calc_h">Hero calculators</h2>
+    <h2 class="vt" data-i18n="calc_h">Tiles Survive hero calculator</h2>
     <div class="calc-mode" role="tablist">
       <button role="tab" id="calcTStars" data-i18n="calc_tab_stars">Stars</button>
       <button role="tab" id="calcTBooks" data-i18n="calc_tab_books">Skills</button>
@@ -3328,13 +3330,13 @@ Next: Velmora</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Add your alliance</button>
     </div>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
-  </div></section>
+  </div></section></template>
 
   <!-- PLAYER PAGE -->
-  <section class="view" id="v-player"><div id="pfBody" class="pf"></div></section>
+  <template data-lazy><section class="view" id="v-player"><div id="pfBody" class="pf"></div></section></template>
 
   <!-- PROFILE -->
-  <section class="view" id="v-profile">
+  <template data-lazy><section class="view" id="v-profile">
     <div class="vh"><div><h2 class="vt" data-i18n="prof_h">Profile</h2><p id="profLead" data-i18n="prof_p">Players use these coordinates to find you when they send buffs.</p></div></div>
     <div class="seg vs-tabs prof-tabs" role="tablist"><button role="tab" data-proftab="data" data-i18n="prof_tab_data">My data</button><button role="tab" data-proftab="set" data-i18n="prof_tab_set">Settings</button></div>
     <div id="pfMine" class="pf"></div>
@@ -3398,10 +3400,10 @@ Next: Velmora</p>
       <div class="hd-pair"><button class="btn ghost sm" type="button" id="hdSpin" data-i18n="hd_spin">Show a turn</button><button class="btn ghost sm" type="button" id="hdReset" data-i18n="hd_reset">Reset</button></div>
     </div>
     </div>
-  </section>
+  </section></template>
 
   <!-- OWNER (service creator) -->
-  <section class="view" id="v-owner">
+  <template data-lazy><section class="view" id="v-owner">
     <!-- one header for every tab: the tab's name, when the numbers were loaded, Refresh and Settings -->
     <div class="vh own-head">
       <div><h2 class="vt" id="ownTitle"></h2><p class="m0" id="ownUpd" aria-live="polite"></p></div>
@@ -3443,10 +3445,10 @@ Next: Velmora</p>
       <div class="stack" style="gap:12px;max-width:720px" id="castList"></div>
       <div class="stack g12" id="castLog"></div>
     </div>
-  </section>
+  </section></template>
 
   <!-- HQ (R5 / R4) -->
-  <section class="view" id="v-hq">
+  <template data-lazy><section class="view" id="v-hq">
     <div class="vh"><div><h2 class="vt" data-i18n="hq_h">HQ</h2><p data-i18n="hq_p">Members, ranks, requests, reports and settings. Only R5 and R4 see this.</p></div><div class="mascot float" style="--glow:#ffc83d" aria-hidden="true"><img src="/art/web/heroes/obelisk.webp" alt="" width="213" height="400" loading="lazy"></div></div>
     <!-- HQ is split into tabs by topic; counters show where something is waiting -->
     <div class="seg hq-tabs" role="tablist">
@@ -3583,7 +3585,7 @@ Next: Velmora</p>
         <div class="panel pad stack" id="allyMore"></div>
       </div>
     </div>
-  </section>
+  </section></template>
   <div class="app-foot" id="appFoot" hidden><div class="foot-pair"><button class="btn ghost sm" type="button" data-tab="help"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="help_btn">FAQ</span></button><button class="btn ghost sm" type="button" data-about><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="about_btn">About the service</span></button></div><p class="foot foot-own"><span data-i18n="foot_own">by Vasilev</span> · <a href="mailto:support@shtabsoyuza.ru">support@shtabsoyuza.ru</a></p><details class="foot foot-who"><summary data-i18n="foot_who">About the owner</summary><p data-i18n="foot_who_t">Site owner: Ivan Vasilev, a private person, Moscow, Russia. Email for any letters, including official ones: support@shtabsoyuza.ru</p></details></div>
 </div>
 
@@ -3594,7 +3596,8 @@ Next: Velmora</p>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" data-i18n="undo">Undo</button></div>
 
 
+<script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=945b6b5e99"></script>
+<script src="/app.js?v=49a2e2654a"></script>
 </body>
 </html>
