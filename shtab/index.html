@@ -3481,8 +3481,8 @@ body.work .panel{box-shadow:none}
     <!-- HQ is split into tabs by topic; counters show where something is waiting -->
     <div class="seg hq-tabs" role="tablist">
       <button data-hqtab="people" role="tab"><svg><use href="#i-user"/></svg><span data-i18n="hqt_people">Состав</span><span class="dotn" id="hqtPeople" hidden></span></button>
-      <button data-hqtab="activity" role="tab"><svg><use href="#i-chart"/></svg><span data-i18n="hqt_activity">Активность</span><span class="dotn" id="hqtActivity" hidden></span></button>
-      <button data-hqtab="buffs" role="tab"><svg><use href="#i-bolt"/></svg><span data-i18n="hqt_buffs">Бафы</span></button>
+      <button data-hqtab="activity" role="tab"><svg><use href="#i-chart"/></svg><span data-i18n="hqt_activity">Активность</span></button>
+      <button data-hqtab="buffs" role="tab"><svg><use href="#i-bolt"/></svg><span data-i18n="hqt_buffs">Бафы</span><span class="dotn" id="hqtBuffs" hidden></span></button>
       <button data-hqtab="comms" role="tab"><svg><use href="#i-send"/></svg><span data-i18n="hqt_comms">Связь</span><span class="dotn" id="hqtComms" hidden></span></button>
       <button data-hqtab="events" role="tab"><svg><use href="#i-cal"/></svg><span data-i18n="hqt_events">События</span><span class="dotn" id="hqtEvents" hidden></span></button>
       <button data-hqtab="settings" role="tab"><svg><use href="#i-hq"/></svg><span data-i18n="hqt_settings">Настройки</span></button>
@@ -3518,14 +3518,18 @@ body.work .panel{box-shadow:none}
         <div class="panel pad stack" id="hqVs" hidden></div>
       </div>
       <div class="hq-col hq-side">
-        <div class="panel pad stack"><h3><span data-i18n="hq_dis">Баф не пришёл</span> <span class="cnt" id="cDis"></span></h3><div class="stack g12" id="disputes"></div></div>
-        <div id="hqMarks"></div>
         <div class="panel pad stack"><h3><span data-i18n="hq_stale">БМ не обновляли больше недели</span> <span class="cnt" id="cStale"></span></h3><div class="row g8" id="staleList"></div><button class="btn sm bolt self-start" id="remind" data-i18n="remind">Напомнить им</button></div>
       </div>
     </div>
     <!-- who gives buffs: R4/R5 see every member's buffs given and taken for a chosen period -->
-    <div class="hq-pane" data-pane="buffs">
-      <div class="panel pad stack" id="hqBuffStats"></div>
+    <div class="hq hq-pane" data-pane="buffs">
+      <div class="hq-col hq-main">
+        <div class="panel pad stack" id="hqBuffStats"></div>
+      </div>
+      <div class="hq-col hq-side">
+        <div class="panel pad stack"><h3><span data-i18n="hq_dis">Баф не пришёл</span> <span class="cnt" id="cDis"></span></h3><div class="stack g12" id="disputes"></div></div>
+        <div id="hqMarks"></div>
+      </div>
     </div>
     <div class="hq hq-pane" data-pane="comms">
       <div class="hq-col hq-main">
@@ -3631,6 +3635,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=0daff5205e"></script>
+<script src="/app.js?v=95d14821d0"></script>
 </body>
 </html>

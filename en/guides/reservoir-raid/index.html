@@ -3522,8 +3522,8 @@ Next: Velmora</p>
     <!-- HQ is split into tabs by topic; counters show where something is waiting -->
     <div class="seg hq-tabs" role="tablist">
       <button data-hqtab="people" role="tab"><svg><use href="#i-user"/></svg><span data-i18n="hqt_people">Members</span><span class="dotn" id="hqtPeople" hidden></span></button>
-      <button data-hqtab="activity" role="tab"><svg><use href="#i-chart"/></svg><span data-i18n="hqt_activity">Activity</span><span class="dotn" id="hqtActivity" hidden></span></button>
-      <button data-hqtab="buffs" role="tab"><svg><use href="#i-bolt"/></svg><span data-i18n="hqt_buffs">Buffs</span></button>
+      <button data-hqtab="activity" role="tab"><svg><use href="#i-chart"/></svg><span data-i18n="hqt_activity">Activity</span></button>
+      <button data-hqtab="buffs" role="tab"><svg><use href="#i-bolt"/></svg><span data-i18n="hqt_buffs">Buffs</span><span class="dotn" id="hqtBuffs" hidden></span></button>
       <button data-hqtab="comms" role="tab"><svg><use href="#i-send"/></svg><span data-i18n="hqt_comms">Messages</span><span class="dotn" id="hqtComms" hidden></span></button>
       <button data-hqtab="events" role="tab"><svg><use href="#i-cal"/></svg><span data-i18n="hqt_events">Events</span><span class="dotn" id="hqtEvents" hidden></span></button>
       <button data-hqtab="settings" role="tab"><svg><use href="#i-hq"/></svg><span data-i18n="hqt_settings">Settings</span></button>
@@ -3559,14 +3559,18 @@ Next: Velmora</p>
         <div class="panel pad stack" id="hqVs" hidden></div>
       </div>
       <div class="hq-col hq-side">
-        <div class="panel pad stack"><h3><span data-i18n="hq_dis">Buff didn't arrive</span> <span class="cnt" id="cDis"></span></h3><div class="stack g12" id="disputes"></div></div>
-        <div id="hqMarks"></div>
         <div class="panel pad stack"><h3><span data-i18n="hq_stale">Power not updated for over a week</span> <span class="cnt" id="cStale"></span></h3><div class="row g8" id="staleList"></div><button class="btn sm bolt self-start" id="remind" data-i18n="remind">Remind them</button></div>
       </div>
     </div>
     <!-- who gives buffs: R4/R5 see every member's buffs given and taken for a chosen period -->
-    <div class="hq-pane" data-pane="buffs">
-      <div class="panel pad stack" id="hqBuffStats"></div>
+    <div class="hq hq-pane" data-pane="buffs">
+      <div class="hq-col hq-main">
+        <div class="panel pad stack" id="hqBuffStats"></div>
+      </div>
+      <div class="hq-col hq-side">
+        <div class="panel pad stack"><h3><span data-i18n="hq_dis">Buff didn't arrive</span> <span class="cnt" id="cDis"></span></h3><div class="stack g12" id="disputes"></div></div>
+        <div id="hqMarks"></div>
+      </div>
     </div>
     <div class="hq hq-pane" data-pane="comms">
       <div class="hq-col hq-main">
@@ -3672,6 +3676,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=0daff5205e"></script>
+<script src="/app.js?v=95d14821d0"></script>
 </body>
 </html>
