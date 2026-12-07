@@ -1211,6 +1211,9 @@ td.vs-low,.vs-sw.vs-low{background:var(--vyf);color:var(--vyc);box-shadow:inset 
 .vsm-b.z{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--vz) 75%,transparent) 0 5px,color-mix(in srgb,var(--vz) 25%,transparent) 5px 10px)} .vsm-b.r{background:var(--vrf)} .vsm-b.l{background:var(--vyf);color:var(--vyc);box-shadow:inset 3px 0 0 var(--vy)}
 .vsm-b.s{background:var(--panel-3)} .vsm-b.s.warn{background:var(--bolt);color:var(--on-bolt)} .vsm-b.s.danger{background:var(--warn-fill);color:var(--on-warn)}
 .vsm-row .mono{text-align:right;font-size:var(--fs-xs)}
+.bfs-row{cursor:default} .bfs-row .mono,.vsm-head.bfs-head span:last-child{text-align:center} .bfs-who{display:flex;flex-direction:column;gap:4px;min-width:0} .bfs-who .hint{font:400 var(--fs-xs)/1.2 var(--body);margin:0}
+.chips.vsm-period.bfs-per.bfs-per{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chips.bfs-per.bfs-per.bfs-per button,.chips.bfs-sort.bfs-sort.bfs-sort button{grid-column:auto}
 .vs-upv{color:var(--grass)} .vs-dnv{color:var(--warn)}
 .vs-tbl tfoot td{border-top:1px solid var(--line);font-size:var(--fs-s)}
 .vs-hrow{display:grid;grid-template-columns:1fr auto auto auto;gap:12px;align-items:center;text-align:left;background:var(--panel-2);border:0;border-radius:var(--r-m);padding:12px 12px;color:var(--fg);font:600 var(--fs-s)/1.3 var(--body);cursor:pointer}
@@ -2144,14 +2147,16 @@ header.top::before{content:"";position:absolute;left:0;right:0;top:calc(-1 * env
   .vsm-head span:first-child{display:none}
   .vsm-head span{text-align:center}
   .vsm-head span:last-child{text-align:center}
-  .vsm-nick{grid-column:1/-1}
+  .vsm-nick,.bfs-who{grid-column:1/-1}
   .vsm-row .vsm-b{justify-self:center}
   .vsm-row .mono{text-align:center}
 }
 @media (max-width:520px){
   /* HQ sub-tabs: each tab is as wide as its label plus an equal share of the spare room, so the gaps between labels are the same */
-  .seg.hq-tabs.hq-tabs{grid-auto-columns:auto;gap:0}
-  .seg.hq-tabs.hq-tabs button{padding:0 2px;font-size:var(--fs-xs);letter-spacing:-.1px}
+  /* HQ sub-tabs on a phone: two even rows of three; five tabs (the guest tour) go 3 + 2, the bottom two wider */
+  .seg.hq-tabs.hq-tabs{display:grid;grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;overflow:visible}
+  .seg.hq-tabs.hq-tabs button{grid-column:span 2;min-width:0;padding:0 4px;font-size:var(--fs-xs)}
+  .seg.hq-tabs.hq-tabs:not(:has(> button:nth-child(6))) > button:nth-child(n+4){grid-column:span 3}
   .land-stats:has(> :nth-child(4)){display:grid;grid-template-columns:repeat(2,auto);justify-content:start;row-gap:16px}
   .land-stats:has(> :nth-child(4)) > div:nth-child(3){padding-left:0;border-left:0}
 }
@@ -3522,6 +3527,7 @@ Next: Velmora</p>
     <div class="seg hq-tabs" role="tablist">
       <button data-hqtab="people" role="tab"><svg><use href="#i-user"/></svg><span data-i18n="hqt_people">Members</span><span class="dotn" id="hqtPeople" hidden></span></button>
       <button data-hqtab="activity" role="tab"><svg><use href="#i-chart"/></svg><span data-i18n="hqt_activity">Activity</span><span class="dotn" id="hqtActivity" hidden></span></button>
+      <button data-hqtab="buffs" role="tab"><svg><use href="#i-bolt"/></svg><span data-i18n="hqt_buffs">Buffs</span></button>
       <button data-hqtab="comms" role="tab"><svg><use href="#i-send"/></svg><span data-i18n="hqt_comms">Messages</span><span class="dotn" id="hqtComms" hidden></span></button>
       <button data-hqtab="events" role="tab"><svg><use href="#i-cal"/></svg><span data-i18n="hqt_events">Events</span><span class="dotn" id="hqtEvents" hidden></span></button>
       <button data-hqtab="settings" role="tab"><svg><use href="#i-hq"/></svg><span data-i18n="hqt_settings">Settings</span></button>
@@ -3561,6 +3567,10 @@ Next: Velmora</p>
         <div id="hqMarks"></div>
         <div class="panel pad stack"><h3><span data-i18n="hq_stale">Power not updated for over a week</span> <span class="cnt" id="cStale"></span></h3><div class="row g8" id="staleList"></div><button class="btn sm bolt self-start" id="remind" data-i18n="remind">Remind them</button></div>
       </div>
+    </div>
+    <!-- who gives buffs: R4/R5 see every member's buffs given and taken for a chosen period -->
+    <div class="hq-pane" data-pane="buffs">
+      <div class="panel pad stack" id="hqBuffStats"></div>
     </div>
     <div class="hq hq-pane" data-pane="comms">
       <div class="hq-col hq-main">
@@ -3666,6 +3676,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=198ca30f8e"></script>
+<script src="/app.js?v=0daff5205e"></script>
 </body>
 </html>
