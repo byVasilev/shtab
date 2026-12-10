@@ -728,6 +728,23 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-eq{font:600 var(--fs-s)/1.4 var(--body);color:var(--muted)}
 .calc-eq b{font-family:var(--mono);color:var(--fg)}
 .calc-lines .u{color:var(--muted);font-weight:500}
+.calc-chips.cb{grid-template-columns:repeat(2,minmax(0,1fr))}
+.calc-chips.cb button{font-family:var(--body);min-height:44px;line-height:1.2;padding:4px 8px}
+.calc-lines.calc-sum{margin-top:0;font-size:var(--fs-m);gap:8px;color:var(--fg)}
+.calc-lines.calc-sum b{white-space:nowrap}
+.calc-f select.inp{width:100%;min-height:46px}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.calc-art{flex:none;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 12px var(--shadow))}
+.calc-hd{display:flex;align-items:center;gap:8px;min-width:0}
+.calc-hd h3{font:400 var(--fs-l)/1.2 var(--display);margin:0}
+.calc-hi{flex:none;width:32px;height:32px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--panel-2);font-size:var(--fs-m)}
+.calc-res .calc-hi{background:var(--panel-3)}
+.calc-hi .ico{margin:0;vertical-align:0}
+.calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
+.calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-lines.calc-sum div{align-items:center}
+@media (max-width:640px){.calc-art{width:72px;height:72px}}
+@media (min-width:861px){.calc-chips.cb{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:860px){.calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:640px){.calc-tiles{grid-template-columns:1fr}}
 @media (max-width:520px){.calc-mode.m3 button{font-size:var(--fs-s)}}
@@ -2923,7 +2940,7 @@ body.work .panel{box-shadow:none}
         </div>
         <p class="hint dq-role" id="dqRole"></p>
         <div class="seg dq-tabs" role="group" data-i18n-aria="q_seg_aria">
-          <button type="button" data-q="build" data-i18n="build">Стройка</button>
+          <button type="button" data-q="build" data-i18n="build">zdaniya</button>
           <button type="button" data-q="sci" data-i18n="sci">Исследование</button>
           <button type="button" data-q="arch" data-i18n="arch">Архив</button>
         </div>
@@ -3153,7 +3170,7 @@ body.work .panel{box-shadow:none}
           <div class="dh-cards scroll" data-dhrow>
           <div class="panel feat"><div class="ic t-brick"><svg><use href="#i-sci"/></svg></div><h3 data-i18n="pct_h">Бафы в союзе сейчас</h3><p data-i18n="dh_pct_p">Сколько процентов дают бафы в союзе сейчас, отдельно для стройки и исследования. От этого сайт считает, сколько бафов положено каждому в очереди.</p>
             <div class="dh-ex"><span class="eyebrow" data-i18n="dh_ex">Пример</span>
-              <div class="dh-pct"><span data-i18n="build">Стройка</span><b>15%</b><span data-i18n="sci">Исследование</span><b>10%</b></div></div></div>
+              <div class="dh-pct"><span data-i18n="build">zdaniya</span><b>15%</b><span data-i18n="sci">Исследование</span><b>10%</b></div></div></div>
           <div class="panel feat"><div class="ic t-teal"><svg><use href="#i-q"/></svg></div><h3 data-i18n="dh_rules_h">Правила очереди</h3><p data-i18n="dh_rules_p">Чтобы бафы доставались всем по очереди, а не одному.</p></div>
           <div class="panel feat"><div class="ic t-warn"><svg><use href="#i-vs"/></svg></div><h3 data-i18n="vsmin_h">Норма союза в битве (VS)</h3><p data-i18n="dh_vsmin_p">Сколько очков в день вы ждёте от каждого в битве союзов. Кто набрал меньше, подсветится в таблице VS и попадёт в сводку на вкладке «Активность».</p></div>
           <div class="panel feat"><div class="ic t-grass"><svg><use href="#i-hq"/></svg></div><h3 data-i18n="ally_box_h">Союз</h3><p data-i18n="dh_ally_p">Данные самого союза.</p></div>
@@ -3203,7 +3220,7 @@ body.work .panel{box-shadow:none}
       <div><h2 class="vt" data-i18n="q_h">Очередь</h2></div>
     </div>
     <div class="seg q-seg" role="group" data-i18n-aria="q_seg_aria">
-      <button data-q="build" aria-pressed="true" data-i18n="build">Стройка</button>
+      <button data-q="build" aria-pressed="true" data-i18n="build">zdaniya</button>
       <button data-q="sci" aria-pressed="false" data-i18n="sci">Исследование</button>
       <button data-q="arch" aria-pressed="false" data-i18n="arch">Архив</button>
     </div>
@@ -3222,7 +3239,7 @@ body.work .panel{box-shadow:none}
         <fieldset class="f">
           <legend data-i18n="join_what">Что ускоряем</legend>
           <div class="pick">
-            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">Стройка</span></label>
+            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">zdaniya</span></label>
             <input type="radio" name="jType" id="tS" value="sci"><label class="s" for="tS"><svg><use href="#i-sci"/></svg><span data-i18n="sci">Исследование</span></label>
           </div>
         </fieldset>
@@ -3329,7 +3346,7 @@ body.work .panel{box-shadow:none}
 <section id="povyshenie"><h2>Повышение до SSR</h2><p>Повар — герой-приз <b>3-го сезона «Пришествие Ноктис»</b>. Фиолетовый Повар становится золотым и остаётся таким навсегда. Схема та же, что у Лаки и Сержанта в прошлых сезонах.</p>
 <div><div><span>SR</span>10 звёзд</div><span>➜</span><div><span>SSR</span>навсегда</div></div>
 <div><table><tbody><tr><td>Звёзды</td><td>Повар SR на максимуме, 10 звёзд</td></tr><tr><td>Маяк</td><td>выше 26-го уровня</td></tr><tr><td>Материалы</td><td>медали повышения из сундуков цели сезона</td></tr><tr><td>Когда выгоднее</td><td>в четверг, в день героев Дуэли союзов</td></tr></tbody></table></div>
-<ol><li><span>1</span><span></span><div><b>Копите книги навыков заранее</b><span>Не тратьте их до четверга, когда откроется повышение.</span></div></li><li><span>2</span><span></span><div><b>В четверг влейте все книги в Повара</b><span>Очки за книги пойдут в Дуэль союзов.</span></div></li><li><span>3</span><span></span><div><b>Повысьте Повара до SSR</b><span>Навыки сбросятся до 1 уровня, а книги вернутся письмом полностью.</span></div></li><li><span>4</span><span></span><div><b>Раздайте книги снова</b><span>Так одни и те же книги приносят очки дважды.</span></div></li></ol>
+<ol><li><span>1</span><span>📚</span><div><b>Копите книги навыков заранее</b><span>Не тратьте их до четверга, когда откроется повышение.</span></div></li><li><span>2</span><span>📈</span><div><b>В четверг влейте все книги в Повара</b><span>Очки за книги пойдут в Дуэль союзов.</span></div></li><li><span>3</span><span>⭐</span><div><b>Повысьте Повара до SSR</b><span>Навыки сбросятся до 1 уровня, а книги вернутся письмом полностью.</span></div></li><li><span>4</span><span>🔁</span><div><b>Раздайте книги снова</b><span>Так одни и те же книги приносят очки дважды.</span></div></li></ol>
 <p>Подробнее — в гайде <a href="/gaidy/sezon-3/">«3-й сезон: Пришествие Ноктис»</a>.</p></section>
 <section id="zvezdy"><h2>Звёзды и бонус 10 звёзд</h2><p><b>Особого снаряжения у Повара нет</b>, ни у SR, ни у SSR. Ему хватает обычного снаряжения героя: сначала здоровье и оборона. Пока звёзд меньше 10, нет ни повышения до SSR, ни бонуса звёзд.</p>
 <div><table><tbody><tr><td>Бонус 10 звёзд</td><td><b>«Кулинар от бога»</b></td></tr><tr><td>Эффект</td><td>оборона всех героев <b>+180</b></td></tr><tr><td>Когда действует</td><td>всегда, даже если Повара нет в отряде</td></tr></tbody></table></div>
@@ -3347,9 +3364,9 @@ body.work .panel{box-shadow:none}
 <div><span></span><div><b>Наш состав</b>Первый ряд: <b><a href="/gaidy/nikola/">Никола</a></b> и <b><a href="/gaidy/tara/">Тара</a></b>. Второй ряд: <b><a href="/gaidy/tarzan/">Тарзан</a></b>, <b><a href="/gaidy/rej/">Рэй</a></b> и <b><a href="/gaidy/rozi/">Рози</a></b>. Повара здесь нет: с ростом SSR-стражей он сел в запас, но теплицу ускорять не перестал.</div></div>
 <p>Лучший питомец — <b>Пушок</b>: усиливает лечение, а Повар подлечивается раз в 6 секунд. Запасные варианты — <b>Крепыш</b> на атаку (только первый ряд) и <b>Астра</b>, атака для заднего ряда.</p></section>
 <section id="prokachka"><h2>Порядок прокачки</h2>
-<ol><li><span>1</span><span></span><div><b>Звёзды до 10 у Повара SR</b><span>Пока звёзд меньше 10, нет ни повышения до SSR, ни бонуса «Кулинар от бога».</span></div></li><li><span>2</span><span></span><div><b>Искушение гурмана</b><span>Лечение и провокация. Без них Повар долго не протянет.</span></div></li><li><span>3</span><span></span><div><b>Умелый садовод</b><span>Теплица ускоряется, даже когда Повар в запасе.</span></div></li><li><span>4</span><span></span><div><b>Удар кастрюли до 30</b><span>Урон скромный, но без 30-го уровня талант закрыт.</span></div></li><li><span>5</span><span></span><div><b>Талант «Сытное угощение»</b><span>Третий уровень даёт +40% ко всем характеристикам.</span></div></li><li><span>6</span><span></span><div><b>Снаряжение и уровень</b><span>Вкладывайтесь в здоровье и оборону, атака подождёт.</span></div></li></ol>
+<ol><li><span>1</span><span>⭐</span><div><b>Звёзды до 10 у Повара SR</b><span>Пока звёзд меньше 10, нет ни повышения до SSR, ни бонуса «Кулинар от бога».</span></div></li><li><span>2</span><span>🍲</span><div><b>Искушение гурмана</b><span>Лечение и провокация. Без них Повар долго не протянет.</span></div></li><li><span>3</span><span>🌱</span><div><b>Умелый садовод</b><span>Теплица ускоряется, даже когда Повар в запасе.</span></div></li><li><span>4</span><span>🍳</span><div><b>Удар кастрюли до 30</b><span>Урон скромный, но без 30-го уровня талант закрыт.</span></div></li><li><span>5</span><span>🐓</span><div><b>Талант «Сытное угощение»</b><span>Третий уровень даёт +40% ко всем характеристикам.</span></div></li><li><span>6</span><span>🛡️</span><div><b>Снаряжение и уровень</b><span>Вкладывайтесь в здоровье и оборону, атака подождёт.</span></div></li></ol>
 <p>Выбор снаряжения и перековка разобраны в гайдах <a href="/gaidy/snaryazhenie/">«Снаряжение»</a> и <a href="/gaidy/perekovka/">«Перековка»</a>.</p></section>
-<section id="stoit"><h2>Стоит ли качать</h2><div><div><span></span><b>Новичку</b><span>Да. Бесплатный танк, который держит первый ряд, пока нет сильных SSR.</span></div><div><span></span><b>В середине игры</b><span>Да, если идёт или скоро будет 3-й сезон: доведите до 10 звёзд и повысьте до SSR.</span></div><div><span></span><b>Позже</b><span>В бою его сменяют SSR-стражи. Но «Умелый садовод» и +180 к обороне всех героев остаются.</span></div></div></section>
+<section id="stoit"><h2>Стоит ли качать</h2><div><div><span>🌱</span><b>Новичку</b><span>Да. Бесплатный танк, который держит первый ряд, пока нет сильных SSR.</span></div><div><span>⚔️</span><b>В середине игры</b><span>Да, если идёт или скоро будет 3-й сезон: доведите до 10 звёзд и повысьте до SSR.</span></div><div><span>👑</span><b>Позже</b><span>В бою его сменяют SSR-стражи. Но «Умелый садовод» и +180 к обороне всех героев остаются.</span></div></div></section>
 <section id="oshibki"><h2>Частые ошибки</h2><ul><li>Качать Повару атаку. Танк живёт здоровьем и лечением.</li><li>Вливать книги в Повара SR не в четверг. Очков Дуэли за них не дадут.</li><li>Паниковать, когда после повышения навыки упали до 1 уровня. Книги вернутся письмом.</li><li>Убирать Повара в задний ряд, где от стража мало толку.</li><li>Списывать Повара, ушедшего из отряда. «Умелый садовод» продолжает ускорять теплицу.</li><li>Бросать прокачку на 150 уровне. С ядерной Электростанцией потолок поднимается до 165.</li></ul></section>
 <section id="voprosy"><h2>Частые вопросы</h2><details><summary>Повар SR или SSR?</summary><p>Выдают SR. До SSR дорастает в 3-м сезоне: нужны 10 звёзд, Маяк выше 26 уровня и медали повышения.</p></details><details><summary>Что будет с навыками после повышения?</summary><p>Упадут до 1 уровня, зато вложенные книги вернутся письмом до последней.</p></details><details><summary>Есть ли у Повара особое снаряжение?</summary><p>Нет, только обычное. Начинайте со здоровья и обороны.</p></details><details><summary>Что даёт 10-я звезда?</summary><p>Открывает «Кулинара от бога»: +180 к обороне всем героям. Бонус действует и без Повара в отряде.</p></details><details><summary>Работает ли теплица, если Повар не в отряде?</summary><p>Работает: «Умелый садовод» действует глобально.</p></details><details><summary>Какой максимальный уровень у Повара?</summary><p>165, но только при Электростанции 3-го ядерного уровня.</p></details><details><summary>Какой навык качать первым?</summary><p>«Искушение гурмана»: лечение и провокация не дают Повару упасть.</p></details></section>
 <section id="naposledok"><h2>Напоследок</h2><ul><li>Повар — страж из силачей, его место в первом ряду</li><li>В 3-м сезоне повышаем до SSR, книги приходят обратно</li><li>Из навыков начинаем с «Искушения гурмана»</li><li>«Умелый садовод» ускоряет теплицу и из запаса</li><li>Особого снаряжения нет, 10 звёзд дают всем героям +180 к обороне</li><li>Потолок уровня 165, а не 150</li><li>Сколько нужно звёзд и книг, подскажет <a href="/kalkulyator/">калькулятор героев</a></li></ul></section>
@@ -3360,9 +3377,12 @@ body.work .panel{box-shadow:none}
 </div></div></div></section>
   <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" id="calcBack"></button>
+    <div class="calc-top">
     <div class="calc-head">
       <h2 class="vt" data-i18n="calc_h">Калькуляторы Tiles Survive</h2>
       <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Выберите, что посчитать. Всё считается в браузере, без регистрации.</p>
+    </div>
+    <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
     <div class="calc-hub" id="calcHub"></div>
     <div class="calc-mode m3" role="tablist" id="calcMode" hidden>
@@ -3373,7 +3393,7 @@ body.work .panel{box-shadow:none}
     <div id="calcPStars" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_now_h">Сейчас у героя</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_now_h">Сейчас у героя</h3></div>
           <div class="calc-stars" id="calcStars"></div>
           <div class="calc-now">
             <button class="calc-step" id="calcMinus" data-i18n-aria="calc_minus">−</button>
@@ -3383,11 +3403,11 @@ body.work .panel{box-shadow:none}
           <p class="hint m0" data-i18n="calc_now_hint">Нажмите на кусочек, до которого прокачан герой. Цена одинакова для SSR, SR и R.</p>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_goal_h">Цель</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_goal_h">Цель</h3></div>
           <div class="calc-chips" id="calcGoalStars"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_have_h">Есть в наличии</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-ok"/></svg></span><h3 data-i18n="calc_have_h">Есть в наличии</h3></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcHero" data-i18n="calc_have_hero">Фрагменты героя</label><input class="calc-in" id="calcHero" type="number" inputmode="numeric" min="0" placeholder="0"></div>
             <div class="calc-f"><label for="calcUni" data-i18n="calc_have_uni">Универсальные</label><input class="calc-in" id="calcUni" type="number" inputmode="numeric" min="0" placeholder="0"></div>
@@ -3395,8 +3415,8 @@ body.work .panel{box-shadow:none}
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcSLabel"></div></div>
           <div class="calc-big" id="calcSNeed"></div>
           <div class="calc-prog" id="calcSBarW"><i id="calcSBar"></i></div>
           <div class="calc-miss" id="calcSMiss"></div>
@@ -3408,11 +3428,11 @@ body.work .panel{box-shadow:none}
     <div id="calcPBooks" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_h">Уровни навыков сейчас</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><h3 data-i18n="calc_sk_h">Уровни навыков сейчас</h3></div>
           <div class="calc-skills" id="calcSkills"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_goal">Поднять все до уровня</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_sk_goal">Поднять все до уровня</h3></div>
           <div class="calc-stepper goal">
             <button class="calc-step" id="calcGMinus" data-i18n-aria="calc_lower">−</button>
             <input class="calc-in" id="calcGoalBook" type="number" inputmode="numeric" min="2" max="40" data-i18n-aria="calc_goal_lvl">
@@ -3425,8 +3445,8 @@ body.work .panel{box-shadow:none}
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcBLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><div class="calc-sub" id="calcBLabel"></div></div>
           <div class="calc-big" id="calcBNeed"></div>
           <div class="calc-prog" id="calcBBarW"><i id="calcBBar"></i></div>
           <div class="calc-miss" id="calcBMiss"></div>
@@ -3437,12 +3457,12 @@ body.work .panel{box-shadow:none}
     <div id="calcPGear" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_g_count_h">Сколько вещей считаем</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="calc_g_count_h">Сколько вещей считаем</h3></div>
           <div class="calc-chips c3" id="calcGCount"></div>
           <p class="hint m0" id="calcGSame" data-i18n="calc_g_same" hidden>Считаем, что все вещи сейчас на одном уровне и с одинаковыми звёздами.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_g_lvl">Уровень</h3><span class="eyebrow" data-i18n="calc_g_lvl_max">до 80</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Уровень</h3></div><span class="eyebrow" data-i18n="calc_g_lvl_max">до 80</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGLvNow" data-i18n="calc_g_now">Сейчас</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGLvNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGLvNow" type="number" inputmode="numeric" min="1" max="80"><button class="calc-step" data-cgst="calcGLvNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3459,7 +3479,7 @@ body.work .panel{box-shadow:none}
           <p class="hint m0" data-i18n="calc_g_scr_hint">Синий обломок даёт 100 опыта, фиолетовый 400, оранжевый 2 000.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_tab_stars">Звёзды</h3><span class="eyebrow" data-i18n="calc_g_st_max">до 10</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_tab_stars">Звёзды</h3></div><span class="eyebrow" data-i18n="calc_g_st_max">до 10</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGStNow" data-i18n="calc_g_now">Сейчас</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStNow" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3472,16 +3492,16 @@ body.work .panel{box-shadow:none}
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGXLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><div class="calc-sub" id="calcGXLabel"></div></div>
           <div class="calc-big" id="calcGXNeed"></div>
           <div class="calc-eq" id="calcGXEq"></div>
           <div class="calc-prog" id="calcGXBarW"><i id="calcGXBar"></i></div>
           <div class="calc-miss" id="calcGXMiss"></div>
           <details><summary data-i18n="calc_how">Как посчитано</summary><div class="calc-lines" id="calcGXLines"></div></details>
         </div>
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcGSLabel"></div></div>
           <div class="calc-big" id="calcGSNeed"></div>
           <div class="calc-prog" id="calcGSBarW"><i id="calcGSBar"></i></div>
           <div class="calc-miss" id="calcGSMiss"></div>
@@ -3490,11 +3510,54 @@ body.work .panel{box-shadow:none}
         <button class="btn ghost calc-wide" id="calcGReset" data-i18n="calc_reset">Сбросить</button>
       </div>
     </div>
+    <div id="calcPBuild" class="calc-grid" hidden>
+      <div class="calc-l">
+        <div class="panel calc-p">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-build"/></svg></span><h3 data-i18n="calc_u_bld_h">Здание</h3></div>
+          <div class="calc-chips cb" id="calcUList"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Уровень</h3></div><span class="eyebrow" data-i18n="calc_u_lvl_max">с ядерными уровнями</span></div>
+          <div class="calc-2">
+            <div class="calc-f"><label for="calcUNow" data-i18n="calc_g_now">Сейчас</label><select class="inp" id="calcUNow"></select></div>
+            <div class="calc-f"><label for="calcUGoal" data-i18n="calc_goal_h">Цель</label><select class="inp" id="calcUGoal"></select></div>
+          </div>
+          <div class="calc-chips c3" id="calcUQuick"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-f"><label for="calcUSpeed" data-i18n="calc_u_speed">Ваш бонус к скорости строительства, %</label><input class="calc-in" id="calcUSpeed" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+          <p class="hint m0" data-i18n="calc_u_speed_hint">В игре нажмите на свою боевую мощь вверху экрана → «Развитие» → «Скорость строительства». Если ветка «Развитие» в лаборатории изучена полностью, это 40%, сезонные здания добавляют ещё.</p>
+        </div>
+      </div>
+      <div class="calc-r">
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-clock"/></svg></span><div class="calc-sub" data-i18n="calc_u_time">Время стройки</div></div>
+          <div class="calc-big" id="calcUTime"></div>
+          <div class="calc-eq" id="calcUTimeSub"></div>
+          <p class="hint m0" id="calcUApprox" data-i18n="calc_u_time_approx" hidden>Время уровней до 30 примерное: в нашей таблице оно записано с бонусом скорости около 40%, ваш бонус к нему не применяем. Время ядерных уровней точное.</p>
+          <details><summary data-i18n="calc_u_steps">По шагам</summary><div class="calc-lines" id="calcUSteps"></div></details>
+        </div>
+        <div class="calc-res" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-chart"/></svg></span><div class="calc-sub" data-i18n="calc_u_res">Ресурсы</div></div>
+          <div class="calc-lines calc-sum" id="calcURes"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-warn" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="calc-sub" data-i18n="calc_u_req">Что ещё должно быть построено</div></div>
+          <div class="calc-lines calc-sum" id="calcUReq"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-trophy"/></svg></span><div class="calc-sub" data-i18n="calc_u_pts_h">Сколько это даст очков</div></div>
+          <div class="calc-lines calc-sum" id="calcUPts"></div>
+        </div>
+        <button class="btn ghost calc-wide" id="calcUReset" data-i18n="calc_reset">Сбросить</button>
+      </div>
+    </div>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Ведёте союз? Очередь бафов, рейды и битву союзов можно держать в одном месте.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Подключить свой союз</button>
     </div>
     <p class="hint m0" id="calcGNote" data-i18n="calc_g_note" hidden>Сверхсплав (уровни 81–200) пока не считаем.</p>
+    <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>Цена в игре может отличаться на несколько процентов из-за ваших бонусов. Производство, дома и стелы пока не считаем.</p>
     <p class="hint m0" data-i18n="calc_note">Данные версии игры 2.6.200. Перед большими тратами сверяйте цену в игре.</p>
   </div></section></template>
 
@@ -3733,7 +3796,7 @@ body.work .panel{box-shadow:none}
         <div class="panel pad stack">
           <h3 data-i18n="pct_h">Бафы в союзе сейчас</h3>
           <p class="hint fs-s" data-i18n="pct_p">От этого считается норма. Стройка и исследование качаются отдельно, поэтому процент у каждого свой. В начале сезона бафы слабее, и людям нужно больше штук.</p>
-          <div class="pct-row"><span class="pct-k b" data-i18n="build">Стройка</span>
+          <div class="pct-row"><span class="pct-k b" data-i18n="build">zdaniya</span>
             <div class="pick" style="grid-template-columns:repeat(3,1fr)">
               <input type="radio" name="pct_build" id="p_build_5" value="5"><label class="g" for="p_build_5">5%</label>
               <input type="radio" name="pct_build" id="p_build_10" value="10"><label class="g" for="p_build_10">10%</label>
@@ -3773,6 +3836,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=56884e9181"></script>
+<script src="/app.js?v=a85290e1e1"></script>
 </body>
 </html>

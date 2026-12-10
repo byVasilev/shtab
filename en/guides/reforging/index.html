@@ -728,6 +728,23 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-eq{font:600 var(--fs-s)/1.4 var(--body);color:var(--muted)}
 .calc-eq b{font-family:var(--mono);color:var(--fg)}
 .calc-lines .u{color:var(--muted);font-weight:500}
+.calc-chips.cb{grid-template-columns:repeat(2,minmax(0,1fr))}
+.calc-chips.cb button{font-family:var(--body);min-height:44px;line-height:1.2;padding:4px 8px}
+.calc-lines.calc-sum{margin-top:0;font-size:var(--fs-m);gap:8px;color:var(--fg)}
+.calc-lines.calc-sum b{white-space:nowrap}
+.calc-f select.inp{width:100%;min-height:46px}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.calc-art{flex:none;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 12px var(--shadow))}
+.calc-hd{display:flex;align-items:center;gap:8px;min-width:0}
+.calc-hd h3{font:400 var(--fs-l)/1.2 var(--display);margin:0}
+.calc-hi{flex:none;width:32px;height:32px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--panel-2);font-size:var(--fs-m)}
+.calc-res .calc-hi{background:var(--panel-3)}
+.calc-hi .ico{margin:0;vertical-align:0}
+.calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
+.calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-lines.calc-sum div{align-items:center}
+@media (max-width:640px){.calc-art{width:72px;height:72px}}
+@media (min-width:861px){.calc-chips.cb{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:860px){.calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:640px){.calc-tiles{grid-template-columns:1fr}}
 @media (max-width:520px){.calc-mode.m3 button{font-size:var(--fs-s)}}
@@ -2923,7 +2940,7 @@ Next: Velmora</p>
         </div>
         <p class="hint dq-role" id="dqRole"></p>
         <div class="seg dq-tabs" role="group" data-i18n-aria="q_seg_aria">
-          <button type="button" data-q="build" data-i18n="build">Construction</button>
+          <button type="button" data-q="build" data-i18n="build">buildings</button>
           <button type="button" data-q="sci" data-i18n="sci">Research</button>
           <button type="button" data-q="arch" data-i18n="arch">Archive</button>
         </div>
@@ -3153,7 +3170,7 @@ Next: Velmora</p>
           <div class="dh-cards scroll" data-dhrow>
           <div class="panel feat"><div class="ic t-brick"><svg><use href="#i-sci"/></svg></div><h3 data-i18n="pct_h">Current buff strength</h3><p data-i18n="dh_pct_p">What percentage the alliance buffs give now, separately for building and research. From this the site works out how many buffs each player in the queue is due.</p>
             <div class="dh-ex"><span class="eyebrow" data-i18n="dh_ex">Example</span>
-              <div class="dh-pct"><span data-i18n="build">Construction</span><b>15%</b><span data-i18n="sci">Research</span><b>10%</b></div></div></div>
+              <div class="dh-pct"><span data-i18n="build">buildings</span><b>15%</b><span data-i18n="sci">Research</span><b>10%</b></div></div></div>
           <div class="panel feat"><div class="ic t-teal"><svg><use href="#i-q"/></svg></div><h3 data-i18n="dh_rules_h">Queue rules</h3><p data-i18n="dh_rules_p">So the buffs go round everyone, not to one player.</p></div>
           <div class="panel feat"><div class="ic t-warn"><svg><use href="#i-vs"/></svg></div><h3 data-i18n="vsmin_h">Alliance minimum in the duel (VS)</h3><p data-i18n="dh_vsmin_p">How many points a day you expect from everyone in the alliance duel. Anyone below it is highlighted in the VS table and shows up in the summary on the Activity tab.</p></div>
           <div class="panel feat"><div class="ic t-grass"><svg><use href="#i-hq"/></svg></div><h3 data-i18n="ally_box_h">Alliance</h3><p data-i18n="dh_ally_p">The alliance's own details.</p></div>
@@ -3203,7 +3220,7 @@ Next: Velmora</p>
       <div><h2 class="vt" data-i18n="q_h">Queue</h2></div>
     </div>
     <div class="seg q-seg" role="group" data-i18n-aria="q_seg_aria">
-      <button data-q="build" aria-pressed="true" data-i18n="build">Construction</button>
+      <button data-q="build" aria-pressed="true" data-i18n="build">buildings</button>
       <button data-q="sci" aria-pressed="false" data-i18n="sci">Research</button>
       <button data-q="arch" aria-pressed="false" data-i18n="arch">Archive</button>
     </div>
@@ -3222,7 +3239,7 @@ Next: Velmora</p>
         <fieldset class="f">
           <legend data-i18n="join_what">What to speed up</legend>
           <div class="pick">
-            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">Construction</span></label>
+            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">buildings</span></label>
             <input type="radio" name="jType" id="tS" value="sci"><label class="s" for="tS"><svg><use href="#i-sci"/></svg><span data-i18n="sci">Research</span></label>
           </div>
         </fieldset>
@@ -3315,7 +3332,7 @@ Next: Velmora</p>
 <section id="en-what"><h2>What reforging is</h2><p>An Alloy item has up to three <b>special stats</b>: the first unlocks at 2 stars, the second at 4, the third at 6. Which stat you get is random. <b>Reforging</b> rerolls them. It does not touch stars, level or base stats.</p>
 <p>Bronze and lower items have no special stats, so they can't be reforged. How to raise stars: see the <a href="/en/guides/gear/">gear guide</a>.</p>
 <figure><img src="/art/web/guides/pk-window.webp?v=1c628d0c" width="1340" height="1145" alt="Reforge window: the “Reforge” tab for 1 hammer and “Advanced reforge” for 25 hammers with locks" loading="lazy"><figcaption>Basic reforge (left) and advanced reforge with locks (right)</figcaption></figure></section>
-<section id="en-how"><h2>How to reforge</h2><ol><li><span>1</span><span></span><div><b>Hero → “Gear” → item</b><span>The gear info window opens.</span></div></li><li><span>2</span><span></span><div><b>The “Reforge” button</b><span>The reforge window opens. At the top you see how much tape and how many hammers you have.</span></div></li><li><span>3</span><span></span><div><b>Choose a tab</b><span>“Reforge” is the basic one for 1 hammer. “Advanced reforge” costs 25 hammers and has a lock next to each stat.</span></div></li><li><span>4</span><span></span><div><b>Compare and decide</b><span>The game shows the old and the new stats. If the new ones fit, save them. If not, keep the old ones or reforge again. The hammer is spent either way.</span></div></li></ol>
+<section id="en-how"><h2>How to reforge</h2><ol><li><span>1</span><span>🦸</span><div><b>Hero → “Gear” → item</b><span>The gear info window opens.</span></div></li><li><span>2</span><span>🔨</span><div><b>The “Reforge” button</b><span>The reforge window opens. At the top you see how much tape and how many hammers you have.</span></div></li><li><span>3</span><span>🔀</span><div><b>Choose a tab</b><span>“Reforge” is the basic one for 1 hammer. “Advanced reforge” costs 25 hammers and has a lock next to each stat.</span></div></li><li><span>4</span><span>⚖️</span><div><b>Compare and decide</b><span>The game shows the old and the new stats. If the new ones fit, save them. If not, keep the old ones or reforge again. The hammer is spent either way.</span></div></li></ol>
 <p>The question mark in the window opens the odds details: the “Probability” tab and the stat pool of this slot.</p></section>
 <section id="en-modes"><h2>Basic vs advanced reforge</h2><div><table><thead><tr><th></th><th>Basic</th><th>Advanced</th></tr></thead><tbody><tr><td>Available</td><td>at once</td><td>after 200 reforges</td></tr><tr><td>Cost per roll</td><td>1 hammer</td><td>25 hammers</td></tr><tr><td>Lock a stat</td><td>no</td><td>1 tape for each locked stat on each roll</td></tr><tr><td>Common and fine stats</td><td>can appear</td><td>never appear</td></tr><tr><td>Legendary</td><td>5%</td><td>12%</td></tr></tbody></table></div>
 <div><span></span><div><b>Reforging rules in the game</b>Reforging refreshes the special stats of gear. There are two modes, basic and advanced; advanced unlocks after 200 reforges. Advanced raises the chance of rare stats, and tape lets you lock chosen stats so they don't change; basic has no locks. The more stats you lock, the more items each roll costs. When an item gets a new rare legendary stat, its frame becomes fancier, up to three steps.</div></div>
@@ -3324,18 +3341,17 @@ Next: Velmora</p>
 <div><table><thead><tr><th>Quality</th><th>Basic</th><th>Advanced</th></tr></thead><tbody><tr><td>Common (gray)</td><td>45%</td><td>0%</td></tr><tr><td>Fine (blue)</td><td>30%</td><td>0%</td></tr><tr><td>Epic (purple)</td><td>20%</td><td>88%</td></tr><tr><td>Legendary (orange)</td><td>5%</td><td>12%</td></tr></tbody></table></div>
 <p>These are averages. The game says that the more you reforge, the higher the chance of good stats: the first rolls almost always give common stats, and as the counter grows there are fewer of them. FunPlus publishes detailed tables by counter on its website; the link is in the reforging rules.</p>
 <p>What everyone hunts for are <b>legendary skills marked “Rare”</b> (orange). They give the biggest boost. How to catch and lock them is in the next section.</p></section>
-<section id="en-tape"><h2>Tape: how to lock a legendary skill</h2><p><b>Reforge tape</b> works only in advanced reforging. One tape locks one stat for one roll. Tape is a valuable and rare resource, so spend it wisely.</p><ol><li><span>1</span><span></span><div><b>6★ first</b><span>Until all three special skills are unlocked, don't spend tape. Roll basic reforges at 1 hammer.</span></div></li><li><span>2</span><span></span><div><b>Catch a legendary skill</b><span>Look for orange skills marked “Rare”: helmet, armor and leggings each have their own.</span></div></li><li><span>3</span><span></span><div><b>Lock it with tape</b><span>Then roll advanced reforges: 25 hammers and 1 tape per roll. The other two skills reroll with a 12% legendary chance.</span></div></li><li><span>4</span><span></span><div><b>A second legendary — lock both</b><span>From the next roll it costs 2 tape. The second legendary usually doesn't come at once, so build up tape in advance.</span></div></li></ol><div><span></span><div><b>The  icon</b>A green or orange icon next to a skill means “recommended”: the skill is useful for this hero and worth keeping.</div></div></section>
+<section id="en-tape"><h2>Tape: how to lock a legendary skill</h2><p><b>Reforge tape</b> works only in advanced reforging. One tape locks one stat for one roll. Tape is a valuable and rare resource, so spend it wisely.</p><ol><li><span>1</span><span>⭐</span><div><b>6★ first</b><span>Until all three special skills are unlocked, don't spend tape. Roll basic reforges at 1 hammer.</span></div></li><li><span>2</span><span>🟠</span><div><b>Catch a legendary skill</b><span>Look for orange skills marked “Rare”: helmet, armor and leggings each have their own.</span></div></li><li><span>3</span><span>🔒</span><div><b>Lock it with tape</b><span>Then roll advanced reforges: 25 hammers and 1 tape per roll. The other two skills reroll with a 12% legendary chance.</span></div></li><li><span>4</span><span>🔒🔒</span><div><b>A second legendary — lock both</b><span>From the next roll it costs 2 tape. The second legendary usually doesn't come at once, so build up tape in advance.</span></div></li></ol><div><span></span><div><b>The 👍 icon</b>A green or orange icon next to a skill means “recommended”: the skill is useful for this hero and worth keeping.</div></div></section>
 <section id="en-pool"><h2>Stat pool: what can appear</h2><p>Each slot has its own pool, and values roll randomly within a range. The general logic:</p>
-<div><div><span></span><b>Helmet — attack</b><span>Attack of heroes of your faction, squad attack %. Helmet only: legendary <b>crit +20</b>.</span></div><div><span></span><b>Armor — defense</b><span>Defense of faction heroes, defense %. Armor only: <b>−15% active skill cooldown</b>.</span></div><div><span></span><b>Leggings — health</b><span>Health of faction heroes and the squad. Leggings only: <b>+10% to all stats of allied heroes in battle</b>.</span></div></div>
+<div><div><span>⛑️</span><b>Helmet — attack</b><span>Attack of heroes of your faction, squad attack %. Helmet only: legendary <b>crit +20</b>.</span></div><div><span>🦺</span><b>Armor — defense</b><span>Defense of faction heroes, defense %. Armor only: <b>−15% active skill cooldown</b>.</span></div><div><span>👖</span><b>Leggings — health</b><span>Health of faction heroes and the squad. Leggings only: <b>+10% to all stats of allied heroes in battle</b>.</span></div></div>
 <p>All three slots also have <b>rare</b> stats (marked “Rare”): auto-attack damage bonus, auto-attack damage reduction, active skill damage bonus, active skill damage reduction and healing effect. Epic ones give 1–1.99%, legendary ones 2–4%. Damage bonus and damage reduction come only as legendary, also 2–4%. In the pool, rare skills carry a red “Rare” tag — those are the ones to aim for.</p>
 <div><table><thead><tr><th>Legendary stat</th><th>Helmet</th><th>Armor</th><th>Leggings</th></tr></thead><tbody><tr><td>Heroes of one faction (a row for each faction)</td><td>attack +5.18K–6.48K</td><td>defense +1.03K–1.29K</td><td>HP +345.6K–432K</td></tr><tr><td>Auto-attack damage bonus (rare)</td><td colspan="3">+2–4%</td></tr><tr><td>Auto-attack damage reduction (rare)</td><td colspan="3">+2–4%</td></tr><tr><td>Active skill damage bonus (rare)</td><td colspan="3">+2–4%</td></tr><tr><td>Active skill damage reduction (rare)</td><td colspan="3">+2–4%</td></tr><tr><td>Healing effect (rare)</td><td colspan="3">+2–4%</td></tr><tr><td>Damage bonus (rare)</td><td colspan="3">+2–4%</td></tr><tr><td>Damage reduction (rare)</td><td colspan="3">+2–4%</td></tr><tr><td>Only in this slot (rare)</td><td><b>crit +20</b></td><td><b>−15% active skill cooldown</b></td><td><b>+10% to all stats of allied heroes in battle</b></td></tr></tbody></table></div>
 <p>Example ranges for leggings:</p>
 <div><table><thead><tr><th>Stat</th><th>Common</th><th>Fine</th><th>Epic</th><th>Legendary</th></tr></thead><tbody><tr><td>Warrior health bonus</td><td>0.65–1.94%</td><td>1.95–3.89%</td><td>3.9–5.19%</td><td>5.2–6.5%</td></tr><tr><td>Squad health of a Guardian hero (shooter, sniper)</td><td>1–2.99%</td><td>3–5.99%</td><td>6–7.99%</td><td>8–10%</td></tr><tr><td>Health of Strongmen heroes (and other factions)</td><td>43.2K–129.6K</td><td>129.6K–259.2K</td><td>259.2K–345.6K</td><td>345.6K–432K</td></tr></tbody></table></div></section>
 <section id="en-role"><h2>What to pick for the hero's role</h2><p>Before reforging, decide what the hero does in battle. A stat for the hero's faction and class is almost always more useful than a legendary stat for someone else: a bonus for Bandit heroes does nothing for a Strongman.</p>
 <div><table><thead><tr><th>Role</th><th>What to look for</th></tr></thead><tbody><tr><td>Front line that takes the hits (e.g. Nikola)</td><td>damage reduction, auto-attack and active skill damage reduction, health %</td></tr><tr><td>Main damage dealer (e.g. Rosie)</td><td>damage bonus, auto-attack or active skill damage (depending on how the hero hits), crit</td></tr><tr><td>Healer</td><td>healing effect, then survivability</td></tr><tr><td>Hero with a long ultimate cooldown</td><td>armor with −15% active skill cooldown</td></tr></tbody></table></div>
-<h3>From what value a stat is worth keeping</h3><p>A stat works only for the hero who wears the item. The exception is the legendary leggings stat for all allied heroes. Never keep grey or blue lines.</p><div><table><thead><tr><th>Stat</th><th>Who it suits</th><th>Keep</th></tr></thead><tbody><tr><td>Troop attack, defense or health bonus</td><td>any hero</td><td>epic from 4.5%, legendary from 6%</td></tr><tr><td>Attack of heroes of your faction</td><td>any hero of that faction</td><td>epic from 5K</td></tr><tr><td>Defense and health of heroes of your faction</td><td>front-line heroes such as Chef and Nikola</td><td>defense from 1K</td></tr><tr><td>Damage bonus, active skill damage</td><td>your main damage dealer</td><td>any epic or legendary</td></tr><tr><td>Damage reduction, including auto attack and active skill</td><td>front-line heroes such as Chef and Nikola</td><td>any epic or legendary</td></tr><tr><td>Healing effect</td><td>front-line heroes and Rosie</td><td>legendary</td></tr><tr><td>Crit +20 (helmet)</td><td>a hero with crit in the skills</td><td>always</td></tr><tr><td>−15% active skill cooldown (armor)</td><td>any hero</td><td>always</td></tr><tr><td>+10% to all stats of allied heroes (leggings)</td><td>any hero</td><td>always</td></tr></tbody></table></div>
 <div><span></span><div><b>Don't look only at power</b>The window shows whether power went up or down. But an active skill damage bonus may barely change power and still decide the battle. Look at the stat itself and at the hero's role.</div></div></section>
-<section id="en-where"><h2>Where to get hammers and tape</h2><div><div><span></span><b>Reforge hammer</b><span>Needed for every roll. You get it in <a href="/en/guides/rising-legend/">Rising Legend</a> (50 hammers for the team's 1st place in the Arena of Legends), in events and at the recycling center: spare fragments of fully upgraded heroes are exchanged for coins, and coins for hammers.</span></div><div><span></span><b>Reforge tape</b><span>Needed only in advanced reforging, to lock chosen stats. It comes from events.</span></div></div>
+<section id="en-where"><h2>Where to get hammers and tape</h2><div><div><span>🔨</span><b>Reforge hammer</b><span>Needed for every roll. You get it in <a href="/en/guides/rising-legend/">Rising Legend</a> (50 hammers for the team's 1st place in the Arena of Legends), in events and at the recycling center: spare fragments of fully upgraded heroes are exchanged for coins, and coins for hammers.</span></div><div><span>🩹</span><b>Reforge tape</b><span>Needed only in advanced reforging, to lock chosen stats. It comes from events.</span></div></div>
 <div><span></span><div><b>Save them for gear day</b>On gear day of Turbo Turtle, hammers and tape bring points. Spent that day, they give you both stats and event rewards.</div></div></section>
 <section id="en-mistakes"><h2>Common mistakes</h2><ul><li><span><b>Reforging backup heroes.</b> Hammers go only to the main squad and only to Alloy you won't replace.</span></li><li><span><b>Tape before 6★.</b> Until all three skills are open and a legendary has appeared, there's nothing to lock.</span></li><li><span><b>Advanced without a reason.</b> While there's nothing to lock, 25 hammers per roll is expensive.</span></li><li><span><b>Chasing a legendary stat for another faction.</b> An epic stat that fits the role is better.</span></li><li><span><b>Reforging before 2 stars.</b> First unlock the stats with <a href="/en/guides/gear/">stars</a>.</span></li></ul></section>
 <section id="en-faq"><h2>FAQ</h2><details><summary>Which gear can be reforged?</summary><p>Only Alloy (and Super Alloy) items with unlocked special stats: from 2 stars.</p></details><details><summary>How much does reforging cost?</summary><p>Basic — 1 hammer. Advanced — 25 hammers, plus 1 tape for each locked stat on each roll.</p></details><details><summary>When does advanced reforging unlock?</summary><p>After 200 reforges. The counter is shared by all items.</p></details><details><summary>When should I spend tape?</summary><p>When the item has 6★ and a legendary “Rare” skill has appeared: lock it and roll advanced reforges.</p></details><details><summary>Will the old stat be lost?</summary><p>No, unless you save the new one. But the hammer is spent either way.</p></details><details><summary>Does reforging survive ascension?</summary><p>Yes. <a href="/en/guides/gear/">Ascension to Super Alloy</a> keeps level, stars and stats.</p></details><details><summary>Where do I get hammers?</summary><p><a href="/en/guides/rising-legend/">Rising Legend</a>, events and the hero fragment recycling center.</p></details></section>
@@ -3347,9 +3363,12 @@ Next: Velmora</p>
 </div></div></div></section>
   <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" id="calcBack"></button>
+    <div class="calc-top">
     <div class="calc-head">
       <h2 class="vt" data-i18n="calc_h">Tiles Survive calculators</h2>
       <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Pick what to work out. Everything is counted in your browser, no sign-up.</p>
+    </div>
+    <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
     <div class="calc-hub" id="calcHub"></div>
     <div class="calc-mode m3" role="tablist" id="calcMode" hidden>
@@ -3360,7 +3379,7 @@ Next: Velmora</p>
     <div id="calcPStars" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_now_h">Your hero now</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_now_h">Your hero now</h3></div>
           <div class="calc-stars" id="calcStars"></div>
           <div class="calc-now">
             <button class="calc-step" id="calcMinus" data-i18n-aria="calc_minus">−</button>
@@ -3370,11 +3389,11 @@ Next: Velmora</p>
           <p class="hint m0" data-i18n="calc_now_hint">Tap the piece your hero has reached. The cost is the same for SSR, SR and R.</p>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_goal_h">Goal</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_goal_h">Goal</h3></div>
           <div class="calc-chips" id="calcGoalStars"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_have_h">You have</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-ok"/></svg></span><h3 data-i18n="calc_have_h">You have</h3></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcHero" data-i18n="calc_have_hero">Hero shards</label><input class="calc-in" id="calcHero" type="number" inputmode="numeric" min="0" placeholder="0"></div>
             <div class="calc-f"><label for="calcUni" data-i18n="calc_have_uni">Universal</label><input class="calc-in" id="calcUni" type="number" inputmode="numeric" min="0" placeholder="0"></div>
@@ -3382,8 +3401,8 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcSLabel"></div></div>
           <div class="calc-big" id="calcSNeed"></div>
           <div class="calc-prog" id="calcSBarW"><i id="calcSBar"></i></div>
           <div class="calc-miss" id="calcSMiss"></div>
@@ -3395,11 +3414,11 @@ Next: Velmora</p>
     <div id="calcPBooks" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_h">Skill levels now</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><h3 data-i18n="calc_sk_h">Skill levels now</h3></div>
           <div class="calc-skills" id="calcSkills"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_goal">Raise all to level</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_sk_goal">Raise all to level</h3></div>
           <div class="calc-stepper goal">
             <button class="calc-step" id="calcGMinus" data-i18n-aria="calc_lower">−</button>
             <input class="calc-in" id="calcGoalBook" type="number" inputmode="numeric" min="2" max="40" data-i18n-aria="calc_goal_lvl">
@@ -3412,8 +3431,8 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcBLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><div class="calc-sub" id="calcBLabel"></div></div>
           <div class="calc-big" id="calcBNeed"></div>
           <div class="calc-prog" id="calcBBarW"><i id="calcBBar"></i></div>
           <div class="calc-miss" id="calcBMiss"></div>
@@ -3424,12 +3443,12 @@ Next: Velmora</p>
     <div id="calcPGear" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_g_count_h">How many pieces to count</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="calc_g_count_h">How many pieces to count</h3></div>
           <div class="calc-chips c3" id="calcGCount"></div>
           <p class="hint m0" id="calcGSame" data-i18n="calc_g_same" hidden>This assumes every piece is at the same level and star now.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_g_lvl">Level</h3><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Level</h3></div><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGLvNow" data-i18n="calc_g_now">Now</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGLvNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGLvNow" type="number" inputmode="numeric" min="1" max="80"><button class="calc-step" data-cgst="calcGLvNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3446,7 +3465,7 @@ Next: Velmora</p>
           <p class="hint m0" data-i18n="calc_g_scr_hint">A blue scrap gives 100 XP, a purple one 400, an orange one 2,000.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_tab_stars">Stars</h3><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_tab_stars">Stars</h3></div><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGStNow" data-i18n="calc_g_now">Now</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStNow" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3459,16 +3478,16 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGXLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><div class="calc-sub" id="calcGXLabel"></div></div>
           <div class="calc-big" id="calcGXNeed"></div>
           <div class="calc-eq" id="calcGXEq"></div>
           <div class="calc-prog" id="calcGXBarW"><i id="calcGXBar"></i></div>
           <div class="calc-miss" id="calcGXMiss"></div>
           <details><summary data-i18n="calc_how">How it adds up</summary><div class="calc-lines" id="calcGXLines"></div></details>
         </div>
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcGSLabel"></div></div>
           <div class="calc-big" id="calcGSNeed"></div>
           <div class="calc-prog" id="calcGSBarW"><i id="calcGSBar"></i></div>
           <div class="calc-miss" id="calcGSMiss"></div>
@@ -3477,11 +3496,54 @@ Next: Velmora</p>
         <button class="btn ghost calc-wide" id="calcGReset" data-i18n="calc_reset">Reset</button>
       </div>
     </div>
+    <div id="calcPBuild" class="calc-grid" hidden>
+      <div class="calc-l">
+        <div class="panel calc-p">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-build"/></svg></span><h3 data-i18n="calc_u_bld_h">Building</h3></div>
+          <div class="calc-chips cb" id="calcUList"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Level</h3></div><span class="eyebrow" data-i18n="calc_u_lvl_max">with nuclear levels</span></div>
+          <div class="calc-2">
+            <div class="calc-f"><label for="calcUNow" data-i18n="calc_g_now">Now</label><select class="inp" id="calcUNow"></select></div>
+            <div class="calc-f"><label for="calcUGoal" data-i18n="calc_goal_h">Goal</label><select class="inp" id="calcUGoal"></select></div>
+          </div>
+          <div class="calc-chips c3" id="calcUQuick"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-f"><label for="calcUSpeed" data-i18n="calc_u_speed">Your construction speed bonus, %</label><input class="calc-in" id="calcUSpeed" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+          <p class="hint m0" data-i18n="calc_u_speed_hint">In the game tap your power at the top of the screen → Development → Construction Speed. With the Development branch fully researched it is 40%, seasonal buildings add more.</p>
+        </div>
+      </div>
+      <div class="calc-r">
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-clock"/></svg></span><div class="calc-sub" data-i18n="calc_u_time">Construction time</div></div>
+          <div class="calc-big" id="calcUTime"></div>
+          <div class="calc-eq" id="calcUTimeSub"></div>
+          <p class="hint m0" id="calcUApprox" data-i18n="calc_u_time_approx" hidden>Time for levels up to 30 is approximate: our table has it with a speed bonus of about 40%, so your bonus is not applied to it. Nuclear level time is exact.</p>
+          <details><summary data-i18n="calc_u_steps">Step by step</summary><div class="calc-lines" id="calcUSteps"></div></details>
+        </div>
+        <div class="calc-res" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-chart"/></svg></span><div class="calc-sub" data-i18n="calc_u_res">Resources</div></div>
+          <div class="calc-lines calc-sum" id="calcURes"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-warn" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="calc-sub" data-i18n="calc_u_req">What else must be built</div></div>
+          <div class="calc-lines calc-sum" id="calcUReq"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-trophy"/></svg></span><div class="calc-sub" data-i18n="calc_u_pts_h">Points this brings</div></div>
+          <div class="calc-lines calc-sum" id="calcUPts"></div>
+        </div>
+        <button class="btn ghost calc-wide" id="calcUReset" data-i18n="calc_reset">Reset</button>
+      </div>
+    </div>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Running an alliance? Keep the buff queue, raids and alliance battles in one place.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Add your alliance</button>
     </div>
     <p class="hint m0" id="calcGNote" data-i18n="calc_g_note" hidden>Superalloy (levels 81–200) is not counted yet.</p>
+    <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>The in-game cost may differ by a few percent because of your bonuses. Production buildings, houses and steles are not counted yet.</p>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
   </div></section></template>
 
@@ -3720,7 +3782,7 @@ Next: Velmora</p>
         <div class="panel pad stack">
           <h3 data-i18n="pct_h">Current buff strength</h3>
           <p class="hint fs-s" data-i18n="pct_p">Quotas are based on this. Early in the season buffs are weaker, so players need more of them.</p>
-          <div class="pct-row"><span class="pct-k b" data-i18n="build">Construction</span>
+          <div class="pct-row"><span class="pct-k b" data-i18n="build">buildings</span>
             <div class="pick" style="grid-template-columns:repeat(3,1fr)">
               <input type="radio" name="pct_build" id="p_build_5" value="5"><label class="g" for="p_build_5">5%</label>
               <input type="radio" name="pct_build" id="p_build_10" value="10"><label class="g" for="p_build_10">10%</label>
@@ -3760,6 +3822,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=56884e9181"></script>
+<script src="/app.js?v=a85290e1e1"></script>
 </body>
 </html>

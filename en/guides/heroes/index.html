@@ -728,6 +728,23 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-eq{font:600 var(--fs-s)/1.4 var(--body);color:var(--muted)}
 .calc-eq b{font-family:var(--mono);color:var(--fg)}
 .calc-lines .u{color:var(--muted);font-weight:500}
+.calc-chips.cb{grid-template-columns:repeat(2,minmax(0,1fr))}
+.calc-chips.cb button{font-family:var(--body);min-height:44px;line-height:1.2;padding:4px 8px}
+.calc-lines.calc-sum{margin-top:0;font-size:var(--fs-m);gap:8px;color:var(--fg)}
+.calc-lines.calc-sum b{white-space:nowrap}
+.calc-f select.inp{width:100%;min-height:46px}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.calc-art{flex:none;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 12px var(--shadow))}
+.calc-hd{display:flex;align-items:center;gap:8px;min-width:0}
+.calc-hd h3{font:400 var(--fs-l)/1.2 var(--display);margin:0}
+.calc-hi{flex:none;width:32px;height:32px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--panel-2);font-size:var(--fs-m)}
+.calc-res .calc-hi{background:var(--panel-3)}
+.calc-hi .ico{margin:0;vertical-align:0}
+.calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
+.calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-lines.calc-sum div{align-items:center}
+@media (max-width:640px){.calc-art{width:72px;height:72px}}
+@media (min-width:861px){.calc-chips.cb{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:860px){.calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:640px){.calc-tiles{grid-template-columns:1fr}}
 @media (max-width:520px){.calc-mode.m3 button{font-size:var(--fs-s)}}
@@ -2923,7 +2940,7 @@ Next: Velmora</p>
         </div>
         <p class="hint dq-role" id="dqRole"></p>
         <div class="seg dq-tabs" role="group" data-i18n-aria="q_seg_aria">
-          <button type="button" data-q="build" data-i18n="build">Construction</button>
+          <button type="button" data-q="build" data-i18n="build">buildings</button>
           <button type="button" data-q="sci" data-i18n="sci">Research</button>
           <button type="button" data-q="arch" data-i18n="arch">Archive</button>
         </div>
@@ -3153,7 +3170,7 @@ Next: Velmora</p>
           <div class="dh-cards scroll" data-dhrow>
           <div class="panel feat"><div class="ic t-brick"><svg><use href="#i-sci"/></svg></div><h3 data-i18n="pct_h">Current buff strength</h3><p data-i18n="dh_pct_p">What percentage the alliance buffs give now, separately for building and research. From this the site works out how many buffs each player in the queue is due.</p>
             <div class="dh-ex"><span class="eyebrow" data-i18n="dh_ex">Example</span>
-              <div class="dh-pct"><span data-i18n="build">Construction</span><b>15%</b><span data-i18n="sci">Research</span><b>10%</b></div></div></div>
+              <div class="dh-pct"><span data-i18n="build">buildings</span><b>15%</b><span data-i18n="sci">Research</span><b>10%</b></div></div></div>
           <div class="panel feat"><div class="ic t-teal"><svg><use href="#i-q"/></svg></div><h3 data-i18n="dh_rules_h">Queue rules</h3><p data-i18n="dh_rules_p">So the buffs go round everyone, not to one player.</p></div>
           <div class="panel feat"><div class="ic t-warn"><svg><use href="#i-vs"/></svg></div><h3 data-i18n="vsmin_h">Alliance minimum in the duel (VS)</h3><p data-i18n="dh_vsmin_p">How many points a day you expect from everyone in the alliance duel. Anyone below it is highlighted in the VS table and shows up in the summary on the Activity tab.</p></div>
           <div class="panel feat"><div class="ic t-grass"><svg><use href="#i-hq"/></svg></div><h3 data-i18n="ally_box_h">Alliance</h3><p data-i18n="dh_ally_p">The alliance's own details.</p></div>
@@ -3203,7 +3220,7 @@ Next: Velmora</p>
       <div><h2 class="vt" data-i18n="q_h">Queue</h2></div>
     </div>
     <div class="seg q-seg" role="group" data-i18n-aria="q_seg_aria">
-      <button data-q="build" aria-pressed="true" data-i18n="build">Construction</button>
+      <button data-q="build" aria-pressed="true" data-i18n="build">buildings</button>
       <button data-q="sci" aria-pressed="false" data-i18n="sci">Research</button>
       <button data-q="arch" aria-pressed="false" data-i18n="arch">Archive</button>
     </div>
@@ -3222,7 +3239,7 @@ Next: Velmora</p>
         <fieldset class="f">
           <legend data-i18n="join_what">What to speed up</legend>
           <div class="pick">
-            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">Construction</span></label>
+            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">buildings</span></label>
             <input type="radio" name="jType" id="tS" value="sci"><label class="s" for="tS"><svg><use href="#i-sci"/></svg><span data-i18n="sci">Research</span></label>
           </div>
         </fieldset>
@@ -3327,27 +3344,25 @@ Next: Velmora</p>
 <p>X-SSR arrived in version 2.6.200, Lava came first. Which X-SSR you can get depends on your state and the season running there. Since December Lava can also drop from normal recruitment; before that he could only be bought.</p></section>
 <section id="frakcii"><h2>Four factions</h2><p>Every hero has one faction. It gives two bonuses: for a single-faction squad and against the "right" enemy.</p>
 <div><table><thead><tr><th>Faction</th><th>Heroes</th></tr></thead><tbody>
-<tr><td><b>Stalwarts</b> </td><td><a href="/en/guides/lava/">Lava</a>, <a href="/en/guides/rosie/">Rosie</a>, <a href="/en/guides/nikola/">Nikola</a>, <a href="/en/guides/tara/">Tara</a>, <a href="/en/guides/tarzan/">Tarzan</a>, <a href="/en/guides/ray/">Ray</a>, <a href="/en/guides/chef/">Chef</a>, <a href="/en/guides/freya/">Freya</a>, <a href="/en/guides/rusty/">Rusty</a></td></tr>
-<tr><td><b>Rovers</b> </td><td>Furiosa, Chiron, Jacob, Candy, Becca, Layla, Travis, Eva, Ghost</td></tr>
-<tr><td><b>Aeronauts</b> </td><td>Alita, Maddie, Mike, Wright, Kiki, Tony, Lucky, Sarge</td></tr>
-<tr><td><b>Mariners</b> </td><td>Mitch, Undine, Notty, Ragnar, Shark</td></tr>
+<tr><td><b>Stalwarts</b> 🟢</td><td><a href="/en/guides/lava/">Lava</a>, <a href="/en/guides/rosie/">Rosie</a>, <a href="/en/guides/nikola/">Nikola</a>, <a href="/en/guides/tara/">Tara</a>, <a href="/en/guides/tarzan/">Tarzan</a>, <a href="/en/guides/ray/">Ray</a>, <a href="/en/guides/chef/">Chef</a>, <a href="/en/guides/freya/">Freya</a>, <a href="/en/guides/rusty/">Rusty</a></td></tr>
+<tr><td><b>Rovers</b> 🟠</td><td>Furiosa, Chiron, Jacob, Candy, Becca, Layla, Travis, Eva, Ghost</td></tr>
+<tr><td><b>Aeronauts</b> ☁️</td><td>Alita, Maddie, Mike, Wright, Kiki, Tony, Lucky, Sarge</td></tr>
+<tr><td><b>Mariners</b> 🌊</td><td>Mitch, Undine, Notty, Ragnar, Shark</td></tr>
 </tbody></table></div>
 <ul><li><span><b>Faction counter</b>: +20% damage against the "weak" faction. Stalwarts beat Aeronauts, Aeronauts beat Rovers, Rovers beat Stalwarts.</span></li><li><span><b>Mariners count as any faction</b>, so they fit easily into another squad.</span></li><li><span><b>Same-faction bonus</b>: final squad health. Four heroes of one faction give +18%, five give <b>+25%</b>, both with a +5% counter-damage bonus.</span></li></ul>
-<p>Who beats whom with +20% damage:</p><div><span> Stalwarts →  Aeronauts</span><span> Aeronauts →  Rovers</span><span> Rovers →  Stalwarts</span><span> Mariners count as any faction</span></div><p>Bonus for heroes of one faction in the squad:</p><div><table><thead><tr><th>Heroes of one faction</th><th>Final health</th><th>Counter damage</th></tr></thead><tbody><tr><td>2</td><td>+2%</td><td>—</td></tr><tr><td>2 + 2</td><td>+4%</td><td>—</td></tr><tr><td>3</td><td>+8%</td><td>—</td></tr><tr><td>3 + 2</td><td>+12%</td><td>+5%</td></tr><tr><td>4</td><td>+18%</td><td>+5%</td></tr><tr><td><b>5</b></td><td><b>+25%</b></td><td>+5%</td></tr></tbody></table></div>
+<p>Who beats whom with +20% damage:</p><div><span>🟢 Stalwarts → ☁️ Aeronauts</span><span>☁️ Aeronauts → 🟠 Rovers</span><span>🟠 Rovers → 🟢 Stalwarts</span><span>🌊 Mariners count as any faction</span></div><p>Bonus for heroes of one faction in the squad:</p><div><table><thead><tr><th>Heroes of one faction</th><th>Final health</th><th>Counter damage</th></tr></thead><tbody><tr><td>2</td><td>+2%</td><td>—</td></tr><tr><td>2 + 2</td><td>+4%</td><td>—</td></tr><tr><td>3</td><td>+8%</td><td>—</td></tr><tr><td>3 + 2</td><td>+12%</td><td>+5%</td></tr><tr><td>4</td><td>+18%</td><td>+5%</td></tr><tr><td><b>5</b></td><td><b>+25%</b></td><td>+5%</td></tr></tbody></table></div>
 <p>All bonus numbers, faction boost and ready squads are in the <a href="/en/guides/hero-factions/">Hero factions</a> guide.</p></section>
 <section id="otryad"><h2>Troop types and squad position</h2><p>Each hero leads one troop type. It also hints where the hero should stand.</p>
-<div><div><span></span><b>Guardians</b><span>Take hits in the front row. Tanks and melee fighters: <a href="/en/guides/rosie/">Rosie</a>, <a href="/en/guides/nikola/">Nikola</a>, <a href="/en/guides/tarzan/">Tarzan</a>, <a href="/en/guides/chef/">Chef</a>.</span></div><div><span></span><b>Shooters</b><span>Mid range, usually the back row: <a href="/en/guides/tara/">Tara</a>, <a href="/en/guides/freya/">Freya</a>.</span></div><div><span></span><b>Sharpshooters</b><span>Long range from the back row: <a href="/en/guides/ray/">Ray</a>.</span></div></div>
+<div><div><span>🛡️</span><b>Guardians</b><span>Take hits in the front row. Tanks and melee fighters: <a href="/en/guides/rosie/">Rosie</a>, <a href="/en/guides/nikola/">Nikola</a>, <a href="/en/guides/tarzan/">Tarzan</a>, <a href="/en/guides/chef/">Chef</a>.</span></div><div><span>🔫</span><b>Shooters</b><span>Mid range, usually the back row: <a href="/en/guides/tara/">Tara</a>, <a href="/en/guides/freya/">Freya</a>.</span></div><div><span>🎯</span><b>Sharpshooters</b><span>Long range from the back row: <a href="/en/guides/ray/">Ray</a>.</span></div></div>
 <p>A squad has five heroes, usually two in front and three behind. Pick by faction first, then by role: a hero of your faction is often more useful than a stronger outsider, because they keep the health bonus for the whole squad.</p>
 <div><span></span><div><b>Don't judge by power</b>Hero power does not show who falls first in battle. Check battle reports: they show who tanks and who deals damage.</div></div></section>
 <section id="poluchit"><h2>How to get a hero</h2><ul><li><span><b>Recruit</b>: the Recruit button on the Heroes screen. It gives whole heroes and their shards.</span></li><li><span><b>Shards</b>: from recruitment, events, packs and rewards. To unlock a hero you collect their shards (for example 10 for Mariners).</span></li><li><span><b>Universal shards</b> fit different heroes. Put them into your main five, don't spread them.</span></li><li><span><b>SR → SSR promotion</b>: some SR heroes get promoted to SSR in seasons. <a href="/en/guides/chef/">Chef</a>, for example, becomes SSR in <a href="/en/guides/season-3/">season 3</a>. Promotion resets skills to 1 and refunds every skill book spent.</span></li></ul>
-<h3>Three kinds of recruitment</h3><div><div><span></span><b>Limited</b><span>“Wish hero”: one hero has a boosted chance, for example Undine. A legendary hero is guaranteed within 30 recruits. It runs for a limited time.</span></div><div><span></span><b>Advanced</b><span>A legendary hero is guaranteed within 60 recruits. It also runs on a timer.</span></div><div><span></span><b>Standard</b><span>It sometimes has free tries; their number shows above the Free Recruit button.</span></div></div>
+<h3>Three kinds of recruitment</h3><div><div><span>🎯</span><b>Limited</b><span>“Wish hero”: one hero has a boosted chance, for example Undine. A legendary hero is guaranteed within 30 recruits. It runs for a limited time.</span></div><div><span>💜</span><b>Advanced</b><span>A legendary hero is guaranteed within 60 recruits. It also runs on a timer.</span></div><div><span>🆓</span><b>Standard</b><span>It sometimes has free tries; their number shows above the Free Recruit button.</span></div></div>
 <p>Each kind uses its own tickets. Ten tries at once cost 9 tickets instead of 10. The “Remaining” line shows how many recruits are left to the guarantee. The Prize Pool button on the right shows who can drop.</p></section>
 <section id="prokachka"><h2>Upgrades: three tracks</h2><p>These are three separate resources. One does not replace another, and that is the key thing to understand about upgrades.</p>
-<div><div><span></span><b>Hero XP → level</b><span>Base stats. The level cap is set by the Power Plant.</span></div><div><span></span><b>Shards → stars</b><span>Unlocking the hero and stars. At 8 stars the talent unlocks.</span></div><div><span></span><b>Skill books → skills</b><span>Levels of the four skills. The Hero Academy makes books every day.</span></div></div>
-<h3>Stars</h3><p>A hero has 10 stars and each one costs more. For SSR the first star is 15 shards, the tenth 360, all ten 1,990. For X-SSR the first star is 24 shards, all ten 3,049. The <a href="/en/hero-calculator/">hero calculator</a> on its Stars tab shows how many shards you need for any star.</p>
-<div><table><thead><tr><th>Star</th><th>SSR, shards</th><th>X-SSR, shards</th><th>Skill cap</th></tr></thead><tbody><tr><td>1</td><td>15</td><td>24</td><td>5</td></tr><tr><td>2</td><td>40</td><td>70</td><td>10</td></tr><tr><td>3</td><td>105</td><td>165</td><td>15</td></tr><tr><td>4</td><td>150</td><td>240</td><td>20</td></tr><tr><td>5</td><td>180</td><td>300</td><td>20</td></tr><tr><td>6</td><td>240</td><td>360</td><td>25</td></tr><tr><td>7</td><td>270</td><td>420</td><td>25</td></tr><tr><td>8</td><td>300</td><td>450</td><td>30</td></tr><tr><td>9</td><td>330</td><td>480</td><td>35</td></tr><tr><td>10</td><td>360</td><td>540</td><td>40</td></tr><tr><td>Total</td><td>1,990</td><td>3,049</td><td></td></tr></tbody></table></div><p>Stars also cap your skills: with no stars a skill stays at level 1, at 4 stars the cap is 20, at 8 it is 30, at 10 it is 40. SR heroes promoted to SSR need twice as many shards for their SSR stars.</p>
+<div><div><span>📈</span><b>Hero XP → level</b><span>Base stats. The level cap is set by the Power Plant.</span></div><div><span>⭐</span><b>Shards → stars</b><span>Unlocking the hero and stars. At 8 stars the talent unlocks.</span></div><div><span>📘</span><b>Skill books → skills</b><span>Levels of the four skills. The Hero Academy makes books every day.</span></div></div>
+<h3>Stars</h3><p>A hero has 10 stars and each one costs more. For SSR the first star is 15 shards, the tenth 360, all ten 1,990. For X-SSR the first star is 24 shards, all ten about 3,000. The <a href="/en/hero-calculator/">hero calculator</a> on its Stars tab shows how many shards you need for any star.</p>
 <h3>Skills and talent</h3><p>A hero has four skills: basic attack, combat skill, passive skill and the <b>talent</b>. SSR skills go to level 40, X-SSR to 50. The talent unlocks at 8 stars and grows with the level of the other skills. The <a href="/en/hero-calculator/">hero calculator</a> on its Skills tab shows how many books you need for any skill level.</p>
-<p>One skill takes 230 books from level 1 to 10, 2,245 to level 20, 7,570 to level 30 and 23,555 to level 40. For X-SSR, level 50 takes 35,555.</p>
 <div><table><thead><tr><th>Talent</th><th>Unlocked</th><th>All skills 30</th><th>All 35</th><th>All 40</th></tr></thead><tbody>
 <tr><td><b>SSR</b></td><td>+20%</td><td>+30%</td><td>+40%</td><td>+50%</td></tr>
 <tr><td><b>SR</b></td><td>+10%</td><td>+15%</td><td>—</td><td>+20%</td></tr>
@@ -3360,9 +3375,9 @@ Next: Velmora</p>
 <p>When a hero hits the cap, a red line under the level on their screen says which Power Plant nuclear level is needed. For example, <a href="/en/guides/rosie/">Rosie</a> at level 155 waits for nuclear level 2. XP keeps piling up and can be used right after the upgrade. The cap is the same for every hero, R and SR included.</p></section>
 <section id="akademiya"><h2>Hero Academy, Wall of Honor and recycling</h2><ul><li><span>The <b>Hero Academy</b> makes skill books every day. It has no reminder badge, so check it yourself.</span></li><li><span>The Academy also opens <b>faction boost</b>. Points come from the stars of all your heroes, and the bonuses apply to every hero, whatever the faction.</span></li><li><span>The <b>Wall of Honor</b> opens in the Academy once you have an SSR at 10 stars. Spare shards and XP of that hero raise its honor level, which gives permanent bonuses, including to its whole faction.</span></li><li><span>The <b>recycling centre</b> (a button in the backpack) turns shards of max-star heroes into coins. The Recycling Rabbit sells precision blueprints, parts and reforge hammers for them. Recycling cannot be undone.</span></li></ul>
 <div><span></span><div><b>Don't over-recycle</b>Only hand in shards of heroes with 10 stars and no green upgrade arrow. And decide first what you need more: the Wall of Honor or blueprints.</div></div></section>
-<section id="sbros"><h2>Hero reset and upgrade exchange</h2><p>The <b>Hero Reset</b> button sits in the hero list next to Recruit. It resets the level: the hero goes back to level 1 and all hero EXP spent on them comes back in full. Only heroes with more than zero EXP show up in the list. Each reset starts a cooldown, and it gets longer every time: 1 minute after the first reset, 5 minutes after the second, a day after the third, then a week.</p><p>You can also fix a mistake with the <b>Hero Development Exchange</b> event: it swaps the skill levels and signature gear levels of two SSR heroes.</p>
+<section id="sbros"><h2>Hero reset and upgrade exchange</h2><p>The <b>Hero Reset</b> button sits in the hero list next to Recruit. It resets the level: the hero goes back to level 1 and all hero EXP spent on them comes back in full. Only heroes with more than zero EXP show up in the list. Each reset starts a cooldown, and it gets longer every time.</p><p>You can also fix a mistake with the <b>Hero Development Exchange</b> event: it swaps the skill levels and signature gear levels of two SSR heroes.</p>
 <div><div><b>The exchange moves</b><ul><li>skill levels</li><li>signature gear levels</li><li>between any SSR: faction, class and level don't matter</li></ul></div><div><b>It does not move</b><ul><li>stars and shards</li><li>hero level and regular gear</li><li>heroes promoted from SR to SSR</li></ul></div></div></section>
-<section id="kogo"><h2>Who to upgrade first</h2><ol><li><span>1</span><span></span><div><b>Pick a faction and a five</b><span>At least four heroes of one faction. Upgrade only them until they have high stars.</span></div></li><li><span>2</span><span></span><div><b>The five to 8 stars</b><span>At 8 stars the talent unlocks and the hero boosts the whole march.</span></div></li><li><span>3</span><span></span><div><b>All skills to 30</b><span>Passive first, then the combat skill. After 30 the cost jumps.</span></div></li><li><span>4</span><span></span><div><b>Gear for the role</b><span>Survival for Guardians, attack for Shooters. Then signature gear.</span></div></li><li><span>5</span><span></span><div><b>10 stars and the Wall of Honor</b><span>Spare shards of main heroes go to the Wall of Honor or to recycling.</span></div></li></ol>
+<section id="kogo"><h2>Who to upgrade first</h2><ol><li><span>1</span><span>🎯</span><div><b>Pick a faction and a five</b><span>At least four heroes of one faction. Upgrade only them until they have high stars.</span></div></li><li><span>2</span><span>⭐</span><div><b>The five to 8 stars</b><span>At 8 stars the talent unlocks and the hero boosts the whole march.</span></div></li><li><span>3</span><span>📘</span><div><b>All skills to 30</b><span>Passive first, then the combat skill. After 30 the cost jumps.</span></div></li><li><span>4</span><span>⚙️</span><div><b>Gear for the role</b><span>Survival for Guardians, attack for Shooters. Then signature gear.</span></div></li><li><span>5</span><span>🏛️</span><div><b>10 stars and the Wall of Honor</b><span>Spare shards of main heroes go to the Wall of Honor or to recycling.</span></div></li></ol>
 <p>The usual first picks are <a href="/en/guides/rosie/"><b>Rosie</b></a>, <a href="/en/guides/nikola/"><b>Nikola</b></a> and <a href="/en/guides/tara/"><b>Tara</b></a> among Stalwarts and <b>Layla</b> among Rovers. Stalwarts also have the X-SSR <a href="/en/guides/lava/"><b>Lava</b></a>: since December he can drop from normal recruitment. More on each in the hero guides below.</p></section>
 <section id="silachi"><h2>Stalwart hero guides</h2><p>Each hero in detail: skills with in-game numbers, signature gear, max stats, who to pair them with and how to upgrade.</p>
 <div>
@@ -3386,9 +3401,12 @@ Next: Velmora</p>
 </div></div></div></section>
   <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" id="calcBack"></button>
+    <div class="calc-top">
     <div class="calc-head">
       <h2 class="vt" data-i18n="calc_h">Tiles Survive calculators</h2>
       <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Pick what to work out. Everything is counted in your browser, no sign-up.</p>
+    </div>
+    <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
     <div class="calc-hub" id="calcHub"></div>
     <div class="calc-mode m3" role="tablist" id="calcMode" hidden>
@@ -3399,7 +3417,7 @@ Next: Velmora</p>
     <div id="calcPStars" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_now_h">Your hero now</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_now_h">Your hero now</h3></div>
           <div class="calc-stars" id="calcStars"></div>
           <div class="calc-now">
             <button class="calc-step" id="calcMinus" data-i18n-aria="calc_minus">−</button>
@@ -3409,11 +3427,11 @@ Next: Velmora</p>
           <p class="hint m0" data-i18n="calc_now_hint">Tap the piece your hero has reached. The cost is the same for SSR, SR and R.</p>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_goal_h">Goal</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_goal_h">Goal</h3></div>
           <div class="calc-chips" id="calcGoalStars"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_have_h">You have</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-ok"/></svg></span><h3 data-i18n="calc_have_h">You have</h3></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcHero" data-i18n="calc_have_hero">Hero shards</label><input class="calc-in" id="calcHero" type="number" inputmode="numeric" min="0" placeholder="0"></div>
             <div class="calc-f"><label for="calcUni" data-i18n="calc_have_uni">Universal</label><input class="calc-in" id="calcUni" type="number" inputmode="numeric" min="0" placeholder="0"></div>
@@ -3421,8 +3439,8 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcSLabel"></div></div>
           <div class="calc-big" id="calcSNeed"></div>
           <div class="calc-prog" id="calcSBarW"><i id="calcSBar"></i></div>
           <div class="calc-miss" id="calcSMiss"></div>
@@ -3434,11 +3452,11 @@ Next: Velmora</p>
     <div id="calcPBooks" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_h">Skill levels now</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><h3 data-i18n="calc_sk_h">Skill levels now</h3></div>
           <div class="calc-skills" id="calcSkills"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_goal">Raise all to level</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_sk_goal">Raise all to level</h3></div>
           <div class="calc-stepper goal">
             <button class="calc-step" id="calcGMinus" data-i18n-aria="calc_lower">−</button>
             <input class="calc-in" id="calcGoalBook" type="number" inputmode="numeric" min="2" max="40" data-i18n-aria="calc_goal_lvl">
@@ -3451,8 +3469,8 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcBLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><div class="calc-sub" id="calcBLabel"></div></div>
           <div class="calc-big" id="calcBNeed"></div>
           <div class="calc-prog" id="calcBBarW"><i id="calcBBar"></i></div>
           <div class="calc-miss" id="calcBMiss"></div>
@@ -3463,12 +3481,12 @@ Next: Velmora</p>
     <div id="calcPGear" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_g_count_h">How many pieces to count</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="calc_g_count_h">How many pieces to count</h3></div>
           <div class="calc-chips c3" id="calcGCount"></div>
           <p class="hint m0" id="calcGSame" data-i18n="calc_g_same" hidden>This assumes every piece is at the same level and star now.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_g_lvl">Level</h3><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Level</h3></div><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGLvNow" data-i18n="calc_g_now">Now</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGLvNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGLvNow" type="number" inputmode="numeric" min="1" max="80"><button class="calc-step" data-cgst="calcGLvNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3485,7 +3503,7 @@ Next: Velmora</p>
           <p class="hint m0" data-i18n="calc_g_scr_hint">A blue scrap gives 100 XP, a purple one 400, an orange one 2,000.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_tab_stars">Stars</h3><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_tab_stars">Stars</h3></div><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGStNow" data-i18n="calc_g_now">Now</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStNow" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3498,16 +3516,16 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGXLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><div class="calc-sub" id="calcGXLabel"></div></div>
           <div class="calc-big" id="calcGXNeed"></div>
           <div class="calc-eq" id="calcGXEq"></div>
           <div class="calc-prog" id="calcGXBarW"><i id="calcGXBar"></i></div>
           <div class="calc-miss" id="calcGXMiss"></div>
           <details><summary data-i18n="calc_how">How it adds up</summary><div class="calc-lines" id="calcGXLines"></div></details>
         </div>
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcGSLabel"></div></div>
           <div class="calc-big" id="calcGSNeed"></div>
           <div class="calc-prog" id="calcGSBarW"><i id="calcGSBar"></i></div>
           <div class="calc-miss" id="calcGSMiss"></div>
@@ -3516,11 +3534,54 @@ Next: Velmora</p>
         <button class="btn ghost calc-wide" id="calcGReset" data-i18n="calc_reset">Reset</button>
       </div>
     </div>
+    <div id="calcPBuild" class="calc-grid" hidden>
+      <div class="calc-l">
+        <div class="panel calc-p">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-build"/></svg></span><h3 data-i18n="calc_u_bld_h">Building</h3></div>
+          <div class="calc-chips cb" id="calcUList"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Level</h3></div><span class="eyebrow" data-i18n="calc_u_lvl_max">with nuclear levels</span></div>
+          <div class="calc-2">
+            <div class="calc-f"><label for="calcUNow" data-i18n="calc_g_now">Now</label><select class="inp" id="calcUNow"></select></div>
+            <div class="calc-f"><label for="calcUGoal" data-i18n="calc_goal_h">Goal</label><select class="inp" id="calcUGoal"></select></div>
+          </div>
+          <div class="calc-chips c3" id="calcUQuick"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-f"><label for="calcUSpeed" data-i18n="calc_u_speed">Your construction speed bonus, %</label><input class="calc-in" id="calcUSpeed" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+          <p class="hint m0" data-i18n="calc_u_speed_hint">In the game tap your power at the top of the screen → Development → Construction Speed. With the Development branch fully researched it is 40%, seasonal buildings add more.</p>
+        </div>
+      </div>
+      <div class="calc-r">
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-clock"/></svg></span><div class="calc-sub" data-i18n="calc_u_time">Construction time</div></div>
+          <div class="calc-big" id="calcUTime"></div>
+          <div class="calc-eq" id="calcUTimeSub"></div>
+          <p class="hint m0" id="calcUApprox" data-i18n="calc_u_time_approx" hidden>Time for levels up to 30 is approximate: our table has it with a speed bonus of about 40%, so your bonus is not applied to it. Nuclear level time is exact.</p>
+          <details><summary data-i18n="calc_u_steps">Step by step</summary><div class="calc-lines" id="calcUSteps"></div></details>
+        </div>
+        <div class="calc-res" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-chart"/></svg></span><div class="calc-sub" data-i18n="calc_u_res">Resources</div></div>
+          <div class="calc-lines calc-sum" id="calcURes"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-warn" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="calc-sub" data-i18n="calc_u_req">What else must be built</div></div>
+          <div class="calc-lines calc-sum" id="calcUReq"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-trophy"/></svg></span><div class="calc-sub" data-i18n="calc_u_pts_h">Points this brings</div></div>
+          <div class="calc-lines calc-sum" id="calcUPts"></div>
+        </div>
+        <button class="btn ghost calc-wide" id="calcUReset" data-i18n="calc_reset">Reset</button>
+      </div>
+    </div>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Running an alliance? Keep the buff queue, raids and alliance battles in one place.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Add your alliance</button>
     </div>
     <p class="hint m0" id="calcGNote" data-i18n="calc_g_note" hidden>Superalloy (levels 81–200) is not counted yet.</p>
+    <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>The in-game cost may differ by a few percent because of your bonuses. Production buildings, houses and steles are not counted yet.</p>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
   </div></section></template>
 
@@ -3759,7 +3820,7 @@ Next: Velmora</p>
         <div class="panel pad stack">
           <h3 data-i18n="pct_h">Current buff strength</h3>
           <p class="hint fs-s" data-i18n="pct_p">Quotas are based on this. Early in the season buffs are weaker, so players need more of them.</p>
-          <div class="pct-row"><span class="pct-k b" data-i18n="build">Construction</span>
+          <div class="pct-row"><span class="pct-k b" data-i18n="build">buildings</span>
             <div class="pick" style="grid-template-columns:repeat(3,1fr)">
               <input type="radio" name="pct_build" id="p_build_5" value="5"><label class="g" for="p_build_5">5%</label>
               <input type="radio" name="pct_build" id="p_build_10" value="10"><label class="g" for="p_build_10">10%</label>
@@ -3799,6 +3860,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=56884e9181"></script>
+<script src="/app.js?v=a85290e1e1"></script>
 </body>
 </html>

@@ -728,6 +728,23 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-eq{font:600 var(--fs-s)/1.4 var(--body);color:var(--muted)}
 .calc-eq b{font-family:var(--mono);color:var(--fg)}
 .calc-lines .u{color:var(--muted);font-weight:500}
+.calc-chips.cb{grid-template-columns:repeat(2,minmax(0,1fr))}
+.calc-chips.cb button{font-family:var(--body);min-height:44px;line-height:1.2;padding:4px 8px}
+.calc-lines.calc-sum{margin-top:0;font-size:var(--fs-m);gap:8px;color:var(--fg)}
+.calc-lines.calc-sum b{white-space:nowrap}
+.calc-f select.inp{width:100%;min-height:46px}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.calc-art{flex:none;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 12px var(--shadow))}
+.calc-hd{display:flex;align-items:center;gap:8px;min-width:0}
+.calc-hd h3{font:400 var(--fs-l)/1.2 var(--display);margin:0}
+.calc-hi{flex:none;width:32px;height:32px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--panel-2);font-size:var(--fs-m)}
+.calc-res .calc-hi{background:var(--panel-3)}
+.calc-hi .ico{margin:0;vertical-align:0}
+.calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
+.calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-lines.calc-sum div{align-items:center}
+@media (max-width:640px){.calc-art{width:72px;height:72px}}
+@media (min-width:861px){.calc-chips.cb{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:860px){.calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:640px){.calc-tiles{grid-template-columns:1fr}}
 @media (max-width:520px){.calc-mode.m3 button{font-size:var(--fs-s)}}
@@ -2923,7 +2940,7 @@ Next: Velmora</p>
         </div>
         <p class="hint dq-role" id="dqRole"></p>
         <div class="seg dq-tabs" role="group" data-i18n-aria="q_seg_aria">
-          <button type="button" data-q="build" data-i18n="build">Construction</button>
+          <button type="button" data-q="build" data-i18n="build">buildings</button>
           <button type="button" data-q="sci" data-i18n="sci">Research</button>
           <button type="button" data-q="arch" data-i18n="arch">Archive</button>
         </div>
@@ -3153,7 +3170,7 @@ Next: Velmora</p>
           <div class="dh-cards scroll" data-dhrow>
           <div class="panel feat"><div class="ic t-brick"><svg><use href="#i-sci"/></svg></div><h3 data-i18n="pct_h">Current buff strength</h3><p data-i18n="dh_pct_p">What percentage the alliance buffs give now, separately for building and research. From this the site works out how many buffs each player in the queue is due.</p>
             <div class="dh-ex"><span class="eyebrow" data-i18n="dh_ex">Example</span>
-              <div class="dh-pct"><span data-i18n="build">Construction</span><b>15%</b><span data-i18n="sci">Research</span><b>10%</b></div></div></div>
+              <div class="dh-pct"><span data-i18n="build">buildings</span><b>15%</b><span data-i18n="sci">Research</span><b>10%</b></div></div></div>
           <div class="panel feat"><div class="ic t-teal"><svg><use href="#i-q"/></svg></div><h3 data-i18n="dh_rules_h">Queue rules</h3><p data-i18n="dh_rules_p">So the buffs go round everyone, not to one player.</p></div>
           <div class="panel feat"><div class="ic t-warn"><svg><use href="#i-vs"/></svg></div><h3 data-i18n="vsmin_h">Alliance minimum in the duel (VS)</h3><p data-i18n="dh_vsmin_p">How many points a day you expect from everyone in the alliance duel. Anyone below it is highlighted in the VS table and shows up in the summary on the Activity tab.</p></div>
           <div class="panel feat"><div class="ic t-grass"><svg><use href="#i-hq"/></svg></div><h3 data-i18n="ally_box_h">Alliance</h3><p data-i18n="dh_ally_p">The alliance's own details.</p></div>
@@ -3203,7 +3220,7 @@ Next: Velmora</p>
       <div><h2 class="vt" data-i18n="q_h">Queue</h2></div>
     </div>
     <div class="seg q-seg" role="group" data-i18n-aria="q_seg_aria">
-      <button data-q="build" aria-pressed="true" data-i18n="build">Construction</button>
+      <button data-q="build" aria-pressed="true" data-i18n="build">buildings</button>
       <button data-q="sci" aria-pressed="false" data-i18n="sci">Research</button>
       <button data-q="arch" aria-pressed="false" data-i18n="arch">Archive</button>
     </div>
@@ -3222,7 +3239,7 @@ Next: Velmora</p>
         <fieldset class="f">
           <legend data-i18n="join_what">What to speed up</legend>
           <div class="pick">
-            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">Construction</span></label>
+            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">buildings</span></label>
             <input type="radio" name="jType" id="tS" value="sci"><label class="s" for="tS"><svg><use href="#i-sci"/></svg><span data-i18n="sci">Research</span></label>
           </div>
         </fieldset>
@@ -3318,16 +3335,15 @@ Next: Velmora</p>
 <p>Every 10 levels add a bonus. Levels 50 and 80 give +2% damage or −2% damage taken, the most valuable marks.</p>
 <div><table><thead><tr><th>Level</th><th>Alloy helmet</th><th>Alloy armor</th><th>Alloy leggings</th></tr></thead><tbody><tr><td>10</td><td>defense +150</td><td>HP +43.2K</td><td>attack +650</td></tr><tr><td>20</td><td>attack +650</td><td>defense +150</td><td>HP +43.2K</td></tr><tr><td>30</td><td>defense +200</td><td>HP +64.8K</td><td>attack +950</td></tr><tr><td>40</td><td>attack +950</td><td>defense +200</td><td>HP +64.8K</td></tr><tr><td>50</td><td><b>damage bonus +2%</b></td><td><b>damage reduction +2%</b></td><td><b>damage bonus +2%</b></td></tr><tr><td>60</td><td>defense +300</td><td>HP +108K</td><td>attack +1.6K</td></tr><tr><td>70</td><td>attack +1.6K</td><td>defense +300</td><td>HP +108K</td></tr><tr><td>80</td><td><b>damage reduction +2%</b></td><td><b>damage bonus +2%</b></td><td><b>damage reduction +2%</b></td></tr></tbody></table></div>
 <p> Levels come faster than stars, so the main squad usually hits 80 before 6★; then scraps go to the second squad.</p>
-<div><span></span><div><b>Level in blocks of 10</b>40/40/40 beats 45/45/30. Take all three items of your main squad to 20–30, then to 50.</div></div>
-<h3>Where gold gear and scraps come from</h3><ul><li><b>Alloy gear.</b> The easiest source is Turbo Turtle: a crate costs 20 medals. In the glory shop an item costs 110,000 coins. It also drops from the gold chests of the Underground Gold Mine and the Glory Expedition.</li><li><b>Scraps.</b> Most of them come from the Glory Expedition. The rest comes from events and their shops.</li></ul></section>
+<div><span></span><div><b>Level in blocks of 10</b>40/40/40 beats 45/45/30. Take all three items of your main squad to 20–30, then to 50.</div></div></section>
 <section id="en-stars"><h2>Stars and special stats</h2><p>Only Alloy items have stars. Raise them with duplicates of the same item; unopened gear chests of the right quality work too (“Quick select”). After five gold stars they turn red one by one: one red and four gold means 6 stars. Ten stars take 25 duplicates.</p>
 <p>Example: level-80 Alloy leggings going from 6 to 7 stars.</p>
 <div><table><thead><tr><th>Alloy leggings</th><th>6★</th><th>7★</th></tr></thead><tbody><tr><td>Power</td><td>1,686,479</td><td>1,778,010</td></tr><tr><td>Hero attack</td><td>+32.85K</td><td>+35.38K</td></tr><tr><td>Hero defense</td><td>+5.05K</td><td>+5.44K</td></tr><tr><td>Hero HP</td><td>+4.21M</td><td>+4.53M</td></tr><tr><td>Troop attack bonus</td><td>+21.06%</td><td>+22.68%</td></tr><tr><td>Troop defense bonus</td><td>+21.06%</td><td>+22.68%</td></tr><tr><td>Troop HP bonus</td><td>+28.08%</td><td>+30.24%</td></tr><tr><td>Duplicates needed</td><td colspan="2">3</td></tr></tbody></table></div>
-<p>Stars 2, 4 and 6 unlock the 1st, 2nd and 3rd special stat. The stat is random; change it by <a href="/en/guides/reforging/">reforging</a>. Never dismantle spare Alloy items: they are your stars. Raise stars in steps across the whole main squad: all 15 items to 2★, then to 4★, then to 6★. After that most players save 15 more Alloy items for the second squad instead of pushing stars higher. A green or orange  next to a special skill means “recommended”.</p></section>
+<p>Stars 2, 4 and 6 unlock the 1st, 2nd and 3rd special stat. The stat is random; change it by <a href="/en/guides/reforging/">reforging</a>. Never dismantle spare Alloy items: they are your stars. Raise stars in steps across the whole main squad: all 15 items to 2★, then to 4★, then to 6★. After that most players save 15 more Alloy items for the second squad instead of pushing stars higher. A green or orange 👍 next to a special skill means “recommended”.</p></section>
 <section id="en-ascension"><h2>Ascension to Super Alloy</h2><p>A fully upgraded Alloy item can be ascended. It keeps its level, stars and reforged stats and gets higher caps and base stats. YouTubers report about 30 legendary items per ascension, a level cap of 200 instead of 80 and about +30% base stats. Do it last, when the whole main squad is Alloy at 10 stars.</p>
 </section>
 <section id="en-special"><h2>Special gear</h2><p>Each hero's own weapon. Its special effects weren't removed in update 2.6.600, they moved to the new interface. Level it with special gear tokens from the <a href="/en/guides/reservoir-raid/">Reservoir Raid shop</a> and Turbo Turtle (5 fragments from its last chest = 10 tokens).</p></section>
-<section id="en-order"><h2>Upgrade order</h2><ol><li><span>1</span><span></span><div><b>Alloy for the main squad</b><span>5 helmets, 5 armors, 5 leggings.</span></div></li><li><span>2</span><span></span><div><b>Levels in blocks of 10</b><span>All 15 items evenly. Levels come faster than stars.</span></div></li><li><span>3</span><span></span><div><b>All 15 items to 2★, then 4★, then 6★</b><span>Each step opens one more special skill on the whole squad.</span></div></li><li><span>4</span><span></span><div><b>Reforge</b><span>See the <a href="/en/guides/reforging/">reforging guide</a>.</span></div></li><li><span>5</span><span></span><div><b>Second squad</b><span>Most players then save 15 Alloy items for the second squad. 10 stars and ascension come later.</span></div></li></ol></section>
+<section id="en-order"><h2>Upgrade order</h2><ol><li><span>1</span><span>🟡</span><div><b>Alloy for the main squad</b><span>5 helmets, 5 armors, 5 leggings.</span></div></li><li><span>2</span><span>🔟</span><div><b>Levels in blocks of 10</b><span>All 15 items evenly. Levels come faster than stars.</span></div></li><li><span>3</span><span>⭐</span><div><b>All 15 items to 2★, then 4★, then 6★</b><span>Each step opens one more special skill on the whole squad.</span></div></li><li><span>4</span><span>🔨</span><div><b>Reforge</b><span>See the <a href="/en/guides/reforging/">reforging guide</a>.</span></div></li><li><span>5</span><span>🔥</span><div><b>Second squad</b><span>Most players then save 15 Alloy items for the second squad. 10 stars and ascension come later.</span></div></li></ol></section>
 <section id="en-faq"><h2>FAQ</h2><details><summary>Where do I get gear scraps?</summary><p><a href="/en/guides/research/">Research</a>, scouting, events and event shops. Gear chests come from Turbo Turtle and packs.</p></details><details><summary>Is a bronze item's level lost when I get gold?</summary><p>No. Feed the bronze item to a level-1 gold item of the same type and the gold one takes its level.</p></details><details><summary>How many duplicates for 10 stars?</summary><p>25 copies of the same Alloy item.</p></details><details><summary>When do special stats unlock?</summary><p>At 2, 4 and 6 stars on Alloy items.</p></details></section>
 </article><aside><b>Contents</b><div></div></aside></div>
 <nav><a href="/en/guides/hero-factions/"><small>Previous guide</small><b>Hero factions</b></a><a href="/en/guides/reforging/"><small>Next guide</small><b>Gear reforging</b></a></nav>
@@ -3336,9 +3352,12 @@ Next: Velmora</p>
 </div></div></div></section>
   <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" id="calcBack"></button>
+    <div class="calc-top">
     <div class="calc-head">
       <h2 class="vt" data-i18n="calc_h">Tiles Survive calculators</h2>
       <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Pick what to work out. Everything is counted in your browser, no sign-up.</p>
+    </div>
+    <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
     <div class="calc-hub" id="calcHub"></div>
     <div class="calc-mode m3" role="tablist" id="calcMode" hidden>
@@ -3349,7 +3368,7 @@ Next: Velmora</p>
     <div id="calcPStars" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_now_h">Your hero now</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_now_h">Your hero now</h3></div>
           <div class="calc-stars" id="calcStars"></div>
           <div class="calc-now">
             <button class="calc-step" id="calcMinus" data-i18n-aria="calc_minus">−</button>
@@ -3359,11 +3378,11 @@ Next: Velmora</p>
           <p class="hint m0" data-i18n="calc_now_hint">Tap the piece your hero has reached. The cost is the same for SSR, SR and R.</p>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_goal_h">Goal</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_goal_h">Goal</h3></div>
           <div class="calc-chips" id="calcGoalStars"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_have_h">You have</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-ok"/></svg></span><h3 data-i18n="calc_have_h">You have</h3></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcHero" data-i18n="calc_have_hero">Hero shards</label><input class="calc-in" id="calcHero" type="number" inputmode="numeric" min="0" placeholder="0"></div>
             <div class="calc-f"><label for="calcUni" data-i18n="calc_have_uni">Universal</label><input class="calc-in" id="calcUni" type="number" inputmode="numeric" min="0" placeholder="0"></div>
@@ -3371,8 +3390,8 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcSLabel"></div></div>
           <div class="calc-big" id="calcSNeed"></div>
           <div class="calc-prog" id="calcSBarW"><i id="calcSBar"></i></div>
           <div class="calc-miss" id="calcSMiss"></div>
@@ -3384,11 +3403,11 @@ Next: Velmora</p>
     <div id="calcPBooks" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_h">Skill levels now</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><h3 data-i18n="calc_sk_h">Skill levels now</h3></div>
           <div class="calc-skills" id="calcSkills"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_goal">Raise all to level</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_sk_goal">Raise all to level</h3></div>
           <div class="calc-stepper goal">
             <button class="calc-step" id="calcGMinus" data-i18n-aria="calc_lower">−</button>
             <input class="calc-in" id="calcGoalBook" type="number" inputmode="numeric" min="2" max="40" data-i18n-aria="calc_goal_lvl">
@@ -3401,8 +3420,8 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcBLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><div class="calc-sub" id="calcBLabel"></div></div>
           <div class="calc-big" id="calcBNeed"></div>
           <div class="calc-prog" id="calcBBarW"><i id="calcBBar"></i></div>
           <div class="calc-miss" id="calcBMiss"></div>
@@ -3413,12 +3432,12 @@ Next: Velmora</p>
     <div id="calcPGear" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_g_count_h">How many pieces to count</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="calc_g_count_h">How many pieces to count</h3></div>
           <div class="calc-chips c3" id="calcGCount"></div>
           <p class="hint m0" id="calcGSame" data-i18n="calc_g_same" hidden>This assumes every piece is at the same level and star now.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_g_lvl">Level</h3><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Level</h3></div><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGLvNow" data-i18n="calc_g_now">Now</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGLvNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGLvNow" type="number" inputmode="numeric" min="1" max="80"><button class="calc-step" data-cgst="calcGLvNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3435,7 +3454,7 @@ Next: Velmora</p>
           <p class="hint m0" data-i18n="calc_g_scr_hint">A blue scrap gives 100 XP, a purple one 400, an orange one 2,000.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_tab_stars">Stars</h3><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_tab_stars">Stars</h3></div><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGStNow" data-i18n="calc_g_now">Now</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStNow" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3448,16 +3467,16 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGXLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><div class="calc-sub" id="calcGXLabel"></div></div>
           <div class="calc-big" id="calcGXNeed"></div>
           <div class="calc-eq" id="calcGXEq"></div>
           <div class="calc-prog" id="calcGXBarW"><i id="calcGXBar"></i></div>
           <div class="calc-miss" id="calcGXMiss"></div>
           <details><summary data-i18n="calc_how">How it adds up</summary><div class="calc-lines" id="calcGXLines"></div></details>
         </div>
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcGSLabel"></div></div>
           <div class="calc-big" id="calcGSNeed"></div>
           <div class="calc-prog" id="calcGSBarW"><i id="calcGSBar"></i></div>
           <div class="calc-miss" id="calcGSMiss"></div>
@@ -3466,11 +3485,54 @@ Next: Velmora</p>
         <button class="btn ghost calc-wide" id="calcGReset" data-i18n="calc_reset">Reset</button>
       </div>
     </div>
+    <div id="calcPBuild" class="calc-grid" hidden>
+      <div class="calc-l">
+        <div class="panel calc-p">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-build"/></svg></span><h3 data-i18n="calc_u_bld_h">Building</h3></div>
+          <div class="calc-chips cb" id="calcUList"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Level</h3></div><span class="eyebrow" data-i18n="calc_u_lvl_max">with nuclear levels</span></div>
+          <div class="calc-2">
+            <div class="calc-f"><label for="calcUNow" data-i18n="calc_g_now">Now</label><select class="inp" id="calcUNow"></select></div>
+            <div class="calc-f"><label for="calcUGoal" data-i18n="calc_goal_h">Goal</label><select class="inp" id="calcUGoal"></select></div>
+          </div>
+          <div class="calc-chips c3" id="calcUQuick"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-f"><label for="calcUSpeed" data-i18n="calc_u_speed">Your construction speed bonus, %</label><input class="calc-in" id="calcUSpeed" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+          <p class="hint m0" data-i18n="calc_u_speed_hint">In the game tap your power at the top of the screen → Development → Construction Speed. With the Development branch fully researched it is 40%, seasonal buildings add more.</p>
+        </div>
+      </div>
+      <div class="calc-r">
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-clock"/></svg></span><div class="calc-sub" data-i18n="calc_u_time">Construction time</div></div>
+          <div class="calc-big" id="calcUTime"></div>
+          <div class="calc-eq" id="calcUTimeSub"></div>
+          <p class="hint m0" id="calcUApprox" data-i18n="calc_u_time_approx" hidden>Time for levels up to 30 is approximate: our table has it with a speed bonus of about 40%, so your bonus is not applied to it. Nuclear level time is exact.</p>
+          <details><summary data-i18n="calc_u_steps">Step by step</summary><div class="calc-lines" id="calcUSteps"></div></details>
+        </div>
+        <div class="calc-res" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-chart"/></svg></span><div class="calc-sub" data-i18n="calc_u_res">Resources</div></div>
+          <div class="calc-lines calc-sum" id="calcURes"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-warn" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="calc-sub" data-i18n="calc_u_req">What else must be built</div></div>
+          <div class="calc-lines calc-sum" id="calcUReq"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-trophy"/></svg></span><div class="calc-sub" data-i18n="calc_u_pts_h">Points this brings</div></div>
+          <div class="calc-lines calc-sum" id="calcUPts"></div>
+        </div>
+        <button class="btn ghost calc-wide" id="calcUReset" data-i18n="calc_reset">Reset</button>
+      </div>
+    </div>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Running an alliance? Keep the buff queue, raids and alliance battles in one place.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Add your alliance</button>
     </div>
     <p class="hint m0" id="calcGNote" data-i18n="calc_g_note" hidden>Superalloy (levels 81–200) is not counted yet.</p>
+    <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>The in-game cost may differ by a few percent because of your bonuses. Production buildings, houses and steles are not counted yet.</p>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
   </div></section></template>
 
@@ -3709,7 +3771,7 @@ Next: Velmora</p>
         <div class="panel pad stack">
           <h3 data-i18n="pct_h">Current buff strength</h3>
           <p class="hint fs-s" data-i18n="pct_p">Quotas are based on this. Early in the season buffs are weaker, so players need more of them.</p>
-          <div class="pct-row"><span class="pct-k b" data-i18n="build">Construction</span>
+          <div class="pct-row"><span class="pct-k b" data-i18n="build">buildings</span>
             <div class="pick" style="grid-template-columns:repeat(3,1fr)">
               <input type="radio" name="pct_build" id="p_build_5" value="5"><label class="g" for="p_build_5">5%</label>
               <input type="radio" name="pct_build" id="p_build_10" value="10"><label class="g" for="p_build_10">10%</label>
@@ -3749,6 +3811,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=56884e9181"></script>
+<script src="/app.js?v=a85290e1e1"></script>
 </body>
 </html>

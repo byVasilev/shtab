@@ -728,6 +728,23 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-eq{font:600 var(--fs-s)/1.4 var(--body);color:var(--muted)}
 .calc-eq b{font-family:var(--mono);color:var(--fg)}
 .calc-lines .u{color:var(--muted);font-weight:500}
+.calc-chips.cb{grid-template-columns:repeat(2,minmax(0,1fr))}
+.calc-chips.cb button{font-family:var(--body);min-height:44px;line-height:1.2;padding:4px 8px}
+.calc-lines.calc-sum{margin-top:0;font-size:var(--fs-m);gap:8px;color:var(--fg)}
+.calc-lines.calc-sum b{white-space:nowrap}
+.calc-f select.inp{width:100%;min-height:46px}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.calc-art{flex:none;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 12px var(--shadow))}
+.calc-hd{display:flex;align-items:center;gap:8px;min-width:0}
+.calc-hd h3{font:400 var(--fs-l)/1.2 var(--display);margin:0}
+.calc-hi{flex:none;width:32px;height:32px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--panel-2);font-size:var(--fs-m)}
+.calc-res .calc-hi{background:var(--panel-3)}
+.calc-hi .ico{margin:0;vertical-align:0}
+.calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
+.calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-lines.calc-sum div{align-items:center}
+@media (max-width:640px){.calc-art{width:72px;height:72px}}
+@media (min-width:861px){.calc-chips.cb{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:860px){.calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:640px){.calc-tiles{grid-template-columns:1fr}}
 @media (max-width:520px){.calc-mode.m3 button{font-size:var(--fs-s)}}
@@ -2923,7 +2940,7 @@ Next: Velmora</p>
         </div>
         <p class="hint dq-role" id="dqRole"></p>
         <div class="seg dq-tabs" role="group" data-i18n-aria="q_seg_aria">
-          <button type="button" data-q="build" data-i18n="build">Construction</button>
+          <button type="button" data-q="build" data-i18n="build">buildings</button>
           <button type="button" data-q="sci" data-i18n="sci">Research</button>
           <button type="button" data-q="arch" data-i18n="arch">Archive</button>
         </div>
@@ -3153,7 +3170,7 @@ Next: Velmora</p>
           <div class="dh-cards scroll" data-dhrow>
           <div class="panel feat"><div class="ic t-brick"><svg><use href="#i-sci"/></svg></div><h3 data-i18n="pct_h">Current buff strength</h3><p data-i18n="dh_pct_p">What percentage the alliance buffs give now, separately for building and research. From this the site works out how many buffs each player in the queue is due.</p>
             <div class="dh-ex"><span class="eyebrow" data-i18n="dh_ex">Example</span>
-              <div class="dh-pct"><span data-i18n="build">Construction</span><b>15%</b><span data-i18n="sci">Research</span><b>10%</b></div></div></div>
+              <div class="dh-pct"><span data-i18n="build">buildings</span><b>15%</b><span data-i18n="sci">Research</span><b>10%</b></div></div></div>
           <div class="panel feat"><div class="ic t-teal"><svg><use href="#i-q"/></svg></div><h3 data-i18n="dh_rules_h">Queue rules</h3><p data-i18n="dh_rules_p">So the buffs go round everyone, not to one player.</p></div>
           <div class="panel feat"><div class="ic t-warn"><svg><use href="#i-vs"/></svg></div><h3 data-i18n="vsmin_h">Alliance minimum in the duel (VS)</h3><p data-i18n="dh_vsmin_p">How many points a day you expect from everyone in the alliance duel. Anyone below it is highlighted in the VS table and shows up in the summary on the Activity tab.</p></div>
           <div class="panel feat"><div class="ic t-grass"><svg><use href="#i-hq"/></svg></div><h3 data-i18n="ally_box_h">Alliance</h3><p data-i18n="dh_ally_p">The alliance's own details.</p></div>
@@ -3203,7 +3220,7 @@ Next: Velmora</p>
       <div><h2 class="vt" data-i18n="q_h">Queue</h2></div>
     </div>
     <div class="seg q-seg" role="group" data-i18n-aria="q_seg_aria">
-      <button data-q="build" aria-pressed="true" data-i18n="build">Construction</button>
+      <button data-q="build" aria-pressed="true" data-i18n="build">buildings</button>
       <button data-q="sci" aria-pressed="false" data-i18n="sci">Research</button>
       <button data-q="arch" aria-pressed="false" data-i18n="arch">Archive</button>
     </div>
@@ -3222,7 +3239,7 @@ Next: Velmora</p>
         <fieldset class="f">
           <legend data-i18n="join_what">What to speed up</legend>
           <div class="pick">
-            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">Construction</span></label>
+            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">buildings</span></label>
             <input type="radio" name="jType" id="tS" value="sci"><label class="s" for="tS"><svg><use href="#i-sci"/></svg><span data-i18n="sci">Research</span></label>
           </div>
         </fieldset>
@@ -3312,15 +3329,15 @@ Next: Velmora</p>
 <header><span>Seasons &amp; state</span><h1>Tiles Survive seasons: what changes and how to prepare</h1><div><span>6 min read</span><span>27.11.2026</span></div></header>
 <aside><h2>Key points in 30 seconds</h2><ul><li>There are four seasons: Wave of Fury, Awakening of Dragons, Noctis Descent and Blizzard Era.</li><li>A season lasts 8 weeks. It starts when your state is ready, so a neighbouring state may be in a different season.</li><li>At the start, every city on the map is free again, and the season has its own main stat: without it, you barely hurt the infected.</li><li>The season hero is promoted from SR to SSR and stays with you for good.</li><li>At the end, seasonal buildings and bonuses are gone: spend seasonal resources before the finale.</li></ul></aside>
 <div><article>
-<section id="en-what"><h2>What a season is</h2><p>A <b>season</b> is a big <b>8-week</b> cycle on top of the regular game. It changes the map and the rules: each season has its own goal, buildings, resources and alliance battles.</p><p>A season doesn't start by the calendar but by your <b>state's progress</b>. So one state can be in season three while the next one is already in season four. For the season ranking, states are grouped in eights.</p><p>Everything about the season sits in one window, the <b>Season Center</b>. Its tabs:</p><div><span><i></i>Goal and main stat</span><span><i></i>Season progress</span><span><i></i>Ranking and groups</span><span><i></i>Seasonal buildings</span><span><i></i>Pass and weekly pass</span></div><div><span></span><div><b>Which season you're in</b>The season's number and name are in the Season Center, along with the timer to the end.</div></div></section>
-<section id="en-four"><h2>The four seasons in order</h2><p>The themes differ, the structure doesn't: a main stat that grows from the seasonal building, seasonal resources, a hero to promote and an alliance battle.</p><div><div><div><span>I</span><div><small>Season 1</small><b>Wave of Fury</b></div><span></span></div><p>The map turns into sea and cities into islands. Every player gets a ship: economy or war.</p><dl><div><dt>Main stat</dt><dd>Corrosion Resistance</dd></div><div><dt>What to upgrade</dt><dd>the ship and its crew cabin to level 30</dd></div><div><dt>Resources</dt><dd>purified water, gasoline, deep-sea oil</dd></div><div><dt>Hero</dt><dd>Lucky, SR → SSR</dd></div><div><dt>Alliance battle</dt><dd>Oil Battle, fishing tournament</dd></div></dl><a href="/en/guides/season-1/">Full season guide →</a></div><div><div><span>II</span><div><small>Season 2</small><b>Awakening of Dragons</b></div><span></span></div><p>Dragons broke loose from the Flying Island. Every player raises a dragon companion and feeds it all season.</p><dl><div><dt>Main stat</dt><dd>Dragon Power Resistance</dd></div><div><dt>What to upgrade</dt><dd>the dragon companion and seven seasonal buildings</dd></div><div><dt>Resources</dt><dd>dragon DNA, dragon fruit</dd></div><div><dt>Hero</dt><dd>Sergeant, SR → SSR</dd></div><div><dt>Alliance battle</dt><dd>Gene Clash, Dragon Isle Clash</dd></div></dl><a href="/en/guides/season-2/">Full season guide →</a></div><div><div><span>III</span><div><small>Season 3</small><b>Noctis Descent</b></div><span></span></div><p>Darkness covers the map. The Lighthouse lights up the area, and states split into two factions: Blade of Light and Scythe of Night.</p><dl><div><dt>Main stat</dt><dd>Darkness Resistance</dd></div><div><dt>What to upgrade</dt><dd>the Lighthouse, seasonal buildings and the owl companion</dd></div><div><dt>Resources</dt><dd>red copper (alliances fight for it), quartz, tungsten</dd></div><div><dt>Hero</dt><dd>Chef, SR → SSR</dd></div><div><dt>Alliance battle</dt><dd>Copper Battle, Clash of Light and Night, Trade Contest</dd></div></dl><a href="/en/guides/season-3/">Full season guide →</a></div><div><div><span>IV</span><div><small>Season 4</small><b>Blizzard Era</b></div><span></span></div><p>The darkness broke the day-night cycle, and frost and blizzards came. Fuel runs short, supplies travel by sled, and states split into Frost Court and Coal League.</p><dl><div><dt>Main stat</dt><dd>season progress points</dd></div><div><dt>What to upgrade</dt><dd>the Inferno Furnace, seasonal stations and the Ice Giant</dd></div><div><dt>Resources</dt><dd>gas (alliances fight for it), coal, foil</dd></div><div><dt>Hero</dt><dd>Travis, SR → SSR</dd></div><div><dt>Alliance battle</dt><dd>Battle of Ice and Flame for gas, Doomsday Express by sled</dd></div></dl><a href="/en/guides/season-4/">Full season guide →</a></div></div><div><span></span><div><b>Seasons go in order</b>Every state goes through them one by one: sea first, then dragons, darkness and blizzard.</div></div></section>
-<section id="en-start"><h2>What changes at the start</h2><div><div><span></span><b>Cities are free again</b><span>Every city on the map resets. Alliances capture them all over again.</span></div><div><span></span><b>Infected get tougher</b><span>They have their own resistance. If your main stat is far lower, you deal almost no damage.</span></div><div><span></span><b>Seasonal buildings</b><span>The main building raises your stat, the rest give resources and speed bonuses. Some open week by week.</span></div></div><p>You don't have to match an infected's resistance exactly. If the gap is small, your squad's overall power can push through. If it's big, the fight barely moves.</p><h3>Alliance buffs</h3><p>The alliance upgrades its seasonal building and unlocks building and research buffs step by step:</p><ol><li><b>5%</b>building</li><li><b>10%</b>building</li><li><b>5%</b>research</li><li><b>10%</b>research</li><li><b>15%</b>building</li><li><b>15%</b>research</li><small>Without paying, reaching 15% takes about a week and a half.</small></ol><a href="/en/buff-queue/"><span></span><div><b>The buff queue in Alliance HQ</b><span>Join the queue, and the site reminds you when it's your turn.</span></div></a></section>
+<section id="en-what"><h2>What a season is</h2><p>A <b>season</b> is a big <b>8-week</b> cycle on top of the regular game. It changes the map and the rules: each season has its own goal, buildings, resources and alliance battles.</p><p>A season doesn't start by the calendar but by your <b>state's progress</b>. So one state can be in season three while the next one is already in season four. For the season ranking, states are grouped in eights.</p><p>Everything about the season sits in one window, the <b>Season Center</b>. Its tabs:</p><div><span><i>🎯</i>Goal and main stat</span><span><i>📅</i>Season progress</span><span><i>🏆</i>Ranking and groups</span><span><i>🏗️</i>Seasonal buildings</span><span><i>🎁</i>Pass and weekly pass</span></div><div><span></span><div><b>Which season you're in</b>The season's number and name are in the Season Center, along with the timer to the end.</div></div></section>
+<section id="en-four"><h2>The four seasons in order</h2><p>The themes differ, the structure doesn't: a main stat that grows from the seasonal building, seasonal resources, a hero to promote and an alliance battle.</p><div><div><div><span>I</span><div><small>Season 1</small><b>Wave of Fury</b></div><span>🚢</span></div><p>The map turns into sea and cities into islands. Every player gets a ship: economy or war.</p><dl><div><dt>Main stat</dt><dd>Corrosion Resistance</dd></div><div><dt>What to upgrade</dt><dd>the ship and its crew cabin to level 30</dd></div><div><dt>Resources</dt><dd>purified water, gasoline, deep-sea oil</dd></div><div><dt>Hero</dt><dd>Lucky, SR → SSR</dd></div><div><dt>Alliance battle</dt><dd>Oil Battle, fishing tournament</dd></div></dl><a href="/en/guides/season-1/">Full season guide →</a></div><div><div><span>II</span><div><small>Season 2</small><b>Awakening of Dragons</b></div><span>🐉</span></div><p>Dragons broke loose from the Flying Island. Every player raises a dragon companion and feeds it all season.</p><dl><div><dt>Main stat</dt><dd>Dragon Power Resistance</dd></div><div><dt>What to upgrade</dt><dd>the dragon companion and seven seasonal buildings</dd></div><div><dt>Resources</dt><dd>dragon DNA, dragon fruit</dd></div><div><dt>Hero</dt><dd>Sergeant, SR → SSR</dd></div><div><dt>Alliance battle</dt><dd>Gene Clash, Dragon Isle Clash</dd></div></dl><a href="/en/guides/season-2/">Full season guide →</a></div><div><div><span>III</span><div><small>Season 3</small><b>Noctis Descent</b></div><span>🗼</span></div><p>Darkness covers the map. The Lighthouse lights up the area, and states split into two factions: Blade of Light and Scythe of Night.</p><dl><div><dt>Main stat</dt><dd>Darkness Resistance</dd></div><div><dt>What to upgrade</dt><dd>the Lighthouse, seasonal buildings and the owl companion</dd></div><div><dt>Resources</dt><dd>red copper (alliances fight for it), quartz, tungsten</dd></div><div><dt>Hero</dt><dd>Chef, SR → SSR</dd></div><div><dt>Alliance battle</dt><dd>Copper Battle, Clash of Light and Night, Trade Contest</dd></div></dl><a href="/en/guides/season-3/">Full season guide →</a></div><div><div><span>IV</span><div><small>Season 4</small><b>Blizzard Era</b></div><span>❄️</span></div><p>The darkness broke the day-night cycle, and frost and blizzards came. Fuel runs short, supplies travel by sled, and states split into Frost Court and Coal League.</p><dl><div><dt>Main stat</dt><dd>season progress points</dd></div><div><dt>What to upgrade</dt><dd>the Inferno Furnace, seasonal stations and the Ice Giant</dd></div><div><dt>Resources</dt><dd>gas (alliances fight for it), coal, foil</dd></div><div><dt>Hero</dt><dd>Travis, SR → SSR</dd></div><div><dt>Alliance battle</dt><dd>Battle of Ice and Flame for gas, Doomsday Express by sled</dd></div></dl><a href="/en/guides/season-4/">Full season guide →</a></div></div><div><span></span><div><b>Seasons go in order</b>Every state goes through them one by one: sea first, then dragons, darkness and blizzard.</div></div></section>
+<section id="en-start"><h2>What changes at the start</h2><div><div><span>🏙️</span><b>Cities are free again</b><span>Every city on the map resets. Alliances capture them all over again.</span></div><div><span>🧟</span><b>Infected get tougher</b><span>They have their own resistance. If your main stat is far lower, you deal almost no damage.</span></div><div><span>🏗️</span><b>Seasonal buildings</b><span>The main building raises your stat, the rest give resources and speed bonuses. Some open week by week.</span></div></div><p>You don't have to match an infected's resistance exactly. If the gap is small, your squad's overall power can push through. If it's big, the fight barely moves.</p><h3>Alliance buffs</h3><p>The alliance upgrades its seasonal building and unlocks building and research buffs step by step:</p><ol><li><b>5%</b>building</li><li><b>10%</b>building</li><li><b>5%</b>research</li><li><b>10%</b>research</li><li><b>15%</b>building</li><li><b>15%</b>research</li><small>Without paying, reaching 15% takes about a week and a half.</small></ol><a href="/en/buff-queue/"><span>🛰️</span><div><b>The buff queue in Alliance HQ</b><span>Join the queue, and the site reminds you when it's your turn.</span></div></a></section>
 <section id="en-rhythm"><h2>Season rhythm, week by week</h2><p>The order of events can differ a little between states, but the outline is the same:</p><div><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><ul><li><i></i><b>1</b><span>Start: pick a ship or lighthouse, first goal rewards, hunting the infected.</span></li><li><i></i><b>2–3</b><span>Alliance battles and side events open.</span></li><li><i></i><b>4–5</b><span>Getting the season hero ready for promotion.</span></li><li><i></i><b>6–8</b><span>State vs state, the season finale, last rewards.</span></li></ul></div><h3>State vs state at the end</h3><p>In the last weeks, a state-vs-state contest (KvK) joins the alliance scores. The state with more points gets to attack the rival's capital. Total score and coordinated attacks decide it, not personal power.</p><div><span></span><div><b>Don't switch alliances before battles</b>After leaving an alliance, you can't join seasonal alliance battles or attack alliance centers for 48 hours.</div></div></section>
 <section id="en-hero"><h2>The season hero: SR → SSR</h2><p>Season goal chests contain <b>promotion medals</b>. They promote an SR hero to SSR. Each season has its own: Lucky in season one, Sergeant in season two, Chef in season three and Travis in season four.</p><div><div><span>SR</span>season hero</div><span>➜</span><div><span>SSR</span>yours for good</div></div><p>Save hero shards and skill books in advance. On promotion, skill levels reset and every spent book comes back.</p><div><span></span><div><b>Books that count twice</b>Promote on hero development day in Alliance Duel. Put all your books into the SR hero first and score the points, then promote. The books come back, and you can spend them again.</div></div></section>
 <section id="en-end"><h2>Season end: what's gone</h2><div><div><b>Gone</b><ul><li>Seasonal buildings, on the timer shown in the building's window</li><li>Season stat bonuses</li><li>Unspent seasonal resources</li></ul></div><div><b>Stays</b><ul><li>Your settlement, troops and heroes</li><li>The promoted season hero</li><li>Seasonal decor: at higher levels it gives bonuses in later seasons too</li><li>The season monument, in the Hall of Glory</li></ul></div></div><div><span></span><div><b>Don't leave it to the last day</b>Seasonal resources can't be refunded. Don't sink them into a building you won't finish, and spend everything before the season ends.</div></div></section>
-<section id="en-prep"><h2>How to prepare for a season</h2><ol><li><span>1</span><span></span><div><b>Find out which season and when</b><span>The number and timer are in the Season Center. If the previous one is still on, spend its resources.</span></div></li><li><span>2</span><span></span><div><b>Save speed-ups and resources</b><span>Seasonal buildings need investment from day one and open week by week.</span></div></li><li><span>3</span><span></span><div><b>Get the season hero ready</b><span>Shards, stars and skill books, before promotion opens.</span></div></li><li><span>4</span><span></span><div><b>Agree with your alliance</b><span>Who goes where in alliance battles. Don't switch alliances before fights.</span></div></li><li><span>5</span><span></span><div><b>Collect rewards every day</b><span>A red dot on a Season Center tab means rewards are waiting. Anything missed one week can still be claimed the next.</span></div></li></ol></section>
+<section id="en-prep"><h2>How to prepare for a season</h2><ol><li><span>1</span><span>🔎</span><div><b>Find out which season and when</b><span>The number and timer are in the Season Center. If the previous one is still on, spend its resources.</span></div></li><li><span>2</span><span>⚡</span><div><b>Save speed-ups and resources</b><span>Seasonal buildings need investment from day one and open week by week.</span></div></li><li><span>3</span><span>🦸</span><div><b>Get the season hero ready</b><span>Shards, stars and skill books, before promotion opens.</span></div></li><li><span>4</span><span>🤝</span><div><b>Agree with your alliance</b><span>Who goes where in alliance battles. Don't switch alliances before fights.</span></div></li><li><span>5</span><span>🎁</span><div><b>Collect rewards every day</b><span>A red dot on a Season Center tab means rewards are waiting. Anything missed one week can still be claimed the next.</span></div></li></ol></section>
 <section id="en-mistakes"><h2>Common mistakes</h2><ul><li>Hoarding seasonal resources "for later": they vanish at the end</li><li>Investing in a building you won't finish</li><li>Fighting infected when your stat is far below their resistance</li><li>Spending skill books before the season hero's promotion</li><li>Switching alliances right before an alliance battle</li><li>Taking the war ship while you still need to grow: most players need the economy one</li></ul></section>
-<section id="en-map"><h2>The state map</h2><p>The map changes with the season: sea and islands in season one, darkness around lighthouses in season three, snow in season four. Cities give the alliance seasonal resources, so the map shapes how your alliance moves toward the center.</p><a href="/en/state-map/"><span></span><div><b>The state map in Alliance HQ</b><span>Mark alliance targets, rally points and neighbours on your season's map and share the picture in chat.</span></div></a></section>
+<section id="en-map"><h2>The state map</h2><p>The map changes with the season: sea and islands in season one, darkness around lighthouses in season three, snow in season four. Cities give the alliance seasonal resources, so the map shapes how your alliance moves toward the center.</p><a href="/en/state-map/"><span>🗺️</span><div><b>The state map in Alliance HQ</b><span>Mark alliance targets, rally points and neighbours on your season's map and share the picture in chat.</span></div></a></section>
 <section id="en-faq"><h2>FAQ</h2><details><summary>How many seasons are in Tiles Survive?</summary><p>Four: Wave of Fury, Awakening of Dragons, Noctis Descent and Blizzard Era.</p></details><details><summary>Why are my friends in a different season?</summary><p>A season starts by state progress, not by the calendar. If your friends are in another state, their season can differ.</p></details><details><summary>Do I have to pay for the season?</summary><p>No, you can play without paying: the goal, events and ranking are open to everyone, and free rewards come every day. With season passes, though, all the building goes much faster.</p></details></section>
 <section id="en-final"><h2>Final word</h2><div><p>Every season is 8 weeks built around one main stat. Raise it through the seasonal building, fight infected you can handle and stick together in alliance battles.</p><p>By the finale, turn everything seasonal into something permanent: the hero, decor and rewards. The rest leaves with the season.</p></div></section>
 </article><aside><b>Contents</b><div></div></aside></div>
@@ -3330,9 +3347,12 @@ Next: Velmora</p>
 </div></div></div></section>
   <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" id="calcBack"></button>
+    <div class="calc-top">
     <div class="calc-head">
       <h2 class="vt" data-i18n="calc_h">Tiles Survive calculators</h2>
       <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Pick what to work out. Everything is counted in your browser, no sign-up.</p>
+    </div>
+    <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
     <div class="calc-hub" id="calcHub"></div>
     <div class="calc-mode m3" role="tablist" id="calcMode" hidden>
@@ -3343,7 +3363,7 @@ Next: Velmora</p>
     <div id="calcPStars" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_now_h">Your hero now</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_now_h">Your hero now</h3></div>
           <div class="calc-stars" id="calcStars"></div>
           <div class="calc-now">
             <button class="calc-step" id="calcMinus" data-i18n-aria="calc_minus">−</button>
@@ -3353,11 +3373,11 @@ Next: Velmora</p>
           <p class="hint m0" data-i18n="calc_now_hint">Tap the piece your hero has reached. The cost is the same for SSR, SR and R.</p>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_goal_h">Goal</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_goal_h">Goal</h3></div>
           <div class="calc-chips" id="calcGoalStars"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_have_h">You have</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-ok"/></svg></span><h3 data-i18n="calc_have_h">You have</h3></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcHero" data-i18n="calc_have_hero">Hero shards</label><input class="calc-in" id="calcHero" type="number" inputmode="numeric" min="0" placeholder="0"></div>
             <div class="calc-f"><label for="calcUni" data-i18n="calc_have_uni">Universal</label><input class="calc-in" id="calcUni" type="number" inputmode="numeric" min="0" placeholder="0"></div>
@@ -3365,8 +3385,8 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcSLabel"></div></div>
           <div class="calc-big" id="calcSNeed"></div>
           <div class="calc-prog" id="calcSBarW"><i id="calcSBar"></i></div>
           <div class="calc-miss" id="calcSMiss"></div>
@@ -3378,11 +3398,11 @@ Next: Velmora</p>
     <div id="calcPBooks" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_h">Skill levels now</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><h3 data-i18n="calc_sk_h">Skill levels now</h3></div>
           <div class="calc-skills" id="calcSkills"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_goal">Raise all to level</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_sk_goal">Raise all to level</h3></div>
           <div class="calc-stepper goal">
             <button class="calc-step" id="calcGMinus" data-i18n-aria="calc_lower">−</button>
             <input class="calc-in" id="calcGoalBook" type="number" inputmode="numeric" min="2" max="40" data-i18n-aria="calc_goal_lvl">
@@ -3395,8 +3415,8 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcBLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><div class="calc-sub" id="calcBLabel"></div></div>
           <div class="calc-big" id="calcBNeed"></div>
           <div class="calc-prog" id="calcBBarW"><i id="calcBBar"></i></div>
           <div class="calc-miss" id="calcBMiss"></div>
@@ -3407,12 +3427,12 @@ Next: Velmora</p>
     <div id="calcPGear" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_g_count_h">How many pieces to count</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="calc_g_count_h">How many pieces to count</h3></div>
           <div class="calc-chips c3" id="calcGCount"></div>
           <p class="hint m0" id="calcGSame" data-i18n="calc_g_same" hidden>This assumes every piece is at the same level and star now.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_g_lvl">Level</h3><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Level</h3></div><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGLvNow" data-i18n="calc_g_now">Now</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGLvNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGLvNow" type="number" inputmode="numeric" min="1" max="80"><button class="calc-step" data-cgst="calcGLvNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3429,7 +3449,7 @@ Next: Velmora</p>
           <p class="hint m0" data-i18n="calc_g_scr_hint">A blue scrap gives 100 XP, a purple one 400, an orange one 2,000.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_tab_stars">Stars</h3><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_tab_stars">Stars</h3></div><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGStNow" data-i18n="calc_g_now">Now</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStNow" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3442,16 +3462,16 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGXLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><div class="calc-sub" id="calcGXLabel"></div></div>
           <div class="calc-big" id="calcGXNeed"></div>
           <div class="calc-eq" id="calcGXEq"></div>
           <div class="calc-prog" id="calcGXBarW"><i id="calcGXBar"></i></div>
           <div class="calc-miss" id="calcGXMiss"></div>
           <details><summary data-i18n="calc_how">How it adds up</summary><div class="calc-lines" id="calcGXLines"></div></details>
         </div>
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcGSLabel"></div></div>
           <div class="calc-big" id="calcGSNeed"></div>
           <div class="calc-prog" id="calcGSBarW"><i id="calcGSBar"></i></div>
           <div class="calc-miss" id="calcGSMiss"></div>
@@ -3460,11 +3480,54 @@ Next: Velmora</p>
         <button class="btn ghost calc-wide" id="calcGReset" data-i18n="calc_reset">Reset</button>
       </div>
     </div>
+    <div id="calcPBuild" class="calc-grid" hidden>
+      <div class="calc-l">
+        <div class="panel calc-p">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-build"/></svg></span><h3 data-i18n="calc_u_bld_h">Building</h3></div>
+          <div class="calc-chips cb" id="calcUList"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Level</h3></div><span class="eyebrow" data-i18n="calc_u_lvl_max">with nuclear levels</span></div>
+          <div class="calc-2">
+            <div class="calc-f"><label for="calcUNow" data-i18n="calc_g_now">Now</label><select class="inp" id="calcUNow"></select></div>
+            <div class="calc-f"><label for="calcUGoal" data-i18n="calc_goal_h">Goal</label><select class="inp" id="calcUGoal"></select></div>
+          </div>
+          <div class="calc-chips c3" id="calcUQuick"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-f"><label for="calcUSpeed" data-i18n="calc_u_speed">Your construction speed bonus, %</label><input class="calc-in" id="calcUSpeed" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+          <p class="hint m0" data-i18n="calc_u_speed_hint">In the game tap your power at the top of the screen → Development → Construction Speed. With the Development branch fully researched it is 40%, seasonal buildings add more.</p>
+        </div>
+      </div>
+      <div class="calc-r">
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-clock"/></svg></span><div class="calc-sub" data-i18n="calc_u_time">Construction time</div></div>
+          <div class="calc-big" id="calcUTime"></div>
+          <div class="calc-eq" id="calcUTimeSub"></div>
+          <p class="hint m0" id="calcUApprox" data-i18n="calc_u_time_approx" hidden>Time for levels up to 30 is approximate: our table has it with a speed bonus of about 40%, so your bonus is not applied to it. Nuclear level time is exact.</p>
+          <details><summary data-i18n="calc_u_steps">Step by step</summary><div class="calc-lines" id="calcUSteps"></div></details>
+        </div>
+        <div class="calc-res" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-chart"/></svg></span><div class="calc-sub" data-i18n="calc_u_res">Resources</div></div>
+          <div class="calc-lines calc-sum" id="calcURes"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-warn" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="calc-sub" data-i18n="calc_u_req">What else must be built</div></div>
+          <div class="calc-lines calc-sum" id="calcUReq"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-trophy"/></svg></span><div class="calc-sub" data-i18n="calc_u_pts_h">Points this brings</div></div>
+          <div class="calc-lines calc-sum" id="calcUPts"></div>
+        </div>
+        <button class="btn ghost calc-wide" id="calcUReset" data-i18n="calc_reset">Reset</button>
+      </div>
+    </div>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Running an alliance? Keep the buff queue, raids and alliance battles in one place.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Add your alliance</button>
     </div>
     <p class="hint m0" id="calcGNote" data-i18n="calc_g_note" hidden>Superalloy (levels 81–200) is not counted yet.</p>
+    <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>The in-game cost may differ by a few percent because of your bonuses. Production buildings, houses and steles are not counted yet.</p>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
   </div></section></template>
 
@@ -3703,7 +3766,7 @@ Next: Velmora</p>
         <div class="panel pad stack">
           <h3 data-i18n="pct_h">Current buff strength</h3>
           <p class="hint fs-s" data-i18n="pct_p">Quotas are based on this. Early in the season buffs are weaker, so players need more of them.</p>
-          <div class="pct-row"><span class="pct-k b" data-i18n="build">Construction</span>
+          <div class="pct-row"><span class="pct-k b" data-i18n="build">buildings</span>
             <div class="pick" style="grid-template-columns:repeat(3,1fr)">
               <input type="radio" name="pct_build" id="p_build_5" value="5"><label class="g" for="p_build_5">5%</label>
               <input type="radio" name="pct_build" id="p_build_10" value="10"><label class="g" for="p_build_10">10%</label>
@@ -3743,6 +3806,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=56884e9181"></script>
+<script src="/app.js?v=a85290e1e1"></script>
 </body>
 </html>

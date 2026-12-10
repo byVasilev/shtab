@@ -728,6 +728,23 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-eq{font:600 var(--fs-s)/1.4 var(--body);color:var(--muted)}
 .calc-eq b{font-family:var(--mono);color:var(--fg)}
 .calc-lines .u{color:var(--muted);font-weight:500}
+.calc-chips.cb{grid-template-columns:repeat(2,minmax(0,1fr))}
+.calc-chips.cb button{font-family:var(--body);min-height:44px;line-height:1.2;padding:4px 8px}
+.calc-lines.calc-sum{margin-top:0;font-size:var(--fs-m);gap:8px;color:var(--fg)}
+.calc-lines.calc-sum b{white-space:nowrap}
+.calc-f select.inp{width:100%;min-height:46px}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.calc-art{flex:none;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 12px var(--shadow))}
+.calc-hd{display:flex;align-items:center;gap:8px;min-width:0}
+.calc-hd h3{font:400 var(--fs-l)/1.2 var(--display);margin:0}
+.calc-hi{flex:none;width:32px;height:32px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--panel-2);font-size:var(--fs-m)}
+.calc-res .calc-hi{background:var(--panel-3)}
+.calc-hi .ico{margin:0;vertical-align:0}
+.calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
+.calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-lines.calc-sum div{align-items:center}
+@media (max-width:640px){.calc-art{width:72px;height:72px}}
+@media (min-width:861px){.calc-chips.cb{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:860px){.calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:640px){.calc-tiles{grid-template-columns:1fr}}
 @media (max-width:520px){.calc-mode.m3 button{font-size:var(--fs-s)}}
@@ -2923,7 +2940,7 @@ Next: Velmora</p>
         </div>
         <p class="hint dq-role" id="dqRole"></p>
         <div class="seg dq-tabs" role="group" data-i18n-aria="q_seg_aria">
-          <button type="button" data-q="build" data-i18n="build">Construction</button>
+          <button type="button" data-q="build" data-i18n="build">buildings</button>
           <button type="button" data-q="sci" data-i18n="sci">Research</button>
           <button type="button" data-q="arch" data-i18n="arch">Archive</button>
         </div>
@@ -3153,7 +3170,7 @@ Next: Velmora</p>
           <div class="dh-cards scroll" data-dhrow>
           <div class="panel feat"><div class="ic t-brick"><svg><use href="#i-sci"/></svg></div><h3 data-i18n="pct_h">Current buff strength</h3><p data-i18n="dh_pct_p">What percentage the alliance buffs give now, separately for building and research. From this the site works out how many buffs each player in the queue is due.</p>
             <div class="dh-ex"><span class="eyebrow" data-i18n="dh_ex">Example</span>
-              <div class="dh-pct"><span data-i18n="build">Construction</span><b>15%</b><span data-i18n="sci">Research</span><b>10%</b></div></div></div>
+              <div class="dh-pct"><span data-i18n="build">buildings</span><b>15%</b><span data-i18n="sci">Research</span><b>10%</b></div></div></div>
           <div class="panel feat"><div class="ic t-teal"><svg><use href="#i-q"/></svg></div><h3 data-i18n="dh_rules_h">Queue rules</h3><p data-i18n="dh_rules_p">So the buffs go round everyone, not to one player.</p></div>
           <div class="panel feat"><div class="ic t-warn"><svg><use href="#i-vs"/></svg></div><h3 data-i18n="vsmin_h">Alliance minimum in the duel (VS)</h3><p data-i18n="dh_vsmin_p">How many points a day you expect from everyone in the alliance duel. Anyone below it is highlighted in the VS table and shows up in the summary on the Activity tab.</p></div>
           <div class="panel feat"><div class="ic t-grass"><svg><use href="#i-hq"/></svg></div><h3 data-i18n="ally_box_h">Alliance</h3><p data-i18n="dh_ally_p">The alliance's own details.</p></div>
@@ -3203,7 +3220,7 @@ Next: Velmora</p>
       <div><h2 class="vt" data-i18n="q_h">Queue</h2></div>
     </div>
     <div class="seg q-seg" role="group" data-i18n-aria="q_seg_aria">
-      <button data-q="build" aria-pressed="true" data-i18n="build">Construction</button>
+      <button data-q="build" aria-pressed="true" data-i18n="build">buildings</button>
       <button data-q="sci" aria-pressed="false" data-i18n="sci">Research</button>
       <button data-q="arch" aria-pressed="false" data-i18n="arch">Archive</button>
     </div>
@@ -3222,7 +3239,7 @@ Next: Velmora</p>
         <fieldset class="f">
           <legend data-i18n="join_what">What to speed up</legend>
           <div class="pick">
-            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">Construction</span></label>
+            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">buildings</span></label>
             <input type="radio" name="jType" id="tS" value="sci"><label class="s" for="tS"><svg><use href="#i-sci"/></svg><span data-i18n="sci">Research</span></label>
           </div>
         </fieldset>
@@ -3313,35 +3330,35 @@ Next: Velmora</p>
 <aside><h2>Key points in 30 seconds</h2><ul><li>The <a href="#en-buildings">Reservoir Raid map</a> with every building and its water is right after the roster.</li><li>The raid lasts 60 minutes. The alliance with more alliance water wins.</li><li>Water comes from a building's first capture and from every minute you hold it. The most valuable building is the Central Reservoir, which opens at 45:00.</li><li>30 players fight, 10 more wait in reserve. Out of troops? Surrender and free up your spot.</li><li>Before the start, buy a scouting jammer, recall your gathering squads and build 5 full squads.</li><li>Spend Reservoir Coins on special gear tokens or precise blueprints, depending on your goal.</li></ul></aside>
 <div><article>
 <section id="en-what"><h2>What the reservoir raid is</h2><p>The Reservoir Raid is your alliance against another alliance on a separate map, the Canyon. Both sides capture buildings, and every building produces water. Whoever has more <b>alliance water</b> when time runs out wins.</p><p>The fight lasts 60 minutes, with the timer counting down from 60:00. The key moments:</p><ol><li><span>60:00</span><div><b>Start</b><span>The main roster enters and takes the first buildings.</span></div></li><li><span>57:00</span><div><b>Reserve enters</b><span>Reserve players enter the Canyon.</span></div></li><li><span>45:00</span><div><b>Central Reservoir opens</b><span>The most valuable building on the map. This is where the main fight happens. The Arms Factory and the Research Complex open at the same time.</span></div></li><li><span>35:00</span><div><b>First water collectors appear</b><span>More keep appearing as the fight goes on.</span></div></li><li><span>00:00</span><div><b>End of the fight</b><span>The alliance with more alliance water wins.</span></div></li></ol><div><span></span><div><b>Alliance water and personal water</b>Every capture gives water to the alliance and to you personally. Only alliance water decides the winner. You'll see your personal water in the stats after the fight.</div></div><div><span></span><div><b>Important</b>Don't leave a building your alliance needs just to farm personal water. Alliance water wins the fight.</div></div></section>
-<section id="en-roster"><h2>Roster: 30 fight, 10 in reserve</h2><p>Up to 40 alliance members can register for the raid: 30 become the main roster and 10 the reserve.</p><figure><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><span><i></i>30 — main roster, fighting at once</span><span><i></i>10 — reserve, waiting their turn</span></div></figure><p>Raid troops are separate: your settlement troops don't go into the fight. How many troops you get depends on your settlement's garrison: its level and capacity.</p><ol><li><span>1</span><span></span><div><b>Out of troops</b><span>Tap Surrender and leave the fight.</span></div></li><li><span>2</span><span></span><div><b>A reserve takes your spot</b><span>While you're out, a reserve player joins, so the alliance doesn't lose a fighter.</span></div></li><li><span>3</span><span></span><div><b>Back in 10 minutes</b><span>You can't return any sooner.</span></div></li></ol></section>
+<section id="en-roster"><h2>Roster: 30 fight, 10 in reserve</h2><p>Up to 40 alliance members can register for the raid: 30 become the main roster and 10 the reserve.</p><figure><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><span><i></i>30 — main roster, fighting at once</span><span><i></i>10 — reserve, waiting their turn</span></div></figure><p>Raid troops are separate: your settlement troops don't go into the fight. How many troops you get depends on your settlement's garrison: its level and capacity.</p><ol><li><span>1</span><span>🪖</span><div><b>Out of troops</b><span>Tap Surrender and leave the fight.</span></div></li><li><span>2</span><span>🔄</span><div><b>A reserve takes your spot</b><span>While you're out, a reserve player joins, so the alliance doesn't lose a fighter.</span></div></li><li><span>3</span><span>⏳</span><div><b>Back in 10 minutes</b><span>You can't return any sooner.</span></div></li></ol></section>
 <section id="en-buildings"><h2>Reservoir Raid map: buildings</h2><p>The map has 11 buildings plus water collectors. Water comes two ways: a big amount for the first capture and a little every minute while the building is yours. Here's how they're laid out:</p><figure><img src="/art/web/guides/rr-map.webp?v=aa290ddf" width="1340" height="966" alt="Tiles Survive Reservoir Raid map (the Canyon) before the start: the Central Reservoir in the middle, with the purification centers, plants and bonus buildings around it, each labeled with its first-capture water" loading="lazy"><figcaption>The Canyon map before the start (game in Russian): each building shows how much alliance water its first capture gives</figcaption></figure><p>Here's how much alliance water each gives per minute:</p><figure><small>Alliance water per minute</small><div><span>Central Reservoir</span><i></i><b>1,800</b></div><div><span>Water Purification Center 1 and 2</span><i></i><b>1,200</b></div><div><span>Plants 1–4</span><i></i><b>600</b></div><div><span>Bonus buildings</span><i></i><b>240</b></div><figcaption>Bonus buildings give little water, but they boost the whole alliance.</figcaption></figure>
 <h3>Water buildings</h3><div>
-<div><img src="/art/web/guides/rr-reservoir.webp?v=6a282e23" width="720" height="405" alt="The Central Reservoir under its shield before the fight" loading="lazy"><h3><span></span>Central Reservoir</h3><span>opens at 45:00</span><div><div><small>First capture</small><b>9,000</b><span>personal 4,500</span></div><div><small>Every minute</small><b>1,800</b><span>personal 900</span></div></div><p>The state's largest source of drinking water and the main goal of the fight.</p></div>
-<div><img src="/art/web/guides/rr-center.webp?v=8b6a43e4" width="720" height="405" alt="Water Purification Center 1 under its shield before the fight" loading="lazy"><h3><span></span>Water Purification Center 1 and 2</h3><div><div><small>First capture</small><b>6,000</b><span>personal 3,000</span></div><div><small>Every minute</small><b>1,200</b><span>personal 600</span></div></div><p>The best first capture at the start. Hold them until 45:00, then move to the Central Reservoir.</p></div>
-<div><img src="/art/web/guides/rr-plant.webp?v=0c9c1a8d" width="720" height="405" alt="Water Treatment Plant 4 under its shield" loading="lazy"><h3><span></span>Plants 1–4</h3><div><div><small>First capture</small><b>3,000</b><span>personal 1,500</span></div><div><small>Every minute</small><b>600</b><span>personal 300</span></div></div><p>Four identical plants across the map.</p></div>
+<div><img src="/art/web/guides/rr-reservoir.webp?v=6a282e23" width="720" height="405" alt="The Central Reservoir under its shield before the fight" loading="lazy"><h3><span>🏛️</span>Central Reservoir</h3><span>opens at 45:00</span><div><div><small>First capture</small><b>9,000</b><span>personal 4,500</span></div><div><small>Every minute</small><b>1,800</b><span>personal 900</span></div></div><p>The state's largest source of drinking water and the main goal of the fight.</p></div>
+<div><img src="/art/web/guides/rr-center.webp?v=8b6a43e4" width="720" height="405" alt="Water Purification Center 1 under its shield before the fight" loading="lazy"><h3><span>💧</span>Water Purification Center 1 and 2</h3><div><div><small>First capture</small><b>6,000</b><span>personal 3,000</span></div><div><small>Every minute</small><b>1,200</b><span>personal 600</span></div></div><p>The best first capture at the start. Hold them until 45:00, then move to the Central Reservoir.</p></div>
+<div><img src="/art/web/guides/rr-plant.webp?v=0c9c1a8d" width="720" height="405" alt="Water Treatment Plant 4 under its shield" loading="lazy"><h3><span>🏭</span>Plants 1–4</h3><div><div><small>First capture</small><b>3,000</b><span>personal 1,500</span></div><div><small>Every minute</small><b>600</b><span>personal 300</span></div></div><p>Four identical plants across the map.</p></div>
 </div>
 <div><span></span><div><b>5-second captures are a test for now</b>Since the December 3, 2026 update, a building is captured in 5 seconds instead of 3 minutes. This is a test mode, and it's not yet clear how it changes the fight. The biggest question is the Solar Power Plant: its bonus speeds up captures, and with 5-second captures it barely matters. We'll know after the raid on Sunday, December 6, and will update this guide then.</div></div>
 <p>Four more buildings all give the same small amount of water: <b>1,200</b> for the first capture (personal 600) and <b>240</b> per minute (personal 120). You take them for the bonus, which works for the whole alliance:</p><div>
-<div><img src="/art/web/guides/rr-solar.webp?v=103c4392" width="720" height="405" alt="The Solar Power Plant under its shield" loading="lazy"><h3><span></span>Solar Power Plant</h3><p><b>50% faster captures.</b> Capture time for your alliance is cut in half.</p></div>
-<div><img src="/art/web/guides/rr-heli.webp?v=f09b522c" width="720" height="405" alt="The Abandoned Helipad under its shield" loading="lazy"><h3><span></span>Abandoned Helipad</h3><p><b>Relocator recharges 50% faster.</b></p></div>
-<div><img src="/art/web/guides/rr-arms.webp?v=8c9563b6" width="720" height="405" alt="The Arms Factory under its shield" loading="lazy"><h3><span></span>Arms Factory</h3><span>opens at 45:00</span><p><b>+20% troop damage and +20% squad defense.</b></p></div>
-<div><img src="/art/web/guides/rr-complex.webp?v=92cb295a" width="720" height="405" alt="The Research Complex under its shield" loading="lazy"><h3><span></span>Research Complex</h3><span>opens at 45:00</span><p><b>Waves of the infected.</b> Unleash a wave of infected on an enemy building — more below.</p></div>
+<div><img src="/art/web/guides/rr-solar.webp?v=103c4392" width="720" height="405" alt="The Solar Power Plant under its shield" loading="lazy"><h3><span>☀️</span>Solar Power Plant</h3><p><b>50% faster captures.</b> Capture time for your alliance is cut in half.</p></div>
+<div><img src="/art/web/guides/rr-heli.webp?v=f09b522c" width="720" height="405" alt="The Abandoned Helipad under its shield" loading="lazy"><h3><span>🚁</span>Abandoned Helipad</h3><p><b>Relocator recharges 50% faster.</b></p></div>
+<div><img src="/art/web/guides/rr-arms.webp?v=8c9563b6" width="720" height="405" alt="The Arms Factory under its shield" loading="lazy"><h3><span>⚔️</span>Arms Factory</h3><span>opens at 45:00</span><p><b>+20% troop damage and +20% squad defense.</b></p></div>
+<div><img src="/art/web/guides/rr-complex.webp?v=92cb295a" width="720" height="405" alt="The Research Complex under its shield" loading="lazy"><h3><span>🧪</span>Research Complex</h3><span>opens at 45:00</span><p><b>Waves of the infected.</b> Unleash a wave of infected on an enemy building — more below.</p></div>
 </div>
 <div><span></span><div><b>Water collectors</b>Players often call them barrels. The first ones appear at 35:00, and new ones keep appearing during the fight. You hold a collector for a few minutes and draw water from it. The event description doesn't say exactly how much water each one gives.</div></div>
 <h3>Research Complex</h3><p>The Research Complex sends waves of the infected at an enemy building. Each wave is stronger than the last:</p><figure><div><div><i></i><span>10%</span></div><div><i></i><span>20%</span></div><div><i></i><span>30%</span></div><div><i></i><span>40%</span></div><div><i></i><span>50%</span></div></div><figcaption>A wave deals heavy damage: from 10% of the enemy garrison's troops in the first wave to 50% in the fifth.</figcaption></figure><p>For 5 minutes after a wave, enemy troops in that building are weaker: they deal less damage (−10% to −50%) and take more (+10% to +50%). This also grows with each wave. So everyone hits that building right after a wave.</p></section>
-<section id="en-relocator"><h2>Relocator: how to move</h2><p>You move around the Canyon with a relocator. There's a free one, and you can use your own:</p><div><div><span></span><b>Free — every 3 minutes</b><span>It recharges on its own.</span></div><div><span></span><b>With the Helipad — twice as often</b><span>If your alliance holds the Abandoned Helipad, it recharges 50% faster.</span></div><div><span></span><b>Your own relocators — pricier each time</b><span>You can spend relocators collected in the game. The first move in a row costs 1, the second 2, and so on.</span></div></div></section>
+<section id="en-relocator"><h2>Relocator: how to move</h2><p>You move around the Canyon with a relocator. There's a free one, and you can use your own:</p><div><div><span>🆓</span><b>Free — every 3 minutes</b><span>It recharges on its own.</span></div><div><span>🚁</span><b>With the Helipad — twice as often</b><span>If your alliance holds the Abandoned Helipad, it recharges 50% faster.</span></div><div><span>🎒</span><b>Your own relocators — pricier each time</b><span>You can spend relocators collected in the game. The first move in a row costs 1, the second 2, and so on.</span></div></div></section>
 <section id="en-plan"><h2>Battle plan by groups</h2><p>The alliance splits into groups, each with its own route by the minute. Here's a sample plan, the same one the Raid section on Alliance HQ suggests:</p><div>
-<div><b> Strike group "Hammer"</b><div><span>Opening captures</span><em>→</em><span>Central Reservoir</span><em>→</em><span>Water collectors</span></div><p>First, members spread out to back up other groups' opening captures. Then they clear the approaches to the Central Reservoir while it's being taken. After that, they knock the enemy off collectors and buildings.</p></div>
-<div><b> Purifier 1 → Reservoir</b><div><span>Water Purification Center 1</span><em>→</em><span>Central Reservoir</span></div><p>Hold the center until 45:00, then relocate to the Central Reservoir with the Purifier 2 group and hold it to the end.</p></div>
-<div><b> Purifier 2 → Reservoir → Collectors</b><div><span>Water Purification Center 2</span><em>→</em><span>Central Reservoir</span><em>→</em><span>Water collectors</span></div><p>Hold their center until 45:00, then help secure the Central Reservoir and move on to the collectors.</p></div>
-<div><b> Solar</b><div><span>Solar Power Plant</span></div><p>Point number one: hold it to the end and never pull the main squad. While captures take 5 seconds, its value is in question; we'll check on December 6. Extra squads take nearby collectors.</p></div>
-<div><b> Plant 1 → Arms Factory</b><div><span>Plant 1</span><em>→</em><span>Arms Factory</span></div><p>Take the plant together. A capture used to take 3 minutes; in the current test mode it takes 5 seconds. Then relocate to the Arms Factory: the whole alliance needs its bonus until the end.</p></div>
-<div><b> Plant 2 → Complex</b><div><span>Plant 2</span><em>→</em><span>Research Complex</span><em>→</em><span>Water collectors</span></div><p>After the plant, take the Research Complex and hit one target in waves so the damage stacks. Then move to the collectors.</p></div>
-<div><b> Helipad → Plant 4</b><div><span>Helipad</span><em>→</em><span>Plant 4</span><em>→</em><span>Water collectors</span></div><p>Half the group holds the Helipad to the end, the other half relocates to Plant 4 and then to the collectors.</p></div>
-<div><b> Plant 3 → Collectors</b><div><span>Plant 3</span><em>→</em><span>Water collectors</span></div><p>Hold the plant until 35:00, then everyone goes to the collectors: first squad on one collector, extra squads on the ones next to it.</p></div>
+<div><b>⚡ Strike group "Hammer"</b><div><span>Opening captures</span><em>→</em><span>Central Reservoir</span><em>→</em><span>Water collectors</span></div><p>First, members spread out to back up other groups' opening captures. Then they clear the approaches to the Central Reservoir while it's being taken. After that, they knock the enemy off collectors and buildings.</p></div>
+<div><b>💧 Purifier 1 → Reservoir</b><div><span>Water Purification Center 1</span><em>→</em><span>Central Reservoir</span></div><p>Hold the center until 45:00, then relocate to the Central Reservoir with the Purifier 2 group and hold it to the end.</p></div>
+<div><b>💧 Purifier 2 → Reservoir → Collectors</b><div><span>Water Purification Center 2</span><em>→</em><span>Central Reservoir</span><em>→</em><span>Water collectors</span></div><p>Hold their center until 45:00, then help secure the Central Reservoir and move on to the collectors.</p></div>
+<div><b>☀️ Solar</b><div><span>Solar Power Plant</span></div><p>Point number one: hold it to the end and never pull the main squad. While captures take 5 seconds, its value is in question; we'll check on December 6. Extra squads take nearby collectors.</p></div>
+<div><b>⚔️ Plant 1 → Arms Factory</b><div><span>Plant 1</span><em>→</em><span>Arms Factory</span></div><p>Take the plant together. A capture used to take 3 minutes; in the current test mode it takes 5 seconds. Then relocate to the Arms Factory: the whole alliance needs its bonus until the end.</p></div>
+<div><b>🧪 Plant 2 → Complex</b><div><span>Plant 2</span><em>→</em><span>Research Complex</span><em>→</em><span>Water collectors</span></div><p>After the plant, take the Research Complex and hit one target in waves so the damage stacks. Then move to the collectors.</p></div>
+<div><b>🚁 Helipad → Plant 4</b><div><span>Helipad</span><em>→</em><span>Plant 4</span><em>→</em><span>Water collectors</span></div><p>Half the group holds the Helipad to the end, the other half relocates to Plant 4 and then to the collectors.</p></div>
+<div><b>🛢️ Plant 3 → Collectors</b><div><span>Plant 3</span><em>→</em><span>Water collectors</span></div><p>Hold the plant until 35:00, then everyone goes to the collectors: first squad on one collector, extra squads on the ones next to it.</p></div>
 </div><p>The reserve enters the Canyon at 57:00 and joins its group at its point.</p></section>
-<section id="en-fight"><h2>Fighting: scouting, attacks, settlements</h2><p>Before the raid almost everyone buys a <b>scouting jammer</b> in the shop. With it, your settlement can't be scouted, so the enemy can't see your garrison. Most likely you won't be able to scout theirs either.</p><ol><li><span>1</span><span></span><div><b>Test the garrison</b><span>Send a weak squad or a single soldier. If the garrison is stronger than your main squad, you lose very few troops.</span></div></li><li><span>2</span><span></span><div><b>Attack with your main squad</b><span>Once you know the garrison is weaker than you.</span></div></li><li><span>3</span><span></span><div><b>Knock out the settlement</b><span>After an attack the settlement burns. If your troops are stronger than the enemy garrison, 6 attacks knock it out.</span></div></li></ol><div><span></span><div><b>Putting out fires</b>Your settlement can be set on fire too. The first time you put it out after an attack is free; each time after that costs 100 gems.</div></div></section>
-<section id="en-ready"><h2>Getting your alliance ready</h2><p>The raid runs on Sundays, and preparation starts on Thursday:</p><ol><li><span>1</span><span></span><div><b>From Thursday, players sign up</b><span>Each player marks in the event whether they're joining the raid or not.</span></div></li><li><span>2</span><span></span><div><b>R4 and R5 set the roster</b><span>Out of those who said yes, 30 go to the main roster and 10 to the reserve.</span></div></li><li><span>3</span><span></span><div><b>Sign-up closes</b><span>Closer to the weekend you can no longer sign up.</span></div></li><li><span>4</span><span></span><div><b>R4 and R5 split everyone into groups</b><span>Based on the final roster, each group gets its own building and route by the minute, and the plan is shared with the alliance.</span></div></li></ol><p>And before the start, every player does three things:</p><div><div><span></span><b>Buy a scouting jammer</b><span>Then the enemy can't see your garrison.</span></div><div><span></span><b>Recall gathering squads</b><span>Call back the squads that are gathering resources.</span></div><div><span></span><b>Build 5 full squads</b><span>From your heroes — these are the squads you fight with.</span></div></div><a href="/en/reservoir-raid/"><span></span><div><b>The raid in Alliance HQ</b><span>R4 and R5 mark the main roster and reserve just like in the game, the site splits players into groups, and everyone sees their group and which building to take at which minute.</span></div></a></section>
+<section id="en-fight"><h2>Fighting: scouting, attacks, settlements</h2><p>Before the raid almost everyone buys a <b>scouting jammer</b> in the shop. With it, your settlement can't be scouted, so the enemy can't see your garrison. Most likely you won't be able to scout theirs either.</p><ol><li><span>1</span><span>🔍</span><div><b>Test the garrison</b><span>Send a weak squad or a single soldier. If the garrison is stronger than your main squad, you lose very few troops.</span></div></li><li><span>2</span><span>⚔️</span><div><b>Attack with your main squad</b><span>Once you know the garrison is weaker than you.</span></div></li><li><span>3</span><span>🔥</span><div><b>Knock out the settlement</b><span>After an attack the settlement burns. If your troops are stronger than the enemy garrison, 6 attacks knock it out.</span></div></li></ol><div><span></span><div><b>Putting out fires</b>Your settlement can be set on fire too. The first time you put it out after an attack is free; each time after that costs 100 gems.</div></div></section>
+<section id="en-ready"><h2>Getting your alliance ready</h2><p>The raid runs on Sundays, and preparation starts on Thursday:</p><ol><li><span>1</span><span>📝</span><div><b>From Thursday, players sign up</b><span>Each player marks in the event whether they're joining the raid or not.</span></div></li><li><span>2</span><span>📋</span><div><b>R4 and R5 set the roster</b><span>Out of those who said yes, 30 go to the main roster and 10 to the reserve.</span></div></li><li><span>3</span><span>🔒</span><div><b>Sign-up closes</b><span>Closer to the weekend you can no longer sign up.</span></div></li><li><span>4</span><span>🗺️</span><div><b>R4 and R5 split everyone into groups</b><span>Based on the final roster, each group gets its own building and route by the minute, and the plan is shared with the alliance.</span></div></li></ol><p>And before the start, every player does three things:</p><div><div><span>🔇</span><b>Buy a scouting jammer</b><span>Then the enemy can't see your garrison.</span></div><div><span>⛏️</span><b>Recall gathering squads</b><span>Call back the squads that are gathering resources.</span></div><div><span>👥</span><b>Build 5 full squads</b><span>From your heroes — these are the squads you fight with.</span></div></div><a href="/en/reservoir-raid/"><span>🛰️</span><div><b>The raid in Alliance HQ</b><span>R4 and R5 mark the main roster and reserve just like in the game, the site splits players into groups, and everyone sees their group and which building to take at which minute.</span></div></a></section>
 <section id="en-rewards"><h2>Rewards: what to spend coins on</h2><p>The raid gives <b>Reservoir Coins</b>, the currency of the Reservoir shop.</p><div><span></span><div><b>Tip</b>Coins take a long time to collect, so pick one of two, depending on your goal. <b>Special gear tokens</b> level up heroes' own weapons (more in the <a href="/en/guides/gear/">gear guide</a>). <b>Precise blueprints</b> level up the Chief collection. Tokens now pile up faster: the last chest of the Turbo Turtle event gives a fragment, and 5 fragments convert into 10 tokens.</div></div></section>
 <section id="en-mistakes"><h2>Common mistakes</h2><ul><li>Not recalling gathering squads before the start</li><li>Not buying a scouting jammer</li><li>Showing up without 5 full squads</li><li>Hitting with your main squad without testing the garrison</li><li>Leaving a key building to farm personal water</li><li>Being late to the Central Reservoir at 45:00</li><li>Sitting there without troops instead of surrendering and freeing a spot</li></ul></section>
 <section id="en-final"><h2>Final word</h2><div><p>The reservoir raid isn't won by the strongest alliance, but by the one with the better plan: everyone knows their group, moves to the Central Reservoir on time and doesn't miss the water collectors.</p><p>Sign up from Thursday, get 5 full squads ready and keep your reserve ready.</p></div></section>
@@ -3352,9 +3369,12 @@ Next: Velmora</p>
 </div></div></div></section>
   <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" id="calcBack"></button>
+    <div class="calc-top">
     <div class="calc-head">
       <h2 class="vt" data-i18n="calc_h">Tiles Survive calculators</h2>
       <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Pick what to work out. Everything is counted in your browser, no sign-up.</p>
+    </div>
+    <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
     <div class="calc-hub" id="calcHub"></div>
     <div class="calc-mode m3" role="tablist" id="calcMode" hidden>
@@ -3365,7 +3385,7 @@ Next: Velmora</p>
     <div id="calcPStars" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_now_h">Your hero now</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_now_h">Your hero now</h3></div>
           <div class="calc-stars" id="calcStars"></div>
           <div class="calc-now">
             <button class="calc-step" id="calcMinus" data-i18n-aria="calc_minus">−</button>
@@ -3375,11 +3395,11 @@ Next: Velmora</p>
           <p class="hint m0" data-i18n="calc_now_hint">Tap the piece your hero has reached. The cost is the same for SSR, SR and R.</p>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_goal_h">Goal</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_goal_h">Goal</h3></div>
           <div class="calc-chips" id="calcGoalStars"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_have_h">You have</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-ok"/></svg></span><h3 data-i18n="calc_have_h">You have</h3></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcHero" data-i18n="calc_have_hero">Hero shards</label><input class="calc-in" id="calcHero" type="number" inputmode="numeric" min="0" placeholder="0"></div>
             <div class="calc-f"><label for="calcUni" data-i18n="calc_have_uni">Universal</label><input class="calc-in" id="calcUni" type="number" inputmode="numeric" min="0" placeholder="0"></div>
@@ -3387,8 +3407,8 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcSLabel"></div></div>
           <div class="calc-big" id="calcSNeed"></div>
           <div class="calc-prog" id="calcSBarW"><i id="calcSBar"></i></div>
           <div class="calc-miss" id="calcSMiss"></div>
@@ -3400,11 +3420,11 @@ Next: Velmora</p>
     <div id="calcPBooks" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_h">Skill levels now</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><h3 data-i18n="calc_sk_h">Skill levels now</h3></div>
           <div class="calc-skills" id="calcSkills"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_goal">Raise all to level</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_sk_goal">Raise all to level</h3></div>
           <div class="calc-stepper goal">
             <button class="calc-step" id="calcGMinus" data-i18n-aria="calc_lower">−</button>
             <input class="calc-in" id="calcGoalBook" type="number" inputmode="numeric" min="2" max="40" data-i18n-aria="calc_goal_lvl">
@@ -3417,8 +3437,8 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcBLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><div class="calc-sub" id="calcBLabel"></div></div>
           <div class="calc-big" id="calcBNeed"></div>
           <div class="calc-prog" id="calcBBarW"><i id="calcBBar"></i></div>
           <div class="calc-miss" id="calcBMiss"></div>
@@ -3429,12 +3449,12 @@ Next: Velmora</p>
     <div id="calcPGear" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_g_count_h">How many pieces to count</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="calc_g_count_h">How many pieces to count</h3></div>
           <div class="calc-chips c3" id="calcGCount"></div>
           <p class="hint m0" id="calcGSame" data-i18n="calc_g_same" hidden>This assumes every piece is at the same level and star now.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_g_lvl">Level</h3><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Level</h3></div><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGLvNow" data-i18n="calc_g_now">Now</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGLvNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGLvNow" type="number" inputmode="numeric" min="1" max="80"><button class="calc-step" data-cgst="calcGLvNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3451,7 +3471,7 @@ Next: Velmora</p>
           <p class="hint m0" data-i18n="calc_g_scr_hint">A blue scrap gives 100 XP, a purple one 400, an orange one 2,000.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_tab_stars">Stars</h3><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_tab_stars">Stars</h3></div><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGStNow" data-i18n="calc_g_now">Now</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStNow" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3464,16 +3484,16 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGXLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><div class="calc-sub" id="calcGXLabel"></div></div>
           <div class="calc-big" id="calcGXNeed"></div>
           <div class="calc-eq" id="calcGXEq"></div>
           <div class="calc-prog" id="calcGXBarW"><i id="calcGXBar"></i></div>
           <div class="calc-miss" id="calcGXMiss"></div>
           <details><summary data-i18n="calc_how">How it adds up</summary><div class="calc-lines" id="calcGXLines"></div></details>
         </div>
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcGSLabel"></div></div>
           <div class="calc-big" id="calcGSNeed"></div>
           <div class="calc-prog" id="calcGSBarW"><i id="calcGSBar"></i></div>
           <div class="calc-miss" id="calcGSMiss"></div>
@@ -3482,11 +3502,54 @@ Next: Velmora</p>
         <button class="btn ghost calc-wide" id="calcGReset" data-i18n="calc_reset">Reset</button>
       </div>
     </div>
+    <div id="calcPBuild" class="calc-grid" hidden>
+      <div class="calc-l">
+        <div class="panel calc-p">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-build"/></svg></span><h3 data-i18n="calc_u_bld_h">Building</h3></div>
+          <div class="calc-chips cb" id="calcUList"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Level</h3></div><span class="eyebrow" data-i18n="calc_u_lvl_max">with nuclear levels</span></div>
+          <div class="calc-2">
+            <div class="calc-f"><label for="calcUNow" data-i18n="calc_g_now">Now</label><select class="inp" id="calcUNow"></select></div>
+            <div class="calc-f"><label for="calcUGoal" data-i18n="calc_goal_h">Goal</label><select class="inp" id="calcUGoal"></select></div>
+          </div>
+          <div class="calc-chips c3" id="calcUQuick"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-f"><label for="calcUSpeed" data-i18n="calc_u_speed">Your construction speed bonus, %</label><input class="calc-in" id="calcUSpeed" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+          <p class="hint m0" data-i18n="calc_u_speed_hint">In the game tap your power at the top of the screen → Development → Construction Speed. With the Development branch fully researched it is 40%, seasonal buildings add more.</p>
+        </div>
+      </div>
+      <div class="calc-r">
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-clock"/></svg></span><div class="calc-sub" data-i18n="calc_u_time">Construction time</div></div>
+          <div class="calc-big" id="calcUTime"></div>
+          <div class="calc-eq" id="calcUTimeSub"></div>
+          <p class="hint m0" id="calcUApprox" data-i18n="calc_u_time_approx" hidden>Time for levels up to 30 is approximate: our table has it with a speed bonus of about 40%, so your bonus is not applied to it. Nuclear level time is exact.</p>
+          <details><summary data-i18n="calc_u_steps">Step by step</summary><div class="calc-lines" id="calcUSteps"></div></details>
+        </div>
+        <div class="calc-res" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-chart"/></svg></span><div class="calc-sub" data-i18n="calc_u_res">Resources</div></div>
+          <div class="calc-lines calc-sum" id="calcURes"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-warn" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="calc-sub" data-i18n="calc_u_req">What else must be built</div></div>
+          <div class="calc-lines calc-sum" id="calcUReq"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-trophy"/></svg></span><div class="calc-sub" data-i18n="calc_u_pts_h">Points this brings</div></div>
+          <div class="calc-lines calc-sum" id="calcUPts"></div>
+        </div>
+        <button class="btn ghost calc-wide" id="calcUReset" data-i18n="calc_reset">Reset</button>
+      </div>
+    </div>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Running an alliance? Keep the buff queue, raids and alliance battles in one place.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Add your alliance</button>
     </div>
     <p class="hint m0" id="calcGNote" data-i18n="calc_g_note" hidden>Superalloy (levels 81–200) is not counted yet.</p>
+    <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>The in-game cost may differ by a few percent because of your bonuses. Production buildings, houses and steles are not counted yet.</p>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
   </div></section></template>
 
@@ -3725,7 +3788,7 @@ Next: Velmora</p>
         <div class="panel pad stack">
           <h3 data-i18n="pct_h">Current buff strength</h3>
           <p class="hint fs-s" data-i18n="pct_p">Quotas are based on this. Early in the season buffs are weaker, so players need more of them.</p>
-          <div class="pct-row"><span class="pct-k b" data-i18n="build">Construction</span>
+          <div class="pct-row"><span class="pct-k b" data-i18n="build">buildings</span>
             <div class="pick" style="grid-template-columns:repeat(3,1fr)">
               <input type="radio" name="pct_build" id="p_build_5" value="5"><label class="g" for="p_build_5">5%</label>
               <input type="radio" name="pct_build" id="p_build_10" value="10"><label class="g" for="p_build_10">10%</label>
@@ -3765,6 +3828,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=56884e9181"></script>
+<script src="/app.js?v=a85290e1e1"></script>
 </body>
 </html>

@@ -728,6 +728,23 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-eq{font:600 var(--fs-s)/1.4 var(--body);color:var(--muted)}
 .calc-eq b{font-family:var(--mono);color:var(--fg)}
 .calc-lines .u{color:var(--muted);font-weight:500}
+.calc-chips.cb{grid-template-columns:repeat(2,minmax(0,1fr))}
+.calc-chips.cb button{font-family:var(--body);min-height:44px;line-height:1.2;padding:4px 8px}
+.calc-lines.calc-sum{margin-top:0;font-size:var(--fs-m);gap:8px;color:var(--fg)}
+.calc-lines.calc-sum b{white-space:nowrap}
+.calc-f select.inp{width:100%;min-height:46px}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.calc-art{flex:none;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 12px var(--shadow))}
+.calc-hd{display:flex;align-items:center;gap:8px;min-width:0}
+.calc-hd h3{font:400 var(--fs-l)/1.2 var(--display);margin:0}
+.calc-hi{flex:none;width:32px;height:32px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--panel-2);font-size:var(--fs-m)}
+.calc-res .calc-hi{background:var(--panel-3)}
+.calc-hi .ico{margin:0;vertical-align:0}
+.calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
+.calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-lines.calc-sum div{align-items:center}
+@media (max-width:640px){.calc-art{width:72px;height:72px}}
+@media (min-width:861px){.calc-chips.cb{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:860px){.calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:640px){.calc-tiles{grid-template-columns:1fr}}
 @media (max-width:520px){.calc-mode.m3 button{font-size:var(--fs-s)}}
@@ -2923,7 +2940,7 @@ body.work .panel{box-shadow:none}
         </div>
         <p class="hint dq-role" id="dqRole"></p>
         <div class="seg dq-tabs" role="group" data-i18n-aria="q_seg_aria">
-          <button type="button" data-q="build" data-i18n="build">Стройка</button>
+          <button type="button" data-q="build" data-i18n="build">zdaniya</button>
           <button type="button" data-q="sci" data-i18n="sci">Исследование</button>
           <button type="button" data-q="arch" data-i18n="arch">Архив</button>
         </div>
@@ -3153,7 +3170,7 @@ body.work .panel{box-shadow:none}
           <div class="dh-cards scroll" data-dhrow>
           <div class="panel feat"><div class="ic t-brick"><svg><use href="#i-sci"/></svg></div><h3 data-i18n="pct_h">Бафы в союзе сейчас</h3><p data-i18n="dh_pct_p">Сколько процентов дают бафы в союзе сейчас, отдельно для стройки и исследования. От этого сайт считает, сколько бафов положено каждому в очереди.</p>
             <div class="dh-ex"><span class="eyebrow" data-i18n="dh_ex">Пример</span>
-              <div class="dh-pct"><span data-i18n="build">Стройка</span><b>15%</b><span data-i18n="sci">Исследование</span><b>10%</b></div></div></div>
+              <div class="dh-pct"><span data-i18n="build">zdaniya</span><b>15%</b><span data-i18n="sci">Исследование</span><b>10%</b></div></div></div>
           <div class="panel feat"><div class="ic t-teal"><svg><use href="#i-q"/></svg></div><h3 data-i18n="dh_rules_h">Правила очереди</h3><p data-i18n="dh_rules_p">Чтобы бафы доставались всем по очереди, а не одному.</p></div>
           <div class="panel feat"><div class="ic t-warn"><svg><use href="#i-vs"/></svg></div><h3 data-i18n="vsmin_h">Норма союза в битве (VS)</h3><p data-i18n="dh_vsmin_p">Сколько очков в день вы ждёте от каждого в битве союзов. Кто набрал меньше, подсветится в таблице VS и попадёт в сводку на вкладке «Активность».</p></div>
           <div class="panel feat"><div class="ic t-grass"><svg><use href="#i-hq"/></svg></div><h3 data-i18n="ally_box_h">Союз</h3><p data-i18n="dh_ally_p">Данные самого союза.</p></div>
@@ -3203,7 +3220,7 @@ body.work .panel{box-shadow:none}
       <div><h2 class="vt" data-i18n="q_h">Очередь</h2></div>
     </div>
     <div class="seg q-seg" role="group" data-i18n-aria="q_seg_aria">
-      <button data-q="build" aria-pressed="true" data-i18n="build">Стройка</button>
+      <button data-q="build" aria-pressed="true" data-i18n="build">zdaniya</button>
       <button data-q="sci" aria-pressed="false" data-i18n="sci">Исследование</button>
       <button data-q="arch" aria-pressed="false" data-i18n="arch">Архив</button>
     </div>
@@ -3222,7 +3239,7 @@ body.work .panel{box-shadow:none}
         <fieldset class="f">
           <legend data-i18n="join_what">Что ускоряем</legend>
           <div class="pick">
-            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">Стройка</span></label>
+            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">zdaniya</span></label>
             <input type="radio" name="jType" id="tS" value="sci"><label class="s" for="tS"><svg><use href="#i-sci"/></svg><span data-i18n="sci">Исследование</span></label>
           </div>
         </fieldset>
@@ -3312,12 +3329,11 @@ body.work .panel{box-shadow:none}
 <header><span>Исследования</span><h1>Исследования в Tiles Survive: что изучать первым</h1><div><span>6 мин чтения</span><span>27.11.2026</span></div></header>
 <aside><h2>Главное за 30 секунд</h2><ul><li>Первыми качайте Экономику и Развитие, потом Героев и Отряды.</li><li>Медали за состязание тратьте сначала на Дуэль союза, потом на Отряды спец. назначения. Качайте их по средам.</li><li>Последнее исследование в Отрядах спец. назначения открывает 10 уровень войск.</li><li>На Экспресс Судного дня медали не тратьте: прироста почти нет.</li><li>Как можно раньше откройте «Случайный ящик» в Завоевании зараженных.</li></ul></aside>
 <div><article>
-<section id="laba"><h2>Лаборатория: где идут исследования</h2><p>Исследования идут в <b>Лаборатории</b>, а её уровень упирается в Электростанцию. Поэтому Электростанция должна строиться постоянно.</p><p>Лабораторий может быть две:</p><div><div><span>бесплатно</span><b> Первая Лаборатория</b><span>Есть у всех со старта, ведёт одно исследование за раз.</span></div><div><span>за донат</span><b> Вторая Лаборатория</b><span>Позволяет вести два исследования одновременно, даже в одной ветке.</span></div></div><p>Исследования стоят всех пяти ресурсов, пропорции зависят от темы:</p><div><div><img src="/art/web/guides/res-food.png?v=d00a927f" alt="" width="40" height="40" loading="lazy">Еда</div><div><img src="/art/web/guides/res-wood.png?v=6454bfc9" alt="" width="40" height="40" loading="lazy">Дерево</div><div><img src="/art/web/guides/res-metal.png?v=d79afc5f" alt="" width="40" height="40" loading="lazy">Металл</div><div><img src="/art/web/guides/res-fuel.png?v=152a48b2" alt="" width="40" height="40" loading="lazy">Топливо</div><div><img src="/art/web/guides/res-coal.png?v=f81a53ae" alt="" width="40" height="40" loading="lazy">Уголь</div></div><div><span></span><div><b>Исследования не зависят от сезона</b>Ветки одинаковы с первого дня, советы ниже годятся для любого сезона.</div></div></section>
-<section id="vetki"><h2>Ветки исследований</h2><p>Всего девять веток. Трём, кроме ресурсов, нужны <b>медали за состязание</b>:</p><div><span> — нужны ещё медали за состязание</span></div><div><div><span></span><b>Развитие</b><span>Скорость стройки, исследований и обучения, лимит обучения и госпиталя и др.</span></div><div><span></span><b>Экономика</b><span>Быстрее сбор, больше базового производства ресурсов и др.</span></div><div><span></span><b>Герои</b><span>Характеристики героев по типам: например, здоровье снайперов или меньше урона стрелкам, и др.</span></div><div><span></span><b>Отряды</b><span>Обученные войска становятся сильнее, и др. Выносливость здесь важна в основном на старте. Закрыть ветку на 100% можно в последнюю очередь.</span></div><div><span></span><b>Пост разведки</b><span>Больше заданий радара за одно обновление и др.</span></div><div><span></span><span></span><b>Дуэль союза</b><span>Ветка события «Дуэль союзов». Качайте одной из первых.</span></div><div><span></span><span></span><b>Отряды спец. назначения</b><span>Большой буст. В конце ветки — 10 уровень войск.</span></div><div><span></span><b>Завоевание зараженных</b><span>В конце — навык «Случайный ящик»: с него падают медали.</span></div><div><span></span><span></span><b>Экспресс Судного дня</b><span>Медали уходят, а прироста почти нет. Не качайте.</span></div></div><p>Закрытые на 100% Отряды спец. назначения открывают ещё четыре ветки, по одной на фракцию героев. Им тоже нужны медали:</p><div><span><i></i>Сила силачей</span><span><i></i>Сила разбойников</span><span><i></i>Сила воздухоплавателей</span><span><i></i>Сила океана</span></div><h3>Когда открывается ветка</h3><p>Первые пять веток доступны сразу. Остальные открываются по условиям:</p><div><table><thead><tr><th>Ветка</th><th>Что нужно</th></tr></thead><tbody><tr><td>Дуэль союза</td><td>Лаборатория 10 уровня</td></tr><tr><td>Отряды спец. назначения</td><td>66% ветки «Дуэль союза» и Лаборатория 15 уровня</td></tr><tr><td>Завоевание зараженных</td><td>57% ветки «Герои»</td></tr><tr><td>Экспресс Судного дня</td><td>70% ветки «Дуэль союза» и Лаборатория 17 уровня</td></tr><tr><td>Ветки фракций</td><td>100% ветки «Отряды спец. назначения»</td></tr></tbody></table></div></section>
-<section id="poryadok"><h2>Что изучать первым</h2><p>У веток с медалями свой порядок: кроме ресурсов, они требуют медалей за состязание, которых вечно мало.</p><div><b> Обычные ветки</b><small>Идут каждый день, в Лаборатории.</small><ol><li><span>1</span><span></span><div><b>Экономика и Развитие</b><span>Экономику — первой: она даёт ресурсы. Развитие рядом — ради скорости стройки. Внутри порядок такой: скорость стройки, скорость исследований, марш и грузоподъёмность, добыча последней.</span></div></li><li><span>2</span><span></span><div><b>Герои и Отряды</b><span>Боевая мощь. Беритесь, когда Экономика готова примерно на 60–75%.</span></div></li><li><span>3</span><span></span><div><b>Пост разведки</b><span>Больше наград с радара.</span></div></li></ol></div><div><b> Ветки с медалями</b><small>Только по средам: тогда Дуэль союзов платит за ускорения исследований и расход медалей.</small><ol><li><span>1</span><span></span><div><b>Дуэль союза</b><span>Одной из первых, как только хватит медалей. Сначала всё, кроме очков за обучение войск: их докачаете позже, пока долго идут Отряды спец. назначения и копятся медали.</span></div></li><li><span>2</span><span></span><div><b>Отряды спец. назначения</b><span>Ради 10 уровня войск в конце ветки.</span></div></li><li><span>3</span><span></span><div><b>Сила своей фракции</b><span>Выберите фракцию и качайте её ветку.</span></div></li><li><span>✕</span><span></span><div><b>Экспресс Судного дня</b><span>Медали и время сюда не тратьте.</span></div></li></ol></div><h3>Зачем спешить с Отрядами спец. назначения</h3><p>Казармы обучают войска максимум до 9 уровня. Финал ветки Отрядов спец. назначения открывает 10-й — заметный рост силы. Ускорений тут обычно хватает, медалей — нет, так что тратьте их по плану.</p><div><div><span>9</span>Потолок войск без исследования</div><span>➜</span><div><span>10</span>После последнего исследования ветки</div></div><div><span></span><div><b>Сразу к 10 уровню не перепрыгнуть</b>Навык 10 уровня замыкает Отряды спец. назначения, и к нему ведут все предыдущие.</div></div><div><span></span><div><b>«Случайный ящик» — пораньше</b>Финальный навык Завоевания зараженных откройте пораньше: он ежедневно приносит медали. Подробности — в следующем разделе.</div></div></section>
-<section id="navyki"><h2>Какие навыки брать внутри веток</h2><p>Ветку не обязательно закрывать подряд. В каждой есть навыки, которые окупаются первыми, и те, что могут подождать.</p><div><table><thead><tr><th>Ветка</th><th>На что смотреть</th></tr></thead><tbody><tr><td>Развитие</td><td>Сначала скорость стройки и исследований. Навыки госпиталя и казарм подождут, пока казармы не дорастут до 22–26 уровня. «Исследования союза» и «Стройка союза» увеличивают время, которое снимает помощь союзников. «Эффективное лечение» и «Эффективное обучение» уменьшают расход ресурсов: это заметно с войск 9 уровня.</td></tr><tr><td>Экономика</td><td>Навыки на сбор не откладывайте: чем больше и быстрее отряды собирают, тем лучше. Производство важнее всего в сезонах.</td></tr><tr><td>Герои</td><td>Лишних навыков нет, со временем нужны все. 57% ветки открывают Завоевание зараженных.</td></tr><tr><td>Отряды</td><td>«Силовая тренировка» увеличивает только груз, который несёт отряд. Её можно пропустить.</td></tr><tr><td>Пост разведки</td><td>«Улучшение сигнала» (их два) и «Увеличение хранилища» дают больше разведмиссий, а это очки Дуэли союзов. Позже возьмите «Улучшение фильтра» и «Перехват разведданных»: синие задания выпадают реже, золотые чаще. «Быстрое выполнение» закрывает все задания радара одной кнопкой.</td></tr><tr><td>Дуэль союза</td><td>Последний навык ветки, «Первоклассные награды», открывает сундуки 7–9. Идите к нему как можно раньше. «Мастер состязаний» качайте сразу до 20/20. Потом добейте первую строку ветки (радар, ускорения, призыв) до 10/10.</td></tr><tr><td>Завоевание зараженных</td><td>Кроме «Случайного ящика» здесь есть навыки на предметы для ускорения. С обычных заражённых падают ящики с ускорениями на 1 минуту, с нечестивых — на 5 минут, по одному ящику за каждый уровень навыка. Навык для нечестивых поднимите хотя бы на 1–2 уровня в первые недели.</td></tr></tbody></table></div></section>
-<section id="medali"><h2>Медали за состязание</h2><p>Медали нужны трём веткам и веткам фракций. Ресурсы добываются, медали — редкость, поэтому расход планируйте. Источника два:</p><div><div><span></span><b>Сундуки Дуэли союзов</b><span>Открывайте их в событии ежедневно.</span></div><div><span></span><b>Навык «Случайный ящик»</b><span>Финал Завоевания зараженных. Обычные заражённые роняют ящики, до 100 в день, иногда с медалями.</span></div></div><p>Откройте «Случайный ящик» и ежедневно побеждайте 100 обычных заражённых. Выпадение случайно: бывает ноль, бывает 150–250, иногда около 350 за день.</p><div><span></span><div><b>Рейды на альф</b>Ящики с ускорениями за альфу получает запустивший рейд. Есть выносливость — запускайте свои. Кончилась — присоединяйтесь к чужим: участники получают небольшие сундуки, тоже с ускорениями. Одновременных рейдов у союза может быть сколько угодно.</div></div></section>
-<section id="uskoreniya"><h2>Ускорения и бафы: когда ускорять</h2><div><div>день<b>СР</b></div><div><b>Среда — день исследований в Дуэли союзов</b><span>Ускорения исследований тратьте в среду: они приносят ещё и очки Дуэли. Тогда же качайте ветки с медалями — их расход тоже засчитывается.</span></div></div><div><div><span></span><b>Долгие исследования</b><span>Последние уровни веток идут по 50–125 дней. Не ускоряйте сразу: дождитесь бафов союза и среды.</span></div><div><span></span><b>Короткие исследования</b><span>Ускоряйте когда угодно, главное — запускать нужные ветки.</span></div><div><span></span><b>Перед запуском</b><span>Спросите себя, зачем вам это сейчас.</span></div></div><div><span></span><div><b>Лаборатория не должна простаивать</b>Закончилось исследование — сразу запускайте следующее. Для долгих просите помощь союза.</div></div><h3>Бафы союза на исследование</h3><p>В начале сезона в штате появляется сезонное здание, у каждого сезона своё. Союз качает его и открывает бафы по лесенке:</p><ol><li><b>5%</b>стройка</li><li><b>10%</b>стройка</li><li><b>5%</b>исследование</li><li><b>10%</b>исследование</li><li><b>15%</b>стройка</li><li><b>15%</b>исследование</li><small>Без доната до 15% — примерно полторы недели.</small></ol><a href="/ochered/"><span></span><div><b>Очередь на бафы в «Штабе союза»</b><span>Встаньте в очередь, впишите дни с таймера исследования — сайт посчитает норму бафов и напомнит о вашей очереди.</span></div></a></section>
+<section id="laba"><h2>Лаборатория: где идут исследования</h2><p>Исследования идут в <b>Лаборатории</b>, а её уровень упирается в Электростанцию. Поэтому Электростанция должна строиться постоянно.</p><p>Лабораторий может быть две:</p><div><div><span>бесплатно</span><b>🔬 Первая Лаборатория</b><span>Есть у всех со старта, ведёт одно исследование за раз.</span></div><div><span>за донат</span><b>🔬 Вторая Лаборатория</b><span>Позволяет вести два исследования одновременно, даже в одной ветке.</span></div></div><p>Исследования стоят всех пяти ресурсов, пропорции зависят от темы:</p><div><div><img src="/art/web/guides/res-food.png?v=d00a927f" alt="" width="40" height="40" loading="lazy">Еда</div><div><img src="/art/web/guides/res-wood.png?v=6454bfc9" alt="" width="40" height="40" loading="lazy">Дерево</div><div><img src="/art/web/guides/res-metal.png?v=d79afc5f" alt="" width="40" height="40" loading="lazy">Металл</div><div><img src="/art/web/guides/res-fuel.png?v=152a48b2" alt="" width="40" height="40" loading="lazy">Топливо</div><div><img src="/art/web/guides/res-coal.png?v=f81a53ae" alt="" width="40" height="40" loading="lazy">Уголь</div></div><div><span></span><div><b>Исследования не зависят от сезона</b>Ветки одинаковы с первого дня, советы ниже годятся для любого сезона.</div></div></section>
+<section id="vetki"><h2>Ветки исследований</h2><p>Всего девять веток. Трём, кроме ресурсов, нужны <b>медали за состязание</b>:</p><div><span>🏅 — нужны ещё медали за состязание</span></div><div><div><span>🏠</span><b>Развитие</b><span>Скорость стройки, исследований и обучения, лимит обучения и госпиталя и др.</span></div><div><span>🍅</span><b>Экономика</b><span>Быстрее сбор, больше базового производства ресурсов и др.</span></div><div><span>🧔</span><b>Герои</b><span>Характеристики героев по типам: например, здоровье снайперов или меньше урона стрелкам, и др.</span></div><div><span>🪖</span><b>Отряды</b><span>Обученные войска становятся сильнее, и др. Выносливость здесь важна в основном на старте. Закрыть ветку на 100% можно в последнюю очередь.</span></div><div><span>📡</span><b>Пост разведки</b><span>Больше заданий радара за одно обновление и др.</span></div><div><span>🏅</span><span>⚡</span><b>Дуэль союза</b><span>Ветка события «Дуэль союзов». Качайте одной из первых.</span></div><div><span>🏅</span><span>🎖️</span><b>Отряды спец. назначения</b><span>Большой буст. В конце ветки — 10 уровень войск.</span></div><div><span>🧟</span><b>Завоевание зараженных</b><span>В конце — навык «Случайный ящик»: с него падают медали.</span></div><div><span>🏅</span><span>🚚</span><b>Экспресс Судного дня</b><span>Медали уходят, а прироста почти нет. Не качайте.</span></div></div><p>Закрытые на 100% Отряды спец. назначения открывают ещё четыре ветки, по одной на фракцию героев. Им тоже нужны медали:</p><div><span><i>💪</i>Сила силачей</span><span><i>🗡️</i>Сила разбойников</span><span><i>🎈</i>Сила воздухоплавателей</span><span><i>🌊</i>Сила океана</span></div></section>
+<section id="poryadok"><h2>Что изучать первым</h2><p>У веток с медалями свой порядок: кроме ресурсов, они требуют медалей за состязание, которых вечно мало.</p><div><b>🍅 Обычные ветки</b><small>Идут каждый день, в Лаборатории.</small><ol><li><span>1</span><span>🍅</span><div><b>Экономика и Развитие</b><span>Экономику — первой: она даёт ресурсы. Развитие рядом — ради скорости стройки. Внутри порядок такой: скорость стройки, скорость исследований, марш и грузоподъёмность, добыча последней.</span></div></li><li><span>2</span><span>🪖</span><div><b>Герои и Отряды</b><span>Боевая мощь. Беритесь, когда Экономика готова примерно на 60–75%.</span></div></li><li><span>3</span><span>📡</span><div><b>Пост разведки</b><span>Больше наград с радара.</span></div></li></ol></div><div><b>🏅 Ветки с медалями</b><small>Только по средам: тогда Дуэль союзов платит за ускорения исследований и расход медалей.</small><ol><li><span>1</span><span>⚡</span><div><b>Дуэль союза</b><span>Одной из первых, как только хватит медалей. Сначала всё, кроме очков за обучение войск: их докачаете позже, пока долго идут Отряды спец. назначения и копятся медали.</span></div></li><li><span>2</span><span>🎖️</span><div><b>Отряды спец. назначения</b><span>Ради 10 уровня войск в конце ветки.</span></div></li><li><span>3</span><span>💪</span><div><b>Сила своей фракции</b><span>Выберите фракцию и качайте её ветку.</span></div></li><li><span>✕</span><span>🚚</span><div><b>Экспресс Судного дня</b><span>Медали и время сюда не тратьте.</span></div></li></ol></div><h3>Зачем спешить с Отрядами спец. назначения</h3><p>Казармы обучают войска максимум до 9 уровня. Финал ветки Отрядов спец. назначения открывает 10-й — заметный рост силы. Ускорений тут обычно хватает, медалей — нет, так что тратьте их по плану.</p><div><div><span>9</span>Потолок войск без исследования</div><span>➜</span><div><span>10</span>После последнего исследования ветки</div></div><div><span></span><div><b>Сразу к 10 уровню не перепрыгнуть</b>Навык 10 уровня замыкает Отряды спец. назначения, и к нему ведут все предыдущие.</div></div><div><span></span><div><b>«Случайный ящик» — пораньше</b>Финальный навык Завоевания зараженных откройте пораньше: он ежедневно приносит медали. Подробности — в следующем разделе.</div></div></section>
+<section id="medali"><h2>Медали за состязание</h2><p>Медали нужны трём веткам и веткам фракций. Ресурсы добываются, медали — редкость, поэтому расход планируйте. Источника два:</p><div><div><span>🎁</span><b>Сундуки Дуэли союзов</b><span>Открывайте их в событии ежедневно.</span></div><div><span>🧟</span><b>Навык «Случайный ящик»</b><span>Финал Завоевания зараженных. Обычные заражённые роняют ящики, до 100 в день, иногда с медалями.</span></div></div><p>Откройте «Случайный ящик» и ежедневно побеждайте 100 обычных заражённых. Выпадение случайно: бывает ноль, бывает 150–250, иногда около 350 за день.</p><div><span></span><div><b>Рейды на альф</b>Ящики с ускорениями за альфу получает запустивший рейд. Есть выносливость — запускайте свои. Кончилась — присоединяйтесь к чужим: участники получают небольшие сундуки, тоже с ускорениями. Одновременных рейдов у союза может быть сколько угодно.</div></div></section>
+<section id="uskoreniya"><h2>Ускорения и бафы: когда ускорять</h2><div><div>день<b>СР</b></div><div><b>Среда — день исследований в Дуэли союзов</b><span>Ускорения исследований тратьте в среду: они приносят ещё и очки Дуэли. Тогда же качайте ветки с медалями — их расход тоже засчитывается.</span></div></div><div><div><span>⏳</span><b>Долгие исследования</b><span>Последние уровни веток идут по 50–125 дней. Не ускоряйте сразу: дождитесь бафов союза и среды.</span></div><div><span>⚡</span><b>Короткие исследования</b><span>Ускоряйте когда угодно, главное — запускать нужные ветки.</span></div><div><span>🎯</span><b>Перед запуском</b><span>Спросите себя, зачем вам это сейчас.</span></div></div><div><span></span><div><b>Лаборатория не должна простаивать</b>Закончилось исследование — сразу запускайте следующее. Для долгих просите помощь союза.</div></div><h3>Бафы союза на исследование</h3><p>В начале сезона в штате появляется сезонное здание, у каждого сезона своё. Союз качает его и открывает бафы по лесенке:</p><ol><li><b>5%</b>стройка</li><li><b>10%</b>стройка</li><li><b>5%</b>исследование</li><li><b>10%</b>исследование</li><li><b>15%</b>стройка</li><li><b>15%</b>исследование</li><small>Без доната до 15% — примерно полторы недели.</small></ol><a href="/ochered/"><span>🛰️</span><div><b>Очередь на бафы в «Штабе союза»</b><span>Встаньте в очередь, впишите дни с таймера исследования — сайт посчитает норму бафов и напомнит о вашей очереди.</span></div></a></section>
 <section id="oshibki"><h2>Частые ошибки</h2><ul><li>Качать Героев и Отряды раньше Экономики</li><li>Ускорять долгие исследования без бафов и не в среду</li><li>Качать ветки с медалями не в среду</li><li>Тратить медали на Экспресс Судного дня</li><li>Качать Отряды спец. назначения раньше Дуэли союза</li><li>Откладывать «Случайный ящик» в Завоевании зараженных</li><li>Пропускать сундуки Дуэли союзов</li><li>Вкладываться в мелкие улучшения вроде «+1 к лимиту»: эффект почти нулевой</li><li>Оставлять Лабораторию без исследования</li></ul><div><span></span><div><b>Совет</b>Улучшения с фиксированным уроном полезны лишь на старте, потом почти незаметны.</div></div></section>
 <section id="naposledok"><h2>Напоследок</h2><div><p>Сначала ресурсы, потом сила. Экономика и Развитие кормят остальное, а медали за состязание выгоднее всего вкладывать в Дуэль союза и Отряды спец. назначения.</p><p>Копите ускорения к среде, ждите бафов союза и ежедневно забирайте ящики с заражённых.</p></div></section>
 </article><aside><b>Содержание</b><div></div></aside></div>
@@ -3327,9 +3343,12 @@ body.work .panel{box-shadow:none}
 </div></div></div></section>
   <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" id="calcBack"></button>
+    <div class="calc-top">
     <div class="calc-head">
       <h2 class="vt" data-i18n="calc_h">Калькуляторы Tiles Survive</h2>
       <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Выберите, что посчитать. Всё считается в браузере, без регистрации.</p>
+    </div>
+    <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
     <div class="calc-hub" id="calcHub"></div>
     <div class="calc-mode m3" role="tablist" id="calcMode" hidden>
@@ -3340,7 +3359,7 @@ body.work .panel{box-shadow:none}
     <div id="calcPStars" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_now_h">Сейчас у героя</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_now_h">Сейчас у героя</h3></div>
           <div class="calc-stars" id="calcStars"></div>
           <div class="calc-now">
             <button class="calc-step" id="calcMinus" data-i18n-aria="calc_minus">−</button>
@@ -3350,11 +3369,11 @@ body.work .panel{box-shadow:none}
           <p class="hint m0" data-i18n="calc_now_hint">Нажмите на кусочек, до которого прокачан герой. Цена одинакова для SSR, SR и R.</p>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_goal_h">Цель</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_goal_h">Цель</h3></div>
           <div class="calc-chips" id="calcGoalStars"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_have_h">Есть в наличии</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-ok"/></svg></span><h3 data-i18n="calc_have_h">Есть в наличии</h3></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcHero" data-i18n="calc_have_hero">Фрагменты героя</label><input class="calc-in" id="calcHero" type="number" inputmode="numeric" min="0" placeholder="0"></div>
             <div class="calc-f"><label for="calcUni" data-i18n="calc_have_uni">Универсальные</label><input class="calc-in" id="calcUni" type="number" inputmode="numeric" min="0" placeholder="0"></div>
@@ -3362,8 +3381,8 @@ body.work .panel{box-shadow:none}
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcSLabel"></div></div>
           <div class="calc-big" id="calcSNeed"></div>
           <div class="calc-prog" id="calcSBarW"><i id="calcSBar"></i></div>
           <div class="calc-miss" id="calcSMiss"></div>
@@ -3375,11 +3394,11 @@ body.work .panel{box-shadow:none}
     <div id="calcPBooks" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_h">Уровни навыков сейчас</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><h3 data-i18n="calc_sk_h">Уровни навыков сейчас</h3></div>
           <div class="calc-skills" id="calcSkills"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_goal">Поднять все до уровня</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_sk_goal">Поднять все до уровня</h3></div>
           <div class="calc-stepper goal">
             <button class="calc-step" id="calcGMinus" data-i18n-aria="calc_lower">−</button>
             <input class="calc-in" id="calcGoalBook" type="number" inputmode="numeric" min="2" max="40" data-i18n-aria="calc_goal_lvl">
@@ -3392,8 +3411,8 @@ body.work .panel{box-shadow:none}
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcBLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><div class="calc-sub" id="calcBLabel"></div></div>
           <div class="calc-big" id="calcBNeed"></div>
           <div class="calc-prog" id="calcBBarW"><i id="calcBBar"></i></div>
           <div class="calc-miss" id="calcBMiss"></div>
@@ -3404,12 +3423,12 @@ body.work .panel{box-shadow:none}
     <div id="calcPGear" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_g_count_h">Сколько вещей считаем</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="calc_g_count_h">Сколько вещей считаем</h3></div>
           <div class="calc-chips c3" id="calcGCount"></div>
           <p class="hint m0" id="calcGSame" data-i18n="calc_g_same" hidden>Считаем, что все вещи сейчас на одном уровне и с одинаковыми звёздами.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_g_lvl">Уровень</h3><span class="eyebrow" data-i18n="calc_g_lvl_max">до 80</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Уровень</h3></div><span class="eyebrow" data-i18n="calc_g_lvl_max">до 80</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGLvNow" data-i18n="calc_g_now">Сейчас</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGLvNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGLvNow" type="number" inputmode="numeric" min="1" max="80"><button class="calc-step" data-cgst="calcGLvNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3426,7 +3445,7 @@ body.work .panel{box-shadow:none}
           <p class="hint m0" data-i18n="calc_g_scr_hint">Синий обломок даёт 100 опыта, фиолетовый 400, оранжевый 2 000.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_tab_stars">Звёзды</h3><span class="eyebrow" data-i18n="calc_g_st_max">до 10</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_tab_stars">Звёзды</h3></div><span class="eyebrow" data-i18n="calc_g_st_max">до 10</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGStNow" data-i18n="calc_g_now">Сейчас</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStNow" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3439,16 +3458,16 @@ body.work .panel{box-shadow:none}
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGXLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><div class="calc-sub" id="calcGXLabel"></div></div>
           <div class="calc-big" id="calcGXNeed"></div>
           <div class="calc-eq" id="calcGXEq"></div>
           <div class="calc-prog" id="calcGXBarW"><i id="calcGXBar"></i></div>
           <div class="calc-miss" id="calcGXMiss"></div>
           <details><summary data-i18n="calc_how">Как посчитано</summary><div class="calc-lines" id="calcGXLines"></div></details>
         </div>
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcGSLabel"></div></div>
           <div class="calc-big" id="calcGSNeed"></div>
           <div class="calc-prog" id="calcGSBarW"><i id="calcGSBar"></i></div>
           <div class="calc-miss" id="calcGSMiss"></div>
@@ -3457,11 +3476,54 @@ body.work .panel{box-shadow:none}
         <button class="btn ghost calc-wide" id="calcGReset" data-i18n="calc_reset">Сбросить</button>
       </div>
     </div>
+    <div id="calcPBuild" class="calc-grid" hidden>
+      <div class="calc-l">
+        <div class="panel calc-p">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-build"/></svg></span><h3 data-i18n="calc_u_bld_h">Здание</h3></div>
+          <div class="calc-chips cb" id="calcUList"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Уровень</h3></div><span class="eyebrow" data-i18n="calc_u_lvl_max">с ядерными уровнями</span></div>
+          <div class="calc-2">
+            <div class="calc-f"><label for="calcUNow" data-i18n="calc_g_now">Сейчас</label><select class="inp" id="calcUNow"></select></div>
+            <div class="calc-f"><label for="calcUGoal" data-i18n="calc_goal_h">Цель</label><select class="inp" id="calcUGoal"></select></div>
+          </div>
+          <div class="calc-chips c3" id="calcUQuick"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-f"><label for="calcUSpeed" data-i18n="calc_u_speed">Ваш бонус к скорости строительства, %</label><input class="calc-in" id="calcUSpeed" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+          <p class="hint m0" data-i18n="calc_u_speed_hint">В игре нажмите на свою боевую мощь вверху экрана → «Развитие» → «Скорость строительства». Если ветка «Развитие» в лаборатории изучена полностью, это 40%, сезонные здания добавляют ещё.</p>
+        </div>
+      </div>
+      <div class="calc-r">
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-clock"/></svg></span><div class="calc-sub" data-i18n="calc_u_time">Время стройки</div></div>
+          <div class="calc-big" id="calcUTime"></div>
+          <div class="calc-eq" id="calcUTimeSub"></div>
+          <p class="hint m0" id="calcUApprox" data-i18n="calc_u_time_approx" hidden>Время уровней до 30 примерное: в нашей таблице оно записано с бонусом скорости около 40%, ваш бонус к нему не применяем. Время ядерных уровней точное.</p>
+          <details><summary data-i18n="calc_u_steps">По шагам</summary><div class="calc-lines" id="calcUSteps"></div></details>
+        </div>
+        <div class="calc-res" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-chart"/></svg></span><div class="calc-sub" data-i18n="calc_u_res">Ресурсы</div></div>
+          <div class="calc-lines calc-sum" id="calcURes"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-warn" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="calc-sub" data-i18n="calc_u_req">Что ещё должно быть построено</div></div>
+          <div class="calc-lines calc-sum" id="calcUReq"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-trophy"/></svg></span><div class="calc-sub" data-i18n="calc_u_pts_h">Сколько это даст очков</div></div>
+          <div class="calc-lines calc-sum" id="calcUPts"></div>
+        </div>
+        <button class="btn ghost calc-wide" id="calcUReset" data-i18n="calc_reset">Сбросить</button>
+      </div>
+    </div>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Ведёте союз? Очередь бафов, рейды и битву союзов можно держать в одном месте.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Подключить свой союз</button>
     </div>
     <p class="hint m0" id="calcGNote" data-i18n="calc_g_note" hidden>Сверхсплав (уровни 81–200) пока не считаем.</p>
+    <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>Цена в игре может отличаться на несколько процентов из-за ваших бонусов. Производство, дома и стелы пока не считаем.</p>
     <p class="hint m0" data-i18n="calc_note">Данные версии игры 2.6.200. Перед большими тратами сверяйте цену в игре.</p>
   </div></section></template>
 
@@ -3700,7 +3762,7 @@ body.work .panel{box-shadow:none}
         <div class="panel pad stack">
           <h3 data-i18n="pct_h">Бафы в союзе сейчас</h3>
           <p class="hint fs-s" data-i18n="pct_p">От этого считается норма. Стройка и исследование качаются отдельно, поэтому процент у каждого свой. В начале сезона бафы слабее, и людям нужно больше штук.</p>
-          <div class="pct-row"><span class="pct-k b" data-i18n="build">Стройка</span>
+          <div class="pct-row"><span class="pct-k b" data-i18n="build">zdaniya</span>
             <div class="pick" style="grid-template-columns:repeat(3,1fr)">
               <input type="radio" name="pct_build" id="p_build_5" value="5"><label class="g" for="p_build_5">5%</label>
               <input type="radio" name="pct_build" id="p_build_10" value="10"><label class="g" for="p_build_10">10%</label>
@@ -3740,6 +3802,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=56884e9181"></script>
+<script src="/app.js?v=a85290e1e1"></script>
 </body>
 </html>

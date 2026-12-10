@@ -728,6 +728,23 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-eq{font:600 var(--fs-s)/1.4 var(--body);color:var(--muted)}
 .calc-eq b{font-family:var(--mono);color:var(--fg)}
 .calc-lines .u{color:var(--muted);font-weight:500}
+.calc-chips.cb{grid-template-columns:repeat(2,minmax(0,1fr))}
+.calc-chips.cb button{font-family:var(--body);min-height:44px;line-height:1.2;padding:4px 8px}
+.calc-lines.calc-sum{margin-top:0;font-size:var(--fs-m);gap:8px;color:var(--fg)}
+.calc-lines.calc-sum b{white-space:nowrap}
+.calc-f select.inp{width:100%;min-height:46px}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.calc-art{flex:none;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 12px var(--shadow))}
+.calc-hd{display:flex;align-items:center;gap:8px;min-width:0}
+.calc-hd h3{font:400 var(--fs-l)/1.2 var(--display);margin:0}
+.calc-hi{flex:none;width:32px;height:32px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--panel-2);font-size:var(--fs-m)}
+.calc-res .calc-hi{background:var(--panel-3)}
+.calc-hi .ico{margin:0;vertical-align:0}
+.calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
+.calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-lines.calc-sum div{align-items:center}
+@media (max-width:640px){.calc-art{width:72px;height:72px}}
+@media (min-width:861px){.calc-chips.cb{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:860px){.calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:640px){.calc-tiles{grid-template-columns:1fr}}
 @media (max-width:520px){.calc-mode.m3 button{font-size:var(--fs-s)}}
@@ -2923,7 +2940,7 @@ body.work .panel{box-shadow:none}
         </div>
         <p class="hint dq-role" id="dqRole"></p>
         <div class="seg dq-tabs" role="group" data-i18n-aria="q_seg_aria">
-          <button type="button" data-q="build" data-i18n="build">Стройка</button>
+          <button type="button" data-q="build" data-i18n="build">zdaniya</button>
           <button type="button" data-q="sci" data-i18n="sci">Исследование</button>
           <button type="button" data-q="arch" data-i18n="arch">Архив</button>
         </div>
@@ -3153,7 +3170,7 @@ body.work .panel{box-shadow:none}
           <div class="dh-cards scroll" data-dhrow>
           <div class="panel feat"><div class="ic t-brick"><svg><use href="#i-sci"/></svg></div><h3 data-i18n="pct_h">Бафы в союзе сейчас</h3><p data-i18n="dh_pct_p">Сколько процентов дают бафы в союзе сейчас, отдельно для стройки и исследования. От этого сайт считает, сколько бафов положено каждому в очереди.</p>
             <div class="dh-ex"><span class="eyebrow" data-i18n="dh_ex">Пример</span>
-              <div class="dh-pct"><span data-i18n="build">Стройка</span><b>15%</b><span data-i18n="sci">Исследование</span><b>10%</b></div></div></div>
+              <div class="dh-pct"><span data-i18n="build">zdaniya</span><b>15%</b><span data-i18n="sci">Исследование</span><b>10%</b></div></div></div>
           <div class="panel feat"><div class="ic t-teal"><svg><use href="#i-q"/></svg></div><h3 data-i18n="dh_rules_h">Правила очереди</h3><p data-i18n="dh_rules_p">Чтобы бафы доставались всем по очереди, а не одному.</p></div>
           <div class="panel feat"><div class="ic t-warn"><svg><use href="#i-vs"/></svg></div><h3 data-i18n="vsmin_h">Норма союза в битве (VS)</h3><p data-i18n="dh_vsmin_p">Сколько очков в день вы ждёте от каждого в битве союзов. Кто набрал меньше, подсветится в таблице VS и попадёт в сводку на вкладке «Активность».</p></div>
           <div class="panel feat"><div class="ic t-grass"><svg><use href="#i-hq"/></svg></div><h3 data-i18n="ally_box_h">Союз</h3><p data-i18n="dh_ally_p">Данные самого союза.</p></div>
@@ -3203,7 +3220,7 @@ body.work .panel{box-shadow:none}
       <div><h2 class="vt" data-i18n="q_h">Очередь</h2></div>
     </div>
     <div class="seg q-seg" role="group" data-i18n-aria="q_seg_aria">
-      <button data-q="build" aria-pressed="true" data-i18n="build">Стройка</button>
+      <button data-q="build" aria-pressed="true" data-i18n="build">zdaniya</button>
       <button data-q="sci" aria-pressed="false" data-i18n="sci">Исследование</button>
       <button data-q="arch" aria-pressed="false" data-i18n="arch">Архив</button>
     </div>
@@ -3222,7 +3239,7 @@ body.work .panel{box-shadow:none}
         <fieldset class="f">
           <legend data-i18n="join_what">Что ускоряем</legend>
           <div class="pick">
-            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">Стройка</span></label>
+            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">zdaniya</span></label>
             <input type="radio" name="jType" id="tS" value="sci"><label class="s" for="tS"><svg><use href="#i-sci"/></svg><span data-i18n="sci">Исследование</span></label>
           </div>
         </fieldset>
@@ -3315,7 +3332,7 @@ body.work .panel{box-shadow:none}
 <section id="chto"><h2>Что такое перековка</h2><p>У предмета из сплава до трёх <b>особых характеристик</b>: первая открывается на 2 звёздах, вторая на 4, третья на 6. Какая выпадет, решает случай. <b>Перековка</b> перебрасывает их заново, не затрагивая звёзды, уровень и базу.</p>
 <p>Бронза и вещи попроще таких свойств лишены, значит, и кнопки нет. Как поднять звёзды — в <a href="/gaidy/snaryazhenie/">гайде по снаряжению</a>.</p>
 <figure><img src="/art/web/guides/pk-window.webp?v=1c628d0c" width="1340" height="1145" alt="Окно «Перековать снаряжение»: вкладки «Перековать» за 1 молот и «Продвинутая перековка» за 25 молотов с замками" loading="lazy"><figcaption>Базовая перековка (слева) и продвинутая с замками (справа)</figcaption></figure></section>
-<section id="kak"><h2>Как перековать</h2><ol><li><span>1</span><span></span><div><b>Герой → «Снаряжение» → предмет</b><span>Появится карточка вещи.</span></div></li><li><span>2</span><span></span><div><b>Кнопка «Перековать»</b><span>Появится окно «Перековать снаряжение». Сверху виден запас ленты и молотов.</span></div></li><li><span>3</span><span></span><div><b>Выберите вкладку</b><span>«Перековать» — обычный режим за 1 молот. «Продвинутая перековка» — за 25, с замками у каждой строки.</span></div></li><li><span>4</span><span></span><div><b>Сравните и решите</b><span>Игра покажет прежний и новый вариант. Устраивает — сохраните. Нет — оставьте прежний или крутите снова. Молот уходит при любом исходе.</span></div></li></ol>
+<section id="kak"><h2>Как перековать</h2><ol><li><span>1</span><span>🦸</span><div><b>Герой → «Снаряжение» → предмет</b><span>Появится карточка вещи.</span></div></li><li><span>2</span><span>🔨</span><div><b>Кнопка «Перековать»</b><span>Появится окно «Перековать снаряжение». Сверху виден запас ленты и молотов.</span></div></li><li><span>3</span><span>🔀</span><div><b>Выберите вкладку</b><span>«Перековать» — обычный режим за 1 молот. «Продвинутая перековка» — за 25, с замками у каждой строки.</span></div></li><li><span>4</span><span>⚖️</span><div><b>Сравните и решите</b><span>Игра покажет прежний и новый вариант. Устраивает — сохраните. Нет — оставьте прежний или крутите снова. Молот уходит при любом исходе.</span></div></li></ol>
 <p>Значок вопроса открывает «Подробнее о шансах»: вкладку «Вероятность» и список возможных свойств ячейки.</p></section>
 <section id="rezhimy"><h2>Базовая и продвинутая перековка</h2><div><table><thead><tr><th></th><th>Базовая</th><th>Продвинутая</th></tr></thead><tbody><tr><td>Когда доступна</td><td>сразу</td><td>после 200 перековок</td></tr><tr><td>Цена попытки</td><td>1 молот</td><td>25 молотов</td></tr><tr><td>Закрепить характеристику</td><td>нельзя</td><td>1 изолента за каждую закреплённую характеристику на каждую попытку</td></tr><tr><td>Обычные и изысканные</td><td>выпадают</td><td>не выпадают</td></tr><tr><td>Легендарные</td><td>5%</td><td>12%</td></tr></tbody></table></div>
 <div><span></span><div><b>Правила в игре</b>Процедура обновляет особые свойства экипировки. Режимов два, второй открывается после 200 попыток. Он повышает шанс на редкое, а лента позволяет зафиксировать выбранные строки; в первом режиме фиксации нет. Чем больше замков, тем дороже попытка. За каждое новое редкое оранжевое свойство рамка вещи становится наряднее, до трёх ступеней.</div></div>
@@ -3324,18 +3341,17 @@ body.work .panel{box-shadow:none}
 <div><table><thead><tr><th>Качество</th><th>Базовая</th><th>Продвинутая</th></tr></thead><tbody><tr><td>Обычное (серое)</td><td>45%</td><td>0%</td></tr><tr><td>Изысканное (синее)</td><td>30%</td><td>0%</td></tr><tr><td>Эпическое (фиолетовое)</td><td>20%</td><td>88%</td></tr><tr><td>Легендарное (оранжевое)</td><td>5%</td><td>12%</td></tr></tbody></table></div>
 <p>Это средние цифры. По словам игры, удача растёт с числом попыток: поначалу выпадает в основном серое, а с ростом счётчика его всё меньше. Подробные таблицы FunPlus публикует на своём сайте, ссылка есть в правилах.</p>
 <p>Главная добыча — <b>оранжевые свойства с пометкой «Редк.»</b>. Они дают самый большой прирост. Как их ловить и фиксировать — ниже.</p></section>
-<section id="izolenta"><h2>Изолента: как закреплять легендарный навык</h2><p><b>Изолента для перековки</b> работает только в продвинутом режиме. Один моток фиксирует одну строку на одну попытку. Ресурс ценный и редкий, тратьте с умом.</p><ol><li><span>1</span><span></span><div><b>Сначала 6★</b><span>Пока не открыты все три свойства, ленту не тратьте. Крутите обычный режим по 1 молоту.</span></div></li><li><span>2</span><span></span><div><b>Поймайте легендарный навык</b><span>Ищите оранжевое с пометкой «Редк.»: у шлема, брони и поножей набор разный.</span></div></li><li><span>3</span><span></span><div><b>Закрепите его изолентой</b><span>Дальше — продвинутый режим: 25 молотов и моток за попытку. Две свободные строки крутятся с шансом на оранжевое 12%.</span></div></li><li><span>4</span><span></span><div><b>Выпал второй легендарный — закрепите оба</b><span>Со следующей попытки уходит 2 мотка. Обычно вторая удача приходит не сразу, так что запас нужен заранее.</span></div></li></ol><div><span></span><div><b>Значок </b>Палец вверх у строки — подсказка игры: свойство подходит владельцу, лучше оставить.</div></div></section>
+<section id="izolenta"><h2>Изолента: как закреплять легендарный навык</h2><p><b>Изолента для перековки</b> работает только в продвинутом режиме. Один моток фиксирует одну строку на одну попытку. Ресурс ценный и редкий, тратьте с умом.</p><ol><li><span>1</span><span>⭐</span><div><b>Сначала 6★</b><span>Пока не открыты все три свойства, ленту не тратьте. Крутите обычный режим по 1 молоту.</span></div></li><li><span>2</span><span>🟠</span><div><b>Поймайте легендарный навык</b><span>Ищите оранжевое с пометкой «Редк.»: у шлема, брони и поножей набор разный.</span></div></li><li><span>3</span><span>🔒</span><div><b>Закрепите его изолентой</b><span>Дальше — продвинутый режим: 25 молотов и моток за попытку. Две свободные строки крутятся с шансом на оранжевое 12%.</span></div></li><li><span>4</span><span>🔒🔒</span><div><b>Выпал второй легендарный — закрепите оба</b><span>Со следующей попытки уходит 2 мотка. Обычно вторая удача приходит не сразу, так что запас нужен заранее.</span></div></li></ol><div><span></span><div><b>Значок 👍</b>Палец вверх у строки — подсказка игры: свойство подходит владельцу, лучше оставить.</div></div></section>
 <section id="pul"><h2>Пул характеристик: что может выпасть</h2><p>У каждой ячейки свой набор, значения случайны в пределах диапазона. Общая логика такая:</p>
-<div><div><span></span><b>Шлем — атака</b><span>Атака героев своей фракции, проценты атаки отряда. Только у шлема: легендарный <b>крит +20</b>.</span></div><div><span></span><b>Броня — оборона</b><span>Оборона героев фракции, проценты обороны. Только у брони: <b>−15% к перезарядке активного навыка</b>.</span></div><div><span></span><b>Поножи — здоровье</b><span>Здоровье героев фракции и отряда. Только у поножей: <b>+10% ко всем характеристикам союзных героев в бою</b>.</span></div></div>
+<div><div><span>⛑️</span><b>Шлем — атака</b><span>Атака героев своей фракции, проценты атаки отряда. Только у шлема: легендарный <b>крит +20</b>.</span></div><div><span>🦺</span><b>Броня — оборона</b><span>Оборона героев фракции, проценты обороны. Только у брони: <b>−15% к перезарядке активного навыка</b>.</span></div><div><span>👖</span><b>Поножи — здоровье</b><span>Здоровье героев фракции и отряда. Только у поножей: <b>+10% ко всем характеристикам союзных героев в бою</b>.</span></div></div>
 <p>Кроме того, у всех трёх ячеек есть <b>редкие</b> характеристики (с пометкой «Редк.»): бонус к урону автоатаки, снижение урона от автоатаки, бонус к урону от активного навыка, снижение урона от активного навыка, повышение эффекта лечения. Фиолетовые дают по 1–1,99%, оранжевые по 2–4%. Только оранжевыми бывают общий бонус к урону и общее снижение, тоже 2–4%. В списке такие строки отмечены красной плашкой «Редк.» — к ним и стремитесь.</p>
 <div><table><thead><tr><th>Легендарная характеристика</th><th>Шлем</th><th>Броня</th><th>Поножи</th></tr></thead><tbody><tr><td>Героям одной фракции (своя строка на каждую фракцию)</td><td>атака +5,18–6,48 тыс.</td><td>оборона +1,03–1,29 тыс.</td><td>здоровье +345,6–432 тыс.</td></tr><tr><td>Бонус к урону автоатаки (редк.)</td><td colspan="3">+2–4%</td></tr><tr><td>Снижение урона от автоатаки (редк.)</td><td colspan="3">+2–4%</td></tr><tr><td>Бонус к урону от активного навыка (редк.)</td><td colspan="3">+2–4%</td></tr><tr><td>Снижение урона от активного навыка (редк.)</td><td colspan="3">+2–4%</td></tr><tr><td>Повышение эффекта лечения (редк.)</td><td colspan="3">+2–4%</td></tr><tr><td>Бонус к урону (редк.)</td><td colspan="3">+2–4%</td></tr><tr><td>Снижение урона (редк.)</td><td colspan="3">+2–4%</td></tr><tr><td>Только у этой ячейки (редк.)</td><td><b>крит +20</b></td><td><b>−15% к перезарядке активного навыка</b></td><td><b>+10% ко всем характеристикам союзных героев в бою</b></td></tr></tbody></table></div>
 <p>Пример диапазонов для поножей:</p>
 <div><table><thead><tr><th>Характеристика</th><th>Обычная</th><th>Изысканная</th><th>Эпическая</th><th>Легендарная</th></tr></thead><tbody><tr><td>Бонус к здоровью воинов</td><td>0,65–1,94%</td><td>1,95–3,89%</td><td>3,9–5,19%</td><td>5,2–6,5%</td></tr><tr><td>Здоровье отряда героя-стража (стрелка, снайпера)</td><td>1–2,99%</td><td>3–5,99%</td><td>6–7,99%</td><td>8–10%</td></tr><tr><td>Повышение здоровья героев-силачей (и других фракций)</td><td>43,2–129,6 тыс.</td><td>129,6–259,2 тыс.</td><td>259,2–345,6 тыс.</td><td>345,6–432 тыс.</td></tr></tbody></table></div></section>
 <section id="vybor"><h2>Что брать под роль героя</h2><p>Сначала определите роль бойца. Свойство под его лагерь и класс почти всегда полезнее оранжевого «чужого»: прибавка разбойникам ничего не даст силачу.</p>
 <div><table><thead><tr><th>Роль</th><th>Что искать</th></tr></thead><tbody><tr><td>Первая линия, держит удар (например, Никола)</td><td>снижение урона, снижение урона от автоатаки и от активного навыка, здоровье в процентах</td></tr><tr><td>Главный по урону (например, Рози)</td><td>бонус к урону, урон автоатаки или активного навыка (смотря чем бьёт герой), крит</td></tr><tr><td>Лекарь</td><td>повышение эффекта лечения, затем живучесть</td></tr><tr><td>Герой с долгой перезарядкой ульты</td><td>броня с −15% к перезарядке активного навыка</td></tr></tbody></table></div>
-<h3>С какого значения оставлять</h3><p>Свойство действует только на героя, на котором надета вещь. Исключение — легендарное свойство поножей на всех союзных героев. Серые и синие строки не оставляйте вовсе.</p><div><table><thead><tr><th>Характеристика</th><th>Кому подходит</th><th>Оставлять</th></tr></thead><tbody><tr><td>Бонус к атаке, обороне или здоровью воинов</td><td>любому герою</td><td>эпическую от 4,5%, легендарную от 6%</td></tr><tr><td>Атака героев своей фракции</td><td>любому герою этой фракции</td><td>эпическую от 5 тыс.</td></tr><tr><td>Оборона и здоровье героев своей фракции</td><td>первой линии: Повар, Никола, Майк</td><td>оборону от 1 тыс.</td></tr><tr><td>Бонус к урону, урон активного навыка</td><td>герою, который наносит основной урон</td><td>любую эпическую и легендарную</td></tr><tr><td>Снижение урона, в том числе от автоатаки и активного навыка</td><td>первой линии: Повар, Никола, Майк</td><td>любую эпическую и легендарную</td></tr><tr><td>Повышение эффекта лечения</td><td>Повар, Никола, Майк, Рози, Лайла, Кэнди</td><td>легендарную</td></tr><tr><td>Крит +20 (шлем)</td><td>герою, у которого крит есть в навыках</td><td>всегда</td></tr><tr><td>−15% к перезарядке активного навыка (броня)</td><td>любому герою</td><td>всегда</td></tr><tr><td>+10% ко всем характеристикам союзных героев (поножи)</td><td>любому герою</td><td>всегда</td></tr></tbody></table></div>
 <div><span></span><div><b>Не смотрите только на силу</b>Окно покажет изменение мощи. Но процент к урону активного умения почти не сдвигает цифру, а исход схватки решает. Смотрите на само свойство и роль бойца.</div></div></section>
-<section id="gde"><h2>Где взять молоты и изоленту</h2><div><div><span></span><b>Молот перековки</b><span>Нужен на каждую попытку. Его дают в <a href="/gaidy/rozhdenie-legendy/">«Рождении легенды»</a> (50 молотов за 1-е место команды на Арене легенд), в событиях и в центре переработки: лишние фрагменты прокачанных до конца героев меняют на монеты, а их — на молоты.</span></div><div><span></span><b>Изолента для перековки</b><span>Нужна только в продвинутой перековке, чтобы закрепить выбранные характеристики. Её дают в событиях.</span></div></div>
+<section id="gde"><h2>Где взять молоты и изоленту</h2><div><div><span>🔨</span><b>Молот перековки</b><span>Нужен на каждую попытку. Его дают в <a href="/gaidy/rozhdenie-legendy/">«Рождении легенды»</a> (50 молотов за 1-е место команды на Арене легенд), в событиях и в центре переработки: лишние фрагменты прокачанных до конца героев меняют на монеты, а их — на молоты.</span></div><div><span>🩹</span><b>Изолента для перековки</b><span>Нужна только в продвинутой перековке, чтобы закрепить выбранные характеристики. Её дают в событиях.</span></div></div>
 <figure><img src="/art/web/guides/pk-hammer.webp?v=ca1f92f8" width="600" height="342" alt="Молот перековки в рюкзаке" loading="lazy"><figcaption>Молот перековки</figcaption></figure>
 <figure><img src="/art/web/guides/pk-tape.webp?v=dff9cfe6" width="600" height="445" alt="Изолента для перековки: используется только при продвинутой перековке" loading="lazy"><figcaption>Изолента для перековки</figcaption></figure>
 <div><span></span><div><b>Копите на день снаряжения</b>В «Турбочерепашке» в профильный день молоты и лента приносят очки. Потраченные тогда, они дают и свойства, и награды.</div></div></section>
@@ -3349,9 +3365,12 @@ body.work .panel{box-shadow:none}
 </div></div></div></section>
   <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" id="calcBack"></button>
+    <div class="calc-top">
     <div class="calc-head">
       <h2 class="vt" data-i18n="calc_h">Калькуляторы Tiles Survive</h2>
       <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Выберите, что посчитать. Всё считается в браузере, без регистрации.</p>
+    </div>
+    <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
     <div class="calc-hub" id="calcHub"></div>
     <div class="calc-mode m3" role="tablist" id="calcMode" hidden>
@@ -3362,7 +3381,7 @@ body.work .panel{box-shadow:none}
     <div id="calcPStars" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_now_h">Сейчас у героя</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_now_h">Сейчас у героя</h3></div>
           <div class="calc-stars" id="calcStars"></div>
           <div class="calc-now">
             <button class="calc-step" id="calcMinus" data-i18n-aria="calc_minus">−</button>
@@ -3372,11 +3391,11 @@ body.work .panel{box-shadow:none}
           <p class="hint m0" data-i18n="calc_now_hint">Нажмите на кусочек, до которого прокачан герой. Цена одинакова для SSR, SR и R.</p>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_goal_h">Цель</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_goal_h">Цель</h3></div>
           <div class="calc-chips" id="calcGoalStars"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_have_h">Есть в наличии</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-ok"/></svg></span><h3 data-i18n="calc_have_h">Есть в наличии</h3></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcHero" data-i18n="calc_have_hero">Фрагменты героя</label><input class="calc-in" id="calcHero" type="number" inputmode="numeric" min="0" placeholder="0"></div>
             <div class="calc-f"><label for="calcUni" data-i18n="calc_have_uni">Универсальные</label><input class="calc-in" id="calcUni" type="number" inputmode="numeric" min="0" placeholder="0"></div>
@@ -3384,8 +3403,8 @@ body.work .panel{box-shadow:none}
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcSLabel"></div></div>
           <div class="calc-big" id="calcSNeed"></div>
           <div class="calc-prog" id="calcSBarW"><i id="calcSBar"></i></div>
           <div class="calc-miss" id="calcSMiss"></div>
@@ -3397,11 +3416,11 @@ body.work .panel{box-shadow:none}
     <div id="calcPBooks" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_h">Уровни навыков сейчас</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><h3 data-i18n="calc_sk_h">Уровни навыков сейчас</h3></div>
           <div class="calc-skills" id="calcSkills"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_goal">Поднять все до уровня</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_sk_goal">Поднять все до уровня</h3></div>
           <div class="calc-stepper goal">
             <button class="calc-step" id="calcGMinus" data-i18n-aria="calc_lower">−</button>
             <input class="calc-in" id="calcGoalBook" type="number" inputmode="numeric" min="2" max="40" data-i18n-aria="calc_goal_lvl">
@@ -3414,8 +3433,8 @@ body.work .panel{box-shadow:none}
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcBLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><div class="calc-sub" id="calcBLabel"></div></div>
           <div class="calc-big" id="calcBNeed"></div>
           <div class="calc-prog" id="calcBBarW"><i id="calcBBar"></i></div>
           <div class="calc-miss" id="calcBMiss"></div>
@@ -3426,12 +3445,12 @@ body.work .panel{box-shadow:none}
     <div id="calcPGear" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_g_count_h">Сколько вещей считаем</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="calc_g_count_h">Сколько вещей считаем</h3></div>
           <div class="calc-chips c3" id="calcGCount"></div>
           <p class="hint m0" id="calcGSame" data-i18n="calc_g_same" hidden>Считаем, что все вещи сейчас на одном уровне и с одинаковыми звёздами.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_g_lvl">Уровень</h3><span class="eyebrow" data-i18n="calc_g_lvl_max">до 80</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Уровень</h3></div><span class="eyebrow" data-i18n="calc_g_lvl_max">до 80</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGLvNow" data-i18n="calc_g_now">Сейчас</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGLvNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGLvNow" type="number" inputmode="numeric" min="1" max="80"><button class="calc-step" data-cgst="calcGLvNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3448,7 +3467,7 @@ body.work .panel{box-shadow:none}
           <p class="hint m0" data-i18n="calc_g_scr_hint">Синий обломок даёт 100 опыта, фиолетовый 400, оранжевый 2 000.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_tab_stars">Звёзды</h3><span class="eyebrow" data-i18n="calc_g_st_max">до 10</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_tab_stars">Звёзды</h3></div><span class="eyebrow" data-i18n="calc_g_st_max">до 10</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGStNow" data-i18n="calc_g_now">Сейчас</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStNow" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3461,16 +3480,16 @@ body.work .panel{box-shadow:none}
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGXLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><div class="calc-sub" id="calcGXLabel"></div></div>
           <div class="calc-big" id="calcGXNeed"></div>
           <div class="calc-eq" id="calcGXEq"></div>
           <div class="calc-prog" id="calcGXBarW"><i id="calcGXBar"></i></div>
           <div class="calc-miss" id="calcGXMiss"></div>
           <details><summary data-i18n="calc_how">Как посчитано</summary><div class="calc-lines" id="calcGXLines"></div></details>
         </div>
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcGSLabel"></div></div>
           <div class="calc-big" id="calcGSNeed"></div>
           <div class="calc-prog" id="calcGSBarW"><i id="calcGSBar"></i></div>
           <div class="calc-miss" id="calcGSMiss"></div>
@@ -3479,11 +3498,54 @@ body.work .panel{box-shadow:none}
         <button class="btn ghost calc-wide" id="calcGReset" data-i18n="calc_reset">Сбросить</button>
       </div>
     </div>
+    <div id="calcPBuild" class="calc-grid" hidden>
+      <div class="calc-l">
+        <div class="panel calc-p">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-build"/></svg></span><h3 data-i18n="calc_u_bld_h">Здание</h3></div>
+          <div class="calc-chips cb" id="calcUList"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Уровень</h3></div><span class="eyebrow" data-i18n="calc_u_lvl_max">с ядерными уровнями</span></div>
+          <div class="calc-2">
+            <div class="calc-f"><label for="calcUNow" data-i18n="calc_g_now">Сейчас</label><select class="inp" id="calcUNow"></select></div>
+            <div class="calc-f"><label for="calcUGoal" data-i18n="calc_goal_h">Цель</label><select class="inp" id="calcUGoal"></select></div>
+          </div>
+          <div class="calc-chips c3" id="calcUQuick"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-f"><label for="calcUSpeed" data-i18n="calc_u_speed">Ваш бонус к скорости строительства, %</label><input class="calc-in" id="calcUSpeed" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+          <p class="hint m0" data-i18n="calc_u_speed_hint">В игре нажмите на свою боевую мощь вверху экрана → «Развитие» → «Скорость строительства». Если ветка «Развитие» в лаборатории изучена полностью, это 40%, сезонные здания добавляют ещё.</p>
+        </div>
+      </div>
+      <div class="calc-r">
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-clock"/></svg></span><div class="calc-sub" data-i18n="calc_u_time">Время стройки</div></div>
+          <div class="calc-big" id="calcUTime"></div>
+          <div class="calc-eq" id="calcUTimeSub"></div>
+          <p class="hint m0" id="calcUApprox" data-i18n="calc_u_time_approx" hidden>Время уровней до 30 примерное: в нашей таблице оно записано с бонусом скорости около 40%, ваш бонус к нему не применяем. Время ядерных уровней точное.</p>
+          <details><summary data-i18n="calc_u_steps">По шагам</summary><div class="calc-lines" id="calcUSteps"></div></details>
+        </div>
+        <div class="calc-res" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-chart"/></svg></span><div class="calc-sub" data-i18n="calc_u_res">Ресурсы</div></div>
+          <div class="calc-lines calc-sum" id="calcURes"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-warn" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="calc-sub" data-i18n="calc_u_req">Что ещё должно быть построено</div></div>
+          <div class="calc-lines calc-sum" id="calcUReq"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-trophy"/></svg></span><div class="calc-sub" data-i18n="calc_u_pts_h">Сколько это даст очков</div></div>
+          <div class="calc-lines calc-sum" id="calcUPts"></div>
+        </div>
+        <button class="btn ghost calc-wide" id="calcUReset" data-i18n="calc_reset">Сбросить</button>
+      </div>
+    </div>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Ведёте союз? Очередь бафов, рейды и битву союзов можно держать в одном месте.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Подключить свой союз</button>
     </div>
     <p class="hint m0" id="calcGNote" data-i18n="calc_g_note" hidden>Сверхсплав (уровни 81–200) пока не считаем.</p>
+    <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>Цена в игре может отличаться на несколько процентов из-за ваших бонусов. Производство, дома и стелы пока не считаем.</p>
     <p class="hint m0" data-i18n="calc_note">Данные версии игры 2.6.200. Перед большими тратами сверяйте цену в игре.</p>
   </div></section></template>
 
@@ -3722,7 +3784,7 @@ body.work .panel{box-shadow:none}
         <div class="panel pad stack">
           <h3 data-i18n="pct_h">Бафы в союзе сейчас</h3>
           <p class="hint fs-s" data-i18n="pct_p">От этого считается норма. Стройка и исследование качаются отдельно, поэтому процент у каждого свой. В начале сезона бафы слабее, и людям нужно больше штук.</p>
-          <div class="pct-row"><span class="pct-k b" data-i18n="build">Стройка</span>
+          <div class="pct-row"><span class="pct-k b" data-i18n="build">zdaniya</span>
             <div class="pick" style="grid-template-columns:repeat(3,1fr)">
               <input type="radio" name="pct_build" id="p_build_5" value="5"><label class="g" for="p_build_5">5%</label>
               <input type="radio" name="pct_build" id="p_build_10" value="10"><label class="g" for="p_build_10">10%</label>
@@ -3762,6 +3824,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=56884e9181"></script>
+<script src="/app.js?v=a85290e1e1"></script>
 </body>
 </html>

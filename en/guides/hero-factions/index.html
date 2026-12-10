@@ -728,6 +728,23 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-eq{font:600 var(--fs-s)/1.4 var(--body);color:var(--muted)}
 .calc-eq b{font-family:var(--mono);color:var(--fg)}
 .calc-lines .u{color:var(--muted);font-weight:500}
+.calc-chips.cb{grid-template-columns:repeat(2,minmax(0,1fr))}
+.calc-chips.cb button{font-family:var(--body);min-height:44px;line-height:1.2;padding:4px 8px}
+.calc-lines.calc-sum{margin-top:0;font-size:var(--fs-m);gap:8px;color:var(--fg)}
+.calc-lines.calc-sum b{white-space:nowrap}
+.calc-f select.inp{width:100%;min-height:46px}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.calc-art{flex:none;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 12px var(--shadow))}
+.calc-hd{display:flex;align-items:center;gap:8px;min-width:0}
+.calc-hd h3{font:400 var(--fs-l)/1.2 var(--display);margin:0}
+.calc-hi{flex:none;width:32px;height:32px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--panel-2);font-size:var(--fs-m)}
+.calc-res .calc-hi{background:var(--panel-3)}
+.calc-hi .ico{margin:0;vertical-align:0}
+.calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
+.calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-lines.calc-sum div{align-items:center}
+@media (max-width:640px){.calc-art{width:72px;height:72px}}
+@media (min-width:861px){.calc-chips.cb{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:860px){.calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:640px){.calc-tiles{grid-template-columns:1fr}}
 @media (max-width:520px){.calc-mode.m3 button{font-size:var(--fs-s)}}
@@ -2923,7 +2940,7 @@ Next: Velmora</p>
         </div>
         <p class="hint dq-role" id="dqRole"></p>
         <div class="seg dq-tabs" role="group" data-i18n-aria="q_seg_aria">
-          <button type="button" data-q="build" data-i18n="build">Construction</button>
+          <button type="button" data-q="build" data-i18n="build">buildings</button>
           <button type="button" data-q="sci" data-i18n="sci">Research</button>
           <button type="button" data-q="arch" data-i18n="arch">Archive</button>
         </div>
@@ -3153,7 +3170,7 @@ Next: Velmora</p>
           <div class="dh-cards scroll" data-dhrow>
           <div class="panel feat"><div class="ic t-brick"><svg><use href="#i-sci"/></svg></div><h3 data-i18n="pct_h">Current buff strength</h3><p data-i18n="dh_pct_p">What percentage the alliance buffs give now, separately for building and research. From this the site works out how many buffs each player in the queue is due.</p>
             <div class="dh-ex"><span class="eyebrow" data-i18n="dh_ex">Example</span>
-              <div class="dh-pct"><span data-i18n="build">Construction</span><b>15%</b><span data-i18n="sci">Research</span><b>10%</b></div></div></div>
+              <div class="dh-pct"><span data-i18n="build">buildings</span><b>15%</b><span data-i18n="sci">Research</span><b>10%</b></div></div></div>
           <div class="panel feat"><div class="ic t-teal"><svg><use href="#i-q"/></svg></div><h3 data-i18n="dh_rules_h">Queue rules</h3><p data-i18n="dh_rules_p">So the buffs go round everyone, not to one player.</p></div>
           <div class="panel feat"><div class="ic t-warn"><svg><use href="#i-vs"/></svg></div><h3 data-i18n="vsmin_h">Alliance minimum in the duel (VS)</h3><p data-i18n="dh_vsmin_p">How many points a day you expect from everyone in the alliance duel. Anyone below it is highlighted in the VS table and shows up in the summary on the Activity tab.</p></div>
           <div class="panel feat"><div class="ic t-grass"><svg><use href="#i-hq"/></svg></div><h3 data-i18n="ally_box_h">Alliance</h3><p data-i18n="dh_ally_p">The alliance's own details.</p></div>
@@ -3203,7 +3220,7 @@ Next: Velmora</p>
       <div><h2 class="vt" data-i18n="q_h">Queue</h2></div>
     </div>
     <div class="seg q-seg" role="group" data-i18n-aria="q_seg_aria">
-      <button data-q="build" aria-pressed="true" data-i18n="build">Construction</button>
+      <button data-q="build" aria-pressed="true" data-i18n="build">buildings</button>
       <button data-q="sci" aria-pressed="false" data-i18n="sci">Research</button>
       <button data-q="arch" aria-pressed="false" data-i18n="arch">Archive</button>
     </div>
@@ -3222,7 +3239,7 @@ Next: Velmora</p>
         <fieldset class="f">
           <legend data-i18n="join_what">What to speed up</legend>
           <div class="pick">
-            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">Construction</span></label>
+            <input type="radio" name="jType" id="tB" value="build" checked><label class="b" for="tB"><svg><use href="#i-build"/></svg><span data-i18n="build">buildings</span></label>
             <input type="radio" name="jType" id="tS" value="sci"><label class="s" for="tS"><svg><use href="#i-sci"/></svg><span data-i18n="sci">Research</span></label>
           </div>
         </fieldset>
@@ -3314,10 +3331,10 @@ Next: Velmora</p>
 <div><article>
 <section id="chetyre-en"><h2>Four factions</h2><p>A hero's faction is the icon on their card. The hero list has tabs: All, green mountain, orange badge, cloud and wave.</p>
 <div>
-<div><span></span><b>Stalwarts</b><small>green mountain</small><span>The biggest and most F2P-friendly faction. Holds the front row and drags fights out with shields and healing.</span><em><a href="/en/guides/lava/">Lava</a> (X-SSR), <a href="/en/guides/tara/">Tara</a>, <a href="/en/guides/tarzan/">Tarzan</a>, <a href="/en/guides/nikola/">Nikola</a>, <a href="/en/guides/ray/">Ray</a>, <a href="/en/guides/rosie/">Rosie</a>, <a href="/en/guides/freya/">Freya</a>, <a href="/en/guides/chef/">Chef</a>, <a href="/en/guides/rusty/">Rusty</a></em></div>
-<div><span></span><b>Rovers</b><small>orange badge</small><span>Burst damage and two healers. Few melee heroes, so the front row is often filled from another faction.</span><em>Furiosa (X-SSR), Chiron, Jacob, Candy, Becca, Layla, Travis, Eva, Ghost</em></div>
-<div><span></span><b>Aeronauts</b><small>cloud</small><span>Mixed roles: two tanks, shooters and buffers. Dodge and crit resistance work well against Rovers.</span><em>Mike, Tony, Kiki, Wright, Maddie, Lucky, Sarge</em></div>
-<div><span></span><b>Mariners</b><small>wave</small><span>The fewest heroes. Count as any faction, counter no one and are countered by no one.</span><em>Shark, Ragnar, Knotty, Undine</em></div>
+<div><span>⛰️</span><b>Stalwarts</b><small>green mountain</small><span>The biggest and most F2P-friendly faction. Holds the front row and drags fights out with shields and healing.</span><em><a href="/en/guides/lava/">Lava</a> (X-SSR), <a href="/en/guides/tara/">Tara</a>, <a href="/en/guides/tarzan/">Tarzan</a>, <a href="/en/guides/nikola/">Nikola</a>, <a href="/en/guides/ray/">Ray</a>, <a href="/en/guides/rosie/">Rosie</a>, <a href="/en/guides/freya/">Freya</a>, <a href="/en/guides/chef/">Chef</a>, <a href="/en/guides/rusty/">Rusty</a></em></div>
+<div><span>🪨</span><b>Rovers</b><small>orange badge</small><span>Burst damage and two healers. Few melee heroes, so the front row is often filled from another faction.</span><em>Furiosa (X-SSR), Chiron, Jacob, Candy, Becca, Layla, Travis, Eva, Ghost</em></div>
+<div><span>☁️</span><b>Aeronauts</b><small>cloud</small><span>Mixed roles: two tanks, shooters and buffers. Dodge and crit resistance work well against Rovers.</span><em>Mike, Tony, Kiki, Wright, Maddie, Lucky, Sarge</em></div>
+<div><span>🌊</span><b>Mariners</b><small>wave</small><span>The fewest heroes. Count as any faction, counter no one and are countered by no one.</span><em>Shark, Ragnar, Knotty, Undine</em></div>
 </div>
 <div><span></span><div><b>Rosters change</b>New heroes, especially X-SSR, arrive regularly and not in every state at once. Check the faction tabs in your own hero list.</div></div></section>
 <section id="bonus-en"><h2>Faction bonus</h2><p>The bonus depends on how many heroes of one faction are in the five slots. Hero strength does not matter. Numbers are from the in-game Faction Effect window.</p>
@@ -3326,7 +3343,7 @@ Next: Velmora</p>
 </tbody></table></div>
 <div><span></span><div><b>Numbers after update 2.6.0</b>In September 2026 Counter Damage was added to 3+2, 4 and 5 lineups, and HP went up: 3+2 from 10% to 12%, four from 15% to 18%.</div></div></section>
 <section id="soprotivlenie-en"><h2>Faction counters</h2><p>Stalwarts, Rovers and Aeronauts form a circle. Each faction takes 20% more damage from the one before it:</p>
-<div><div><b> Stalwarts</b><span>+20% vs Aeronauts</span></div><div><b> Aeronauts</b><span>+20% vs Rovers</span></div><div><b> Rovers</b><span>+20% vs Stalwarts</span></div></div>
+<div><div><b>⛰️ Stalwarts</b><span>+20% vs Aeronauts</span></div><div><b>☁️ Aeronauts</b><span>+20% vs Rovers</span></div><div><b>🪨 Rovers</b><span>+20% vs Stalwarts</span></div></div>
 <p>Since 2.6.100 battle reports show counter relationships for both sides. Lost a fight you should have won? Check the report.</p></section>
 <section id="moreplavateli-en"><h2>Mariners</h2><ul><li><span><b>HP bonus:</b> a Mariner counts as any faction. Four Stalwarts plus a Mariner get the same +25% HP as five Stalwarts.</span></li><li><span><b>Outside the circle:</b> no +20% against anyone, and no one gets +20% against them.</span></li><li><span><b>No Counter Damage</b> from Mariners.</span></li></ul><p>So a Mariner is a fifth hero when your faction lacks a role. If damage against a specific faction matters, use a hero of your own faction.</p></section>
 <section id="usilenie-en"><h2>Faction Enhancement</h2><p>Open it from the Hero Academy or the Drill Ground. Its bonuses <b>apply to all heroes</b>, whatever their faction.</p><ul><li><span>Each full hero star gives <b>1 star point</b> to that hero's faction. All owned heroes count, even unused ones.</span></li><li><span><b>X-SSR heroes do not count.</b> Fragments to the next star: <a href="/en/hero-calculator/">hero calculator</a>, Stars tab.</span></li><li><span>Each faction has its own points and branch. The Mariner branch arrived in 2.6.600.</span></li><li><span>Nodes go to level 3: hero ATK +2,100, DEF +420, HP +140,000; troop ATK, DEF and HP +1.5% each; damage reduction +0.5%.</span></li><li><span>Each branch ends in a faction Ultimate. The Stalwart one, Stone Resolve: for every 20% of own max HP lost, every hero's DEF +1%, up to 3 stacks.</span></li><li><span>Reset costs <b>500 gems</b> and returns all points 1:1.</span></li></ul>
@@ -3337,7 +3354,7 @@ Next: Velmora</p>
 </tbody></table></div></section>
 <section id="tip-vojsk-en"><h2>Faction vs troop type</h2><p>Each hero also has a troop type: <b>Guardians</b>, <b>Shooters</b> or <b>Marksmen</b>. Faction gives the squad bonus; troop type decides the row. Among Stalwarts, Nikola, Rosie and Tarzan lead Guardians, Tara and Freya Shooters, Ray Marksmen.</p></section>
 <section id="snaryazhenie-en"><h2>Factions in gear</h2><p>Some <a href="/en/guides/reforging/">reforge</a> stats are faction stats, e.g. Stalwart ATK on a helmet. They only work for heroes of that faction. Pick your main faction before reforging for them. More in <a href="/en/guides/gear/">Hero gear</a>.</p></section>
-<section id="vybor-en"><h2>Which faction to pick</h2><div><div><span></span><b>Stalwarts</b><span>New and F2P players: many heroes, easy to collect.</span></div><div><span></span><b>Rovers</b><span>If your state's top players are Stalwarts.</span></div><div><span></span><b>Aeronauts</b><span>If your state's top players are Rovers.</span></div><div><span></span><b>Mariners</b><span>Solo players: no one counters them.</span></div></div><p>Check the cost first: fragments for five heroes' stars and books for their skills. The <a href="/en/hero-calculator/">hero calculator</a> does both: Stars tab and Skills tab.</p></section>
+<section id="vybor-en"><h2>Which faction to pick</h2><div><div><span>⛰️</span><b>Stalwarts</b><span>New and F2P players: many heroes, easy to collect.</span></div><div><span>🪨</span><b>Rovers</b><span>If your state's top players are Stalwarts.</span></div><div><span>☁️</span><b>Aeronauts</b><span>If your state's top players are Rovers.</span></div><div><span>🌊</span><b>Mariners</b><span>Solo players: no one counters them.</span></div></div><p>Check the cost first: fragments for five heroes' stars and books for their skills. The <a href="/en/hero-calculator/">hero calculator</a> does both: Stars tab and Skills tab.</p></section>
 <section id="sostavy-en"><h2>Lineups</h2><div><span></span><div><b>Our Stalwart squad</b>Front: Nikola and Tara. Second row: Tarzan, Ray and Rosie. All five are Stalwarts: +25% HP and +5% Counter Damage.</div></div><p>Place heroes by hand rather than with Quick Deploy: Guardians in front, Shooters and Marksmen behind.</p></section>
 <section id="oshibki-en"><h2>Common mistakes</h2><ul><li>Building three factions a little instead of one.</li><li>Using a Mariner for damage against a specific faction.</li><li>Taking a weak hero for the bonus when slot five needs a healer.</li><li>Forgetting Faction Enhancement points.</li><li>Reforging faction stats before choosing a faction.</li><li>Five of one faction with no tank.</li></ul></section>
 <section id="voprosy-en"><h2>FAQ</h2>
@@ -3354,9 +3371,12 @@ Next: Velmora</p>
 </div></div></div></section>
   <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" id="calcBack"></button>
+    <div class="calc-top">
     <div class="calc-head">
       <h2 class="vt" data-i18n="calc_h">Tiles Survive calculators</h2>
       <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Pick what to work out. Everything is counted in your browser, no sign-up.</p>
+    </div>
+    <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
     <div class="calc-hub" id="calcHub"></div>
     <div class="calc-mode m3" role="tablist" id="calcMode" hidden>
@@ -3367,7 +3387,7 @@ Next: Velmora</p>
     <div id="calcPStars" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_now_h">Your hero now</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_now_h">Your hero now</h3></div>
           <div class="calc-stars" id="calcStars"></div>
           <div class="calc-now">
             <button class="calc-step" id="calcMinus" data-i18n-aria="calc_minus">−</button>
@@ -3377,11 +3397,11 @@ Next: Velmora</p>
           <p class="hint m0" data-i18n="calc_now_hint">Tap the piece your hero has reached. The cost is the same for SSR, SR and R.</p>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_goal_h">Goal</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_goal_h">Goal</h3></div>
           <div class="calc-chips" id="calcGoalStars"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_have_h">You have</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-ok"/></svg></span><h3 data-i18n="calc_have_h">You have</h3></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcHero" data-i18n="calc_have_hero">Hero shards</label><input class="calc-in" id="calcHero" type="number" inputmode="numeric" min="0" placeholder="0"></div>
             <div class="calc-f"><label for="calcUni" data-i18n="calc_have_uni">Universal</label><input class="calc-in" id="calcUni" type="number" inputmode="numeric" min="0" placeholder="0"></div>
@@ -3389,8 +3409,8 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcSLabel"></div></div>
           <div class="calc-big" id="calcSNeed"></div>
           <div class="calc-prog" id="calcSBarW"><i id="calcSBar"></i></div>
           <div class="calc-miss" id="calcSMiss"></div>
@@ -3402,11 +3422,11 @@ Next: Velmora</p>
     <div id="calcPBooks" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_h">Skill levels now</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><h3 data-i18n="calc_sk_h">Skill levels now</h3></div>
           <div class="calc-skills" id="calcSkills"></div>
         </div>
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_sk_goal">Raise all to level</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_sk_goal">Raise all to level</h3></div>
           <div class="calc-stepper goal">
             <button class="calc-step" id="calcGMinus" data-i18n-aria="calc_lower">−</button>
             <input class="calc-in" id="calcGoalBook" type="number" inputmode="numeric" min="2" max="40" data-i18n-aria="calc_goal_lvl">
@@ -3419,8 +3439,8 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcBLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><div class="calc-sub" id="calcBLabel"></div></div>
           <div class="calc-big" id="calcBNeed"></div>
           <div class="calc-prog" id="calcBBarW"><i id="calcBBar"></i></div>
           <div class="calc-miss" id="calcBMiss"></div>
@@ -3431,12 +3451,12 @@ Next: Velmora</p>
     <div id="calcPGear" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
-          <span class="eyebrow" data-i18n="calc_g_count_h">How many pieces to count</span>
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="calc_g_count_h">How many pieces to count</h3></div>
           <div class="calc-chips c3" id="calcGCount"></div>
           <p class="hint m0" id="calcGSame" data-i18n="calc_g_same" hidden>This assumes every piece is at the same level and star now.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_g_lvl">Level</h3><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Level</h3></div><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGLvNow" data-i18n="calc_g_now">Now</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGLvNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGLvNow" type="number" inputmode="numeric" min="1" max="80"><button class="calc-step" data-cgst="calcGLvNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3453,7 +3473,7 @@ Next: Velmora</p>
           <p class="hint m0" data-i18n="calc_g_scr_hint">A blue scrap gives 100 XP, a purple one 400, an orange one 2,000.</p>
         </div>
         <div class="panel calc-p">
-          <div class="calc-ph"><h3 data-i18n="calc_tab_stars">Stars</h3><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_tab_stars">Stars</h3></div><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
           <div class="calc-2">
             <div class="calc-f"><label for="calcGStNow" data-i18n="calc_g_now">Now</label>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStNow" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
@@ -3466,16 +3486,16 @@ Next: Velmora</p>
         </div>
       </div>
       <div class="calc-r">
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGXLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><div class="calc-sub" id="calcGXLabel"></div></div>
           <div class="calc-big" id="calcGXNeed"></div>
           <div class="calc-eq" id="calcGXEq"></div>
           <div class="calc-prog" id="calcGXBarW"><i id="calcGXBar"></i></div>
           <div class="calc-miss" id="calcGXMiss"></div>
           <details><summary data-i18n="calc_how">How it adds up</summary><div class="calc-lines" id="calcGXLines"></div></details>
         </div>
-        <div class="calc-res" aria-live="polite">
-          <div class="calc-sub" id="calcGSLabel"></div>
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><div class="calc-sub" id="calcGSLabel"></div></div>
           <div class="calc-big" id="calcGSNeed"></div>
           <div class="calc-prog" id="calcGSBarW"><i id="calcGSBar"></i></div>
           <div class="calc-miss" id="calcGSMiss"></div>
@@ -3484,11 +3504,54 @@ Next: Velmora</p>
         <button class="btn ghost calc-wide" id="calcGReset" data-i18n="calc_reset">Reset</button>
       </div>
     </div>
+    <div id="calcPBuild" class="calc-grid" hidden>
+      <div class="calc-l">
+        <div class="panel calc-p">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-build"/></svg></span><h3 data-i18n="calc_u_bld_h">Building</h3></div>
+          <div class="calc-chips cb" id="calcUList"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-ph"><div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-up"/></svg></span><h3 data-i18n="calc_g_lvl">Level</h3></div><span class="eyebrow" data-i18n="calc_u_lvl_max">with nuclear levels</span></div>
+          <div class="calc-2">
+            <div class="calc-f"><label for="calcUNow" data-i18n="calc_g_now">Now</label><select class="inp" id="calcUNow"></select></div>
+            <div class="calc-f"><label for="calcUGoal" data-i18n="calc_goal_h">Goal</label><select class="inp" id="calcUGoal"></select></div>
+          </div>
+          <div class="calc-chips c3" id="calcUQuick"></div>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-f"><label for="calcUSpeed" data-i18n="calc_u_speed">Your construction speed bonus, %</label><input class="calc-in" id="calcUSpeed" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+          <p class="hint m0" data-i18n="calc_u_speed_hint">In the game tap your power at the top of the screen → Development → Construction Speed. With the Development branch fully researched it is 40%, seasonal buildings add more.</p>
+        </div>
+      </div>
+      <div class="calc-r">
+        <div class="calc-res main" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-clock"/></svg></span><div class="calc-sub" data-i18n="calc_u_time">Construction time</div></div>
+          <div class="calc-big" id="calcUTime"></div>
+          <div class="calc-eq" id="calcUTimeSub"></div>
+          <p class="hint m0" id="calcUApprox" data-i18n="calc_u_time_approx" hidden>Time for levels up to 30 is approximate: our table has it with a speed bonus of about 40%, so your bonus is not applied to it. Nuclear level time is exact.</p>
+          <details><summary data-i18n="calc_u_steps">Step by step</summary><div class="calc-lines" id="calcUSteps"></div></details>
+        </div>
+        <div class="calc-res" aria-live="polite">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-chart"/></svg></span><div class="calc-sub" data-i18n="calc_u_res">Resources</div></div>
+          <div class="calc-lines calc-sum" id="calcURes"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-warn" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="calc-sub" data-i18n="calc_u_req">What else must be built</div></div>
+          <div class="calc-lines calc-sum" id="calcUReq"></div>
+        </div>
+        <div class="calc-res">
+          <div class="calc-hd"><span class="calc-hi"><svg class="ico t-grass" aria-hidden="true"><use href="#i-trophy"/></svg></span><div class="calc-sub" data-i18n="calc_u_pts_h">Points this brings</div></div>
+          <div class="calc-lines calc-sum" id="calcUPts"></div>
+        </div>
+        <button class="btn ghost calc-wide" id="calcUReset" data-i18n="calc_reset">Reset</button>
+      </div>
+    </div>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Running an alliance? Keep the buff queue, raids and alliance battles in one place.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Add your alliance</button>
     </div>
     <p class="hint m0" id="calcGNote" data-i18n="calc_g_note" hidden>Superalloy (levels 81–200) is not counted yet.</p>
+    <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>The in-game cost may differ by a few percent because of your bonuses. Production buildings, houses and steles are not counted yet.</p>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
   </div></section></template>
 
@@ -3727,7 +3790,7 @@ Next: Velmora</p>
         <div class="panel pad stack">
           <h3 data-i18n="pct_h">Current buff strength</h3>
           <p class="hint fs-s" data-i18n="pct_p">Quotas are based on this. Early in the season buffs are weaker, so players need more of them.</p>
-          <div class="pct-row"><span class="pct-k b" data-i18n="build">Construction</span>
+          <div class="pct-row"><span class="pct-k b" data-i18n="build">buildings</span>
             <div class="pick" style="grid-template-columns:repeat(3,1fr)">
               <input type="radio" name="pct_build" id="p_build_5" value="5"><label class="g" for="p_build_5">5%</label>
               <input type="radio" name="pct_build" id="p_build_10" value="10"><label class="g" for="p_build_10">10%</label>
@@ -3767,6 +3830,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=56884e9181"></script>
+<script src="/app.js?v=a85290e1e1"></script>
 </body>
 </html>
