@@ -18,7 +18,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Alliance HQ">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Tiles Survive gear calculator — scraps and duplicates | Alliance HQ</title>
+<title>Tiles Survive gear calculator — scraps, duplicates | Alliance HQ</title>
 <meta name="description" content="Tiles Survive gear calculator: how much XP and how many scraps to level 80 and how many duplicates to 10 stars, for one piece, a hero or a squad.">
 <link rel="canonical" href="https://shtabsoyuza.ru/en/hero-calculator/gear/">
 <!-- the two languages of the same page; section_pages.py puts each section's own addresses here -->
@@ -29,7 +29,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alliance HQ">
 <meta property="og:url" content="https://shtabsoyuza.ru/en/hero-calculator/gear/">
-<meta property="og:title" content="Gear calculator">
+<meta property="og:title" content="Tiles Survive gear calculator">
 <meta property="og:description" content="Tiles Survive gear calculator: how much XP and how many scraps to level 80 and how many duplicates to 10 stars, for one piece, a hero or a squad.">
 <meta property="og:image" content="https://shtabsoyuza.ru/art/web/og3-en.jpg">
 <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
 <meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://shtabsoyuza.ru/art/web/og3-en.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Tiles Survive gear calculator — scraps and duplicates", "url": "https://shtabsoyuza.ru/en/hero-calculator/gear/", "description": "Tiles Survive gear calculator: how much XP and how many scraps to level 80 and how many duplicates to 10 stars, for one piece, a hero or a squad.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Alliance HQ", "item": "https://shtabsoyuza.ru/en/"}, {"@type": "ListItem", "position": 2, "name": "Tiles Survive calculators", "item": "https://shtabsoyuza.ru/en/hero-calculator/"}, {"@type": "ListItem", "position": 3, "name": "Gear calculator", "item": "https://shtabsoyuza.ru/en/hero-calculator/gear/"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Tiles Survive gear calculator — scraps, duplicates", "url": "https://shtabsoyuza.ru/en/hero-calculator/gear/", "description": "Tiles Survive gear calculator: how much XP and how many scraps to level 80 and how many duplicates to 10 stars, for one piece, a hero or a squad.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Alliance HQ", "url": "https://shtabsoyuza.ru/en/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Alliance HQ", "item": "https://shtabsoyuza.ru/en/"}, {"@type": "ListItem", "position": 2, "name": "Tiles Survive calculators", "item": "https://shtabsoyuza.ru/en/hero-calculator/"}, {"@type": "ListItem", "position": 3, "name": "Tiles Survive gear calculator", "item": "https://shtabsoyuza.ru/en/hero-calculator/gear/"}]}}</script>
 <script>
 // inside a function: a name declared here at the top would clash with a name of the minified app.js (the site once stopped loading over "th")
 (function(){
@@ -3330,12 +3330,12 @@ Next: Velmora</p>
     <button class="btn ghost sm calc-back" id="calcBack"></button>
     <div class="calc-top">
     <div class="calc-head">
-      <h1 class="vt" data-i18n="calc_h">Gear calculator</h1>
+      <h1 class="vt" data-i18n="calc_h">Tiles Survive gear calculator</h1>
       <p class="calc-lead" id="calcLead" data-i18n="calc_lead">For Alloy (gold) gear: how many scraps to reach a level and how many duplicates to reach a star.</p>
     </div>
     <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
-    <div class="calc-hub" id="calcHub" hidden><a href="/en/hero-calculator/stars/">Hero star calculator</a> <a href="/en/hero-calculator/skills/">Hero skill calculator</a> <a href="/en/hero-calculator/buildings/">Building calculator</a> <a href="/en/hero-calculator/gear/">Gear calculator</a> </div>
+    <div class="calc-hub" id="calcHub" hidden><a href="/en/hero-calculator/stars/">Tiles Survive hero star calculator</a> <a href="/en/hero-calculator/skills/">Tiles Survive hero skill calculator</a> <a href="/en/hero-calculator/buildings/">Tiles Survive building calculator</a> <a href="/en/hero-calculator/gear/">Tiles Survive gear calculator</a> </div>
     <div class="calc-mode m3" role="tablist" id="calcMode">
       <button role="tab" id="calcTStars" data-calc="stars" data-i18n="calc_tab_stars">Stars</button>
       <button role="tab" id="calcTBooks" data-calc="books" data-i18n="calc_tab_books">Skills</button>
@@ -3510,6 +3510,7 @@ Next: Velmora</p>
     <p class="hint m0" id="calcGNote" data-i18n="calc_g_note" hidden>Superalloy (levels 81–200) is not counted yet.</p>
     <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>The in-game cost may differ by a few percent because of your bonuses. Production buildings, houses and steles are not counted yet.</p>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
+    <section class="panel calc-p map-faq map-faq-side" id="calcFaq"><h2 id="calcFaqH">How to use the gear calculator</h2><div class="bfx-body" id="calcFaqB"><p><b>What does it count?</b> How much XP and how many scraps an Alloy (gold) piece needs to reach a level, up to 80, and how many duplicates it needs to reach a star, up to 10.</p><p><b>Can I count a whole hero or squad?</b> Yes. Choose how many pieces to count: one piece, a hero or a squad.</p><p><b>Does it count what I already have?</b> Yes. Enter the scraps and duplicates you have and the calculator shows how many are missing.</p><p><b>Where can I read about gear?</b> In the guides <a href='/en/guides/gear/'>Hero gear</a> and <a href='/en/guides/reforging/'>Gear reforging</a>.</p></div></section>
   </div></section>
 
   <!-- PLAYER PAGE -->
@@ -3787,6 +3788,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=76b86c73f5"></script>
+<script src="/app.js?v=a87b0052c2"></script>
 </body>
 </html>
