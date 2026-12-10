@@ -704,6 +704,33 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-stepper.goal{max-width:190px}
 .calc-wide{width:100%}
 .calc-promo{justify-items:center;text-align:center}
+.calc-head{display:grid;gap:8px}
+.calc-lead{color:var(--muted);font-size:var(--fs-s);line-height:1.45;max-width:62ch;margin:0}
+.calc-hub{display:grid;gap:24px}
+.calc-group{display:grid;gap:12px}
+.calc-group > h3{font:400 var(--fs-title2)/1.2 var(--display);margin:0}
+.calc-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.calc-tiles > .tile{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:start;align-items:start;gap:4px 12px;padding:16px}
+.calc-tiles > .tile > .ic{grid-row:1/3;align-self:center}
+.calc-tiles > .tile > b{grid-column:2;grid-row:1;align-self:end}
+.calc-tiles > .tile > .tp.tp{grid-column:2;grid-row:2;font-weight:500;color:var(--muted)}
+.calc-tiles > .tile > .tile-go{grid-row:1/3;align-self:center}
+.calc-tiles > .tile > .pill.pill{grid-column:3;grid-row:1/3;align-self:center;justify-self:end}
+.calc-tiles .tile[disabled]{cursor:default;transform:none;box-shadow:none;border-color:var(--line)}
+.calc-tiles .tile[disabled] .ic{transform:none}
+.calc-tiles .tile[disabled] .ic,.calc-tiles .tile[disabled] b,.calc-tiles .tile[disabled] .tp{opacity:.6}
+.calc-mode.m3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:520px}
+.calc-chips.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.calc-chips.c3 button{font-family:var(--body);min-height:46px;line-height:1.2;padding:4px}
+.calc-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.calc-ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.calc-ph h3{font:400 var(--fs-l)/1.2 var(--display);margin:0}
+.calc-eq{font:600 var(--fs-s)/1.4 var(--body);color:var(--muted)}
+.calc-eq b{font-family:var(--mono);color:var(--fg)}
+.calc-lines .u{color:var(--muted);font-weight:500}
+@media (max-width:860px){.calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (max-width:640px){.calc-tiles{grid-template-columns:1fr}}
+@media (max-width:520px){.calc-mode.m3 button{font-size:var(--fs-s)}}
 .map-faq .bfx-body{display:grid;gap:0}.map-faq .bfx-body p{margin:0;padding:12px 0;border-top:1px solid var(--line);color:var(--muted);font-size:var(--fs-s);line-height:1.5}.map-faq .bfx-body p:first-child{border-top:0;padding-top:4px}.map-faq .bfx-body p:last-child{padding-bottom:0}.map-faq .bfx-body p b{display:block;margin-bottom:2px;color:var(--teal);font-size:var(--fs-m);font-weight:700}
 @media (max-width:370px){.calc-skill{grid-template-columns:1fr 130px}.calc-cost{grid-column:1/-1;text-align:left}}
 @media (min-width:861px){
@@ -2805,7 +2832,7 @@ body.work .panel{box-shadow:none}
       <button class="panel tile" type="button" data-tab="hq"><span class="ic"><svg class="t-brick"><use href="#i-hq"/></svg></span><b data-i18n="nav_hq">HQ</b><span class="tp" data-i18n="tile_hq">The R4 and R5 desk: requests, ranks and the member list.</span><i class="tile-go" aria-hidden="true"></i></button>
       <button class="panel tile" type="button" data-tab="map"><span class="ic"><svg class="t-teal"><use href="#i-map"/></svg></span><b data-i18n="map_h">Tiles Survive state map</b><span class="tp" data-i18n="tile_map">Split the state’s territories between alliances right on the season map and download it as a picture for the state chat. No sign-up.</span><i class="tile-go" aria-hidden="true"></i></button>
       <button class="panel tile" type="button" data-tab="guides"><span class="ic"><svg class="t-grass"><use href="#i-book"/></svg></span><b data-i18n="nav_guides">Guides</b><span class="tp" data-i18n="tile_guides">Plain-language articles about the game: first steps, the reservoir raid, research and seasons. No sign-up.</span><i class="tile-go" aria-hidden="true"></i></button>
-      <button class="panel tile" type="button" data-tab="calc"><span class="ic"><svg class="t-vyt"><use href="#i-cstar"/></svg></span><b data-i18n="seo_calc">Hero calculator</b><span class="tp" data-i18n="tile_calc">How many shards a hero needs for the star you want and what the skills will cost. No sign-up.</span><i class="tile-go" aria-hidden="true"></i></button>
+      <button class="panel tile" type="button" data-tab="calc"><span class="ic"><svg class="t-vyt"><use href="#i-cstar"/></svg></span><b data-i18n="seo_calc">Calculators</b><span class="tp" data-i18n="tile_calc">Hero stars and skills, gear: how many shards, books and scraps you need to reach your goal. No sign-up.</span><i class="tile-go" aria-hidden="true"></i></button>
     </div>
 
     <!-- notifications and the chat bot, compact: text on one side, a push and a Telegram message on the other -->
@@ -2848,7 +2875,7 @@ Next: Velmora</p>
       <button class="btn bolt" data-tab="now" id="bandBack" hidden><svg><use href="#i-bolt"/></svg><span data-i18n="land_back">Back to HQ</span></button>
     </div>
     <!-- every section has its own address; deploy.sh publishes a copy of this page at each one -->
-    <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">The HQ's sections</span><a href="/en/buffs/" data-tab="now" data-i18n="seo_bafy">Buffs</a><a href="/en/buff-queue/" data-tab="queue" data-i18n="seo_queue">Buff queue</a><a href="/en/squad-power/" data-tab="power" data-i18n="seo_bm">Squad power</a><a href="/en/reservoir-raid/" data-tab="raid" data-i18n="seo_rejd">Reservoir raid</a><a href="/en/alliance-duel/" data-tab="vs" data-i18n="seo_vs">Alliance duel (VS)</a><a href="/en/news/" data-tab="news" data-i18n="seo_news">Alliance news</a><a href="/en/leaders/" data-tab="hq" data-i18n="seo_hq">HQ for R4 and R5</a><a href="/en/hero-calculator/" data-tab="calc" data-i18n="seo_calc">Hero calculator</a><a href="/en/state-map/" data-tab="map" data-i18n="seo_map">State map</a><a href="/en/guides/" data-tab="guides" data-i18n="seo_guides">Game guides</a><a href="/en/help/" data-tab="help" data-i18n="seo_help">FAQ</a></nav>
+    <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">The HQ's sections</span><a href="/en/buffs/" data-tab="now" data-i18n="seo_bafy">Buffs</a><a href="/en/buff-queue/" data-tab="queue" data-i18n="seo_queue">Buff queue</a><a href="/en/squad-power/" data-tab="power" data-i18n="seo_bm">Squad power</a><a href="/en/reservoir-raid/" data-tab="raid" data-i18n="seo_rejd">Reservoir raid</a><a href="/en/alliance-duel/" data-tab="vs" data-i18n="seo_vs">Alliance duel (VS)</a><a href="/en/news/" data-tab="news" data-i18n="seo_news">Alliance news</a><a href="/en/leaders/" data-tab="hq" data-i18n="seo_hq">HQ for R4 and R5</a><a href="/en/hero-calculator/" data-tab="calc" data-i18n="seo_calc">Calculators</a><a href="/en/state-map/" data-tab="map" data-i18n="seo_map">State map</a><a href="/en/guides/" data-tab="guides" data-i18n="seo_guides">Game guides</a><a href="/en/help/" data-tab="help" data-i18n="seo_help">FAQ</a></nav>
     <p class="foot" data-i18n="foot">Alliance HQ is a fan-made service, not affiliated with the makers of Tiles Survive.</p>
   </section></template>
 
@@ -3029,7 +3056,7 @@ Next: Velmora</p>
       </div>
         <div class="demo-reset"><button class="btn ghost sm" type="button" data-dwreset data-i18n="dn_reset">Reset the example</button></div>
       </div>
-      <details class="panel coords-help demo-fold"><summary><svg aria-hidden="true"><use href="#i-note"/></svg><span data-i18n="demo_feats">What else the section can do</span></summary><ul class="spot-pts"><li data-i18n="dw_l1"><b>The news feed</b>: newest on top, the pinned post always first, each showing who wrote it and when</li><li data-i18n="dw_l2"><b>Alliance notes</b>: rules and how-tos, each opens with a tap, a long one shows its start and a Show all button. The hero calculators button is right there</li><li data-i18n="dw_l3"><b>In the reader's language</b>: a player with the site in Russian sees the news and notes translated, and the other way round. The original is one tap away</li><li data-i18n="dw_l4"><span class="r45">R4/R5</span><b>A post</b>: a title and text, Pin and Send as a notification to players in the app, Telegram and VK. A published post has Edit, Pin and Delete, and Send again sends it to the players or by the bot to the alliance chat</li><li data-i18n="dw_l5"><span class="r45">R4/R5</span><b>Notes</b>: add a note, edit it, move it up or down, delete it. The text can be as long as needed</li></ul></details>
+      <details class="panel coords-help demo-fold"><summary><svg aria-hidden="true"><use href="#i-note"/></svg><span data-i18n="demo_feats">What else the section can do</span></summary><ul class="spot-pts"><li data-i18n="dw_l1"><b>The news feed</b>: newest on top, the pinned post always first, each showing who wrote it and when</li><li data-i18n="dw_l2"><b>Alliance notes</b>: rules and how-tos, each opens with a tap, a long one shows its start and a Show all button. The calculators button is right there</li><li data-i18n="dw_l3"><b>In the reader's language</b>: a player with the site in Russian sees the news and notes translated, and the other way round. The original is one tap away</li><li data-i18n="dw_l4"><span class="r45">R4/R5</span><b>A post</b>: a title and text, Pin and Send as a notification to players in the app, Telegram and VK. A published post has Edit, Pin and Delete, and Send again sends it to the players or by the bot to the alliance chat</li><li data-i18n="dw_l5"><span class="r45">R4/R5</span><b>Notes</b>: add a note, edit it, move it up or down, delete it. The text can be as long as needed</li></ul></details>
       <div class="demo-next"><span class="eyebrow" data-i18n="demo_next_l">Next up</span><button class="btn ghost" type="button" data-tab="hq"><span data-i18n="nav_hq">HQ</span><b aria-hidden="true">→</b></button></div>
     </div>
     <div class="demo-part" data-demo="hq" hidden>
@@ -3356,13 +3383,18 @@ Next: Velmora</p>
 <div></div>
 </div></div></div></section>
   <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
-    <button class="btn ghost sm calc-back" data-home id="calcBack"></button>
-    <h2 class="vt" data-i18n="calc_h">Tiles Survive hero calculator</h2>
-    <div class="calc-mode" role="tablist">
-      <button role="tab" id="calcTStars" data-i18n="calc_tab_stars">Stars</button>
-      <button role="tab" id="calcTBooks" data-i18n="calc_tab_books">Skills</button>
+    <button class="btn ghost sm calc-back" id="calcBack"></button>
+    <div class="calc-head">
+      <h2 class="vt" data-i18n="calc_h">Tiles Survive calculators</h2>
+      <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Pick what to work out. Everything is counted in your browser, no sign-up.</p>
     </div>
-    <div id="calcPStars" class="calc-grid">
+    <div class="calc-hub" id="calcHub"></div>
+    <div class="calc-mode m3" role="tablist" id="calcMode" hidden>
+      <button role="tab" id="calcTStars" data-calc="stars" data-i18n="calc_tab_stars">Stars</button>
+      <button role="tab" id="calcTBooks" data-calc="books" data-i18n="calc_tab_books">Skills</button>
+      <button role="tab" id="calcTGear" data-calc="gear" data-i18n="calc_tab_gear">Gear</button>
+    </div>
+    <div id="calcPStars" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
           <span class="eyebrow" data-i18n="calc_now_h">Your hero now</span>
@@ -3426,10 +3458,67 @@ Next: Velmora</p>
         <button class="btn ghost calc-wide" id="calcBReset" data-i18n="calc_reset">Reset</button>
       </div>
     </div>
+    <div id="calcPGear" class="calc-grid" hidden>
+      <div class="calc-l">
+        <div class="panel calc-p">
+          <span class="eyebrow" data-i18n="calc_g_count_h">How many pieces to count</span>
+          <div class="calc-chips c3" id="calcGCount"></div>
+          <p class="hint m0" id="calcGSame" data-i18n="calc_g_same" hidden>This assumes every piece is at the same level and star now.</p>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-ph"><h3 data-i18n="calc_g_lvl">Level</h3><span class="eyebrow" data-i18n="calc_g_lvl_max">up to 80</span></div>
+          <div class="calc-2">
+            <div class="calc-f"><label for="calcGLvNow" data-i18n="calc_g_now">Now</label>
+              <div class="calc-stepper"><button class="calc-step" data-cgst="calcGLvNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGLvNow" type="number" inputmode="numeric" min="1" max="80"><button class="calc-step" data-cgst="calcGLvNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
+            <div class="calc-f"><label for="calcGLvGoal" data-i18n="calc_goal_h">Goal</label>
+              <div class="calc-stepper"><button class="calc-step" data-cgst="calcGLvGoal" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGLvGoal" type="number" inputmode="numeric" min="1" max="80"><button class="calc-step" data-cgst="calcGLvGoal" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
+          </div>
+          <div class="calc-chips" id="calcGLvChips"></div>
+          <span class="eyebrow" data-i18n="calc_g_scraps">Scraps you have</span>
+          <div class="calc-3">
+            <div class="calc-f"><label for="calcGBlue" data-i18n="calc_g_blue">Blue</label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGPur" data-i18n="calc_g_pur">Purple</label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGOr" data-i18n="calc_g_or">Orange</label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          </div>
+          <p class="hint m0" data-i18n="calc_g_scr_hint">A blue scrap gives 100 XP, a purple one 400, an orange one 2,000.</p>
+        </div>
+        <div class="panel calc-p">
+          <div class="calc-ph"><h3 data-i18n="calc_tab_stars">Stars</h3><span class="eyebrow" data-i18n="calc_g_st_max">up to 10</span></div>
+          <div class="calc-2">
+            <div class="calc-f"><label for="calcGStNow" data-i18n="calc_g_now">Now</label>
+              <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStNow" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStNow" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStNow" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
+            <div class="calc-f"><label for="calcGStGoal" data-i18n="calc_goal_h">Goal</label>
+              <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStGoal" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStGoal" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStGoal" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
+          </div>
+          <div class="calc-chips" id="calcGStChips"></div>
+          <div class="calc-f"><label for="calcGDup" data-i18n="calc_g_dup">Duplicates you have</label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <p class="hint m0" data-i18n="calc_g_dup_hint">A duplicate is the same Alloy piece: a helmet for a helmet, armor for armor.</p>
+        </div>
+      </div>
+      <div class="calc-r">
+        <div class="calc-res" aria-live="polite">
+          <div class="calc-sub" id="calcGXLabel"></div>
+          <div class="calc-big" id="calcGXNeed"></div>
+          <div class="calc-eq" id="calcGXEq"></div>
+          <div class="calc-prog" id="calcGXBarW"><i id="calcGXBar"></i></div>
+          <div class="calc-miss" id="calcGXMiss"></div>
+          <details><summary data-i18n="calc_how">How it adds up</summary><div class="calc-lines" id="calcGXLines"></div></details>
+        </div>
+        <div class="calc-res" aria-live="polite">
+          <div class="calc-sub" id="calcGSLabel"></div>
+          <div class="calc-big" id="calcGSNeed"></div>
+          <div class="calc-prog" id="calcGSBarW"><i id="calcGSBar"></i></div>
+          <div class="calc-miss" id="calcGSMiss"></div>
+          <details><summary data-i18n="calc_how">How it adds up</summary><div class="calc-lines" id="calcGSLines"></div></details>
+        </div>
+        <button class="btn ghost calc-wide" id="calcGReset" data-i18n="calc_reset">Reset</button>
+      </div>
+    </div>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Running an alliance? Keep the buff queue, raids and alliance battles in one place.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Add your alliance</button>
     </div>
+    <p class="hint m0" id="calcGNote" data-i18n="calc_g_note" hidden>Superalloy (levels 81–200) is not counted yet.</p>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
   </div></section></template>
 
@@ -3708,6 +3797,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=81454487c5"></script>
+<script src="/app.js?v=c73851da4c"></script>
 </body>
 </html>
