@@ -747,6 +747,12 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-chips.c7 button{font-family:var(--body)}
 .calc-chips.c7 button.wk-now{background-image:radial-gradient(circle at 50% calc(100% - 7px),currentColor 2.5px,transparent 3px)}
 .wk-sub{display:contents}
+.wk-how{gap:8px;justify-self:start}
+#tour.live{pointer-events:none}#tour.live::before{display:none}#tour.live .tour-card{pointer-events:auto}
+@media (min-width:861px){#tour.live .tour-card{left:auto;right:max(16px,calc(50% - 544px));transform:none;width:380px}#tour.live .tour-card.mid{left:50%;right:auto;transform:translate(-50%,-50%)}}
+.wk-pl{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.wk-pl .calc-lines{margin-top:0}
+.calc-chips.cb.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .wk-rest{flex:none}
 .wk-bar{display:none}
 @media (max-width:860px){
@@ -3616,6 +3622,8 @@ Next: Velmora</p>
     <div id="calcPWeek" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
+          <button class="btn ghost sm wk-how" type="button" id="calcWHow"><span class="how-q" aria-hidden="true">?</span><span data-i18n="calc_w_how">Show me how to use it</span></button>
+          <div class="calc-chips cb c2" id="calcWMode"></div>
           <div class="calc-hd"><h3 data-i18n="calc_w_day_h">Day of the week</h3></div>
           <div class="calc-chips c7" id="calcWDays"></div>
           <p class="hint m0" id="calcWTheme"></p>
@@ -3917,6 +3925,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=5a3e498a66"></script>
+<script src="/app.js?v=f6c3c89cbe"></script>
 </body>
 </html>
