@@ -745,6 +745,16 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-lines.calc-sum div{align-items:center}
 .calc-chips.c7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .calc-chips.c7 button{font-family:var(--body)}
+.calc-chips.c7 button.wk-now{background-image:radial-gradient(circle at 50% calc(100% - 7px),currentColor 2.5px,transparent 3px)}
+.wk-sub{display:contents}
+.wk-rest{flex:none}
+.wk-bar{display:none}
+@media (max-width:860px){
+  .wk-bar{display:flex;flex-wrap:wrap;justify-content:space-around;gap:2px 16px;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;margin-right:64px;padding:8px 12px;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-2);font-size:var(--fs-s);color:var(--muted)}
+  .wk-bar b{font-family:var(--mono);color:var(--fg)}
+  body:has(#nav:not([hidden])) .wk-bar{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
 .wk-g>summary,.wk-it>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:44px}
 .wk-g>summary::-webkit-details-marker,.wk-it>summary::-webkit-details-marker{display:none}
 .wk-g>summary::after,.wk-it>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0}
@@ -3573,9 +3583,10 @@ body.work .panel{box-shadow:none}
           <div class="calc-hd"><h3 data-i18n="calc_w_day_h">День недели</h3></div>
           <div class="calc-chips c7" id="calcWDays"></div>
           <p class="hint m0" id="calcWTheme"></p>
-          <button class="btn ghost calc-wide" type="button" id="calcWAll" data-i18n="calc_w_all_day" hidden>Потратить сегодня всё, что в зачёт</button>
+          <button class="btn ghost calc-wide" type="button" id="calcWAll" data-i18n="calc_w_all_day" hidden>Потратить в этот день все остатки</button>
         </div>
         <div id="calcWRows" class="calc-l"></div>
+        <div class="wk-bar" id="calcWBar" aria-hidden="true"></div>
       </div>
       <div class="calc-r">
         <div class="calc-res main" id="calcWDBox" aria-live="polite"><div class="calc-sub" data-i18n="calc_w_d_h">Дуэль союза, очки за день</div><div class="calc-big" id="calcWDNeed"></div><div class="wk-chest" id="calcWDChest"></div><div class="calc-miss" id="calcWDMiss"></div></div>
@@ -3870,6 +3881,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=e7d0f21bce"></script>
+<script src="/app.js?v=5a3e498a66"></script>
 </body>
 </html>

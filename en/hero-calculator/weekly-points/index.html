@@ -745,6 +745,16 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-lines.calc-sum div{align-items:center}
 .calc-chips.c7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .calc-chips.c7 button{font-family:var(--body)}
+.calc-chips.c7 button.wk-now{background-image:radial-gradient(circle at 50% calc(100% - 7px),currentColor 2.5px,transparent 3px)}
+.wk-sub{display:contents}
+.wk-rest{flex:none}
+.wk-bar{display:none}
+@media (max-width:860px){
+  .wk-bar{display:flex;flex-wrap:wrap;justify-content:space-around;gap:2px 16px;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;margin-right:64px;padding:8px 12px;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-2);font-size:var(--fs-s);color:var(--muted)}
+  .wk-bar b{font-family:var(--mono);color:var(--fg)}
+  body:has(#nav:not([hidden])) .wk-bar{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
 .wk-g>summary,.wk-it>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:44px}
 .wk-g>summary::-webkit-details-marker,.wk-it>summary::-webkit-details-marker{display:none}
 .wk-g>summary::after,.wk-it>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0}
@@ -3376,7 +3386,7 @@ Next: Velmora</p>
     <div class="calc-top">
     <div class="calc-head">
       <h1 class="vt" data-i18n="calc_h">Tiles Survive weekly points calculator</h1>
-      <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Alliance Duel and Turbo Turtle. Enter your stock once and spread it across the days to see the points and chests in both events.</p>
+      <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Alliance Duel and Turbo Turtle. Enter your stock and the points and chests in both events are counted at once.</p>
     </div>
     <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
@@ -3554,9 +3564,10 @@ Next: Velmora</p>
           <div class="calc-hd"><h3 data-i18n="calc_w_day_h">Day of the week</h3></div>
           <div class="calc-chips c7" id="calcWDays"></div>
           <p class="hint m0" id="calcWTheme"></p>
-          <button class="btn ghost calc-wide" type="button" id="calcWAll" data-i18n="calc_w_all_day" hidden>Spend everything that scores today</button>
+          <button class="btn ghost calc-wide" type="button" id="calcWAll" data-i18n="calc_w_all_day" hidden>Spend all leftovers on this day</button>
         </div>
         <div id="calcWRows" class="calc-l"></div>
+        <div class="wk-bar" id="calcWBar" aria-hidden="true"></div>
       </div>
       <div class="calc-r">
         <div class="calc-res main" id="calcWDBox" aria-live="polite"><div class="calc-sub" data-i18n="calc_w_d_h">Alliance Duel, points for the day</div><div class="calc-big" id="calcWDNeed"></div><div class="wk-chest" id="calcWDChest"></div><div class="calc-miss" id="calcWDMiss"></div></div>
@@ -3573,7 +3584,7 @@ Next: Velmora</p>
     <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>The in-game cost may differ by a few percent because of your bonuses. Production buildings, houses and steles are not counted yet.</p>
     <p class="hint m0" id="calcWNote" data-i18n="calc_w_note" hidden>Turbo Turtle points marked ×2 are shown already doubled. Turbo Turtle points for soldiers are known only for level 9 so far.</p>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
-    <section class="panel calc-p map-faq map-faq-side" id="calcFaq"><h2 id="calcFaqH">How to use the weekly points calculator</h2><div class="bfx-body" id="calcFaqB"><p><b>What does it count?</b> How many points your stock brings in the Alliance Duel and in Turbo Turtle on each day of the week, and how many chests you open.</p><p><b>How do I use it?</b> Open a group, tap an item and enter how many you have. Then pick a day and enter how many you spend. What is left moves on to the other days.</p><p><b>What does “both events” mean?</b> On that day the item scores in the Duel and in Turbo Turtle at once. That is the best time to spend it. The daily themes are covered in the <a href='/en/guides/alliance-duel/'>Alliance Duel</a> and <a href='/en/guides/turbo-turtle/'>Turbo Turtle</a> guides.</p><p><b>How do I count soldiers?</b> Enter how many soldiers of each level you train that day. Promoting to a higher level scores too: enter it in the row of the new level.</p><p><b>Where do the numbers come from?</b> From the task screens in the game. Turbo Turtle points marked ×2 are shown already doubled. Turbo Turtle points for soldiers are known only for level 9 so far.</p></div></section>
+    <section class="panel calc-p map-faq map-faq-side" id="calcFaq"><h2 id="calcFaqH">How to use the weekly points calculator</h2><div class="bfx-body" id="calcFaqB"><p><b>What does it count?</b> How many points your stock brings in the Alliance Duel and in Turbo Turtle on each day of the week, and how many chests you open.</p><p><b>How do I use it?</b> Pick a day, open a group, tap an item and enter how many you have. The points are counted at once. To spend only a part on that day, lower the number in “Spending this day”: the rest can be spent on another day with the “Spend” button. Everything you enter is kept until you press “Reset”.</p><p><b>What does “both events” mean?</b> On that day the item scores in the Duel and in Turbo Turtle at once. That is the best time to spend it. The daily themes are covered in the <a href='/en/guides/alliance-duel/'>Alliance Duel</a> and <a href='/en/guides/turbo-turtle/'>Turbo Turtle</a> guides.</p><p><b>How do I count soldiers?</b> Enter how many soldiers of each level you train that day. Promoting to a higher level scores too: enter it in the row of the new level.</p><p><b>Where do the numbers come from?</b> From the task screens in the game. Turbo Turtle points marked ×2 are shown already doubled. Turbo Turtle points for soldiers are known only for level 9 so far.</p></div></section>
   </div></section>
 
   <!-- PLAYER PAGE -->
@@ -3851,6 +3862,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=e7d0f21bce"></script>
+<script src="/app.js?v=5a3e498a66"></script>
 </body>
 </html>

@@ -745,6 +745,16 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-lines.calc-sum div{align-items:center}
 .calc-chips.c7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .calc-chips.c7 button{font-family:var(--body)}
+.calc-chips.c7 button.wk-now{background-image:radial-gradient(circle at 50% calc(100% - 7px),currentColor 2.5px,transparent 3px)}
+.wk-sub{display:contents}
+.wk-rest{flex:none}
+.wk-bar{display:none}
+@media (max-width:860px){
+  .wk-bar{display:flex;flex-wrap:wrap;justify-content:space-around;gap:2px 16px;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;margin-right:64px;padding:8px 12px;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-2);font-size:var(--fs-s);color:var(--muted)}
+  .wk-bar b{font-family:var(--mono);color:var(--fg)}
+  body:has(#nav:not([hidden])) .wk-bar{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
 .wk-g>summary,.wk-it>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:44px}
 .wk-g>summary::-webkit-details-marker,.wk-it>summary::-webkit-details-marker{display:none}
 .wk-g>summary::after,.wk-it>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0}
@@ -3376,7 +3386,7 @@ body.work .panel{box-shadow:none}
     <div class="calc-top">
     <div class="calc-head">
       <h1 class="vt" data-i18n="calc_h">Калькулятор очков недели Tiles Survive</h1>
-      <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Дуэль союза и Турбочерепашка. Впишите запасы один раз и распределите их по дням: увидите очки и сундуки в обоих событиях.</p>
+      <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Дуэль союза и Турбочерепашка. Впишите запасы, и очки с сундуками в обоих событиях посчитаются сразу.</p>
     </div>
     <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
@@ -3554,9 +3564,10 @@ body.work .panel{box-shadow:none}
           <div class="calc-hd"><h3 data-i18n="calc_w_day_h">День недели</h3></div>
           <div class="calc-chips c7" id="calcWDays"></div>
           <p class="hint m0" id="calcWTheme"></p>
-          <button class="btn ghost calc-wide" type="button" id="calcWAll" data-i18n="calc_w_all_day" hidden>Потратить сегодня всё, что в зачёт</button>
+          <button class="btn ghost calc-wide" type="button" id="calcWAll" data-i18n="calc_w_all_day" hidden>Потратить в этот день все остатки</button>
         </div>
         <div id="calcWRows" class="calc-l"></div>
+        <div class="wk-bar" id="calcWBar" aria-hidden="true"></div>
       </div>
       <div class="calc-r">
         <div class="calc-res main" id="calcWDBox" aria-live="polite"><div class="calc-sub" data-i18n="calc_w_d_h">Дуэль союза, очки за день</div><div class="calc-big" id="calcWDNeed"></div><div class="wk-chest" id="calcWDChest"></div><div class="calc-miss" id="calcWDMiss"></div></div>
@@ -3573,7 +3584,7 @@ body.work .panel{box-shadow:none}
     <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>Цена в игре может отличаться на несколько процентов из-за ваших бонусов. Производство, дома и стелы пока не считаем.</p>
     <p class="hint m0" id="calcWNote" data-i18n="calc_w_note" hidden>Очки Черепашки с отметкой ×2 указаны уже удвоенными. Очки за солдат в Черепашке пока известны только для 9 уровня.</p>
     <p class="hint m0" data-i18n="calc_note">Данные версии игры 2.6.200. Перед большими тратами сверяйте цену в игре.</p>
-    <section class="panel calc-p map-faq map-faq-side" id="calcFaq"><h2 id="calcFaqH">Как пользоваться калькулятором очков недели</h2><div class="bfx-body" id="calcFaqB"><p><b>Что он считает?</b> Сколько очков ваши запасы принесут в Дуэли союза и в Турбочерепашке в каждый день недели, и сколько сундуков вы откроете.</p><p><b>Как им пользоваться?</b> Раскройте раздел, нажмите на предмет и впишите, сколько его у вас есть. Потом выберите день и укажите, сколько тратите. Остаток сам перейдёт на другие дни.</p><p><b>Что значит «оба события»?</b> В этот день предмет приносит очки сразу и в Дуэли, и в Черепашке. Такие траты самые выгодные. Темы дней разобраны в гайдах <a href='/gaidy/duel-soyuza/'>«Дуэль союза»</a> и <a href='/gaidy/turbocherepashka/'>«Турбочерепашка»</a>.</p><p><b>Как считать солдат?</b> Впишите, сколько солдат каждого уровня обучите за день. Перевод на уровень выше тоже даёт очки: его вписывайте в строку нового уровня.</p><p><b>Откуда числа?</b> С экранов заданий в игре. Очки Черепашки с отметкой ×2 указаны уже удвоенными. Очки за солдат в Черепашке пока известны только для 9 уровня.</p></div></section>
+    <section class="panel calc-p map-faq map-faq-side" id="calcFaq"><h2 id="calcFaqH">Как пользоваться калькулятором очков недели</h2><div class="bfx-body" id="calcFaqB"><p><b>Что он считает?</b> Сколько очков ваши запасы принесут в Дуэли союза и в Турбочерепашке в каждый день недели, и сколько сундуков вы откроете.</p><p><b>Как им пользоваться?</b> Выберите день, раскройте раздел, нажмите на предмет и впишите, сколько его у вас есть. Очки посчитаются сразу. Если хотите потратить в этот день только часть, уменьшите число в поле «Трачу в этот день»: остаток можно потратить в другой день кнопкой «Потратить». Всё введённое сохраняется, пока вы не нажмёте «Сбросить».</p><p><b>Что значит «оба события»?</b> В этот день предмет приносит очки сразу и в Дуэли, и в Черепашке. Такие траты самые выгодные. Темы дней разобраны в гайдах <a href='/gaidy/duel-soyuza/'>«Дуэль союза»</a> и <a href='/gaidy/turbocherepashka/'>«Турбочерепашка»</a>.</p><p><b>Как считать солдат?</b> Впишите, сколько солдат каждого уровня обучите за день. Перевод на уровень выше тоже даёт очки: его вписывайте в строку нового уровня.</p><p><b>Откуда числа?</b> С экранов заданий в игре. Очки Черепашки с отметкой ×2 указаны уже удвоенными. Очки за солдат в Черепашке пока известны только для 9 уровня.</p></div></section>
   </div></section>
 
   <!-- PLAYER PAGE -->
@@ -3851,6 +3862,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=e7d0f21bce"></script>
+<script src="/app.js?v=5a3e498a66"></script>
 </body>
 </html>
