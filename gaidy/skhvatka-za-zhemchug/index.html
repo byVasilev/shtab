@@ -743,6 +743,51 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
 .calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
 .calc-lines.calc-sum div{align-items:center}
+.calc-chips.c7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calc-chips.c7 button{font-family:var(--body)}
+.wk-g>summary,.wk-it>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:44px}
+.wk-g>summary::-webkit-details-marker,.wk-it>summary::-webkit-details-marker{display:none}
+.wk-g>summary::after,.wk-it>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0}
+.wk-g[open]>summary::after,.wk-it[open]>summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
+.wk-g>summary h3{flex:1;margin:0;font:400 var(--fs-l)/1.2 var(--display)}
+.wk-g{display:block}
+.wk-g[open]>summary{margin-bottom:8px}
+.wk-g>.hint{margin-bottom:8px}
+.wk-g>summary .wk-p,.wk-g>summary .wk-st{text-align:right}
+.wk-rows{display:grid;gap:0}
+.wk-it{border-top:1px solid var(--line)}
+.wk-rows>.wk-it:first-child{border-top:0}
+.wk-it>summary{padding:8px 0}
+.wk-ic{width:32px;height:32px;flex:none;object-fit:contain}
+.wk-nm{flex:1;min-width:0;display:grid;gap:2px}
+.wk-nm b,.wk-row.s b{font-size:var(--fs-m);line-height:1.3}
+.wk-nm .u,.wk-row.s .u{color:var(--muted);font-weight:500}
+.wk-st,.wk-hint{font-size:var(--fs-s);color:var(--muted)}
+.wk-p{font-size:var(--fs-s);font-weight:700;color:var(--teal)}
+.wk-row{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:4px 0 16px}
+.wk-row>.wk-tags,.wk-row>.wk-hint,.wk-row>.wk-o,.wk-one{grid-column:1/-1}
+.wk-tags{display:flex;flex-wrap:wrap;gap:4px}
+.wk-tag{white-space:nowrap;display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r-pill);font:600 var(--fs-xs)/1 var(--body);background:var(--panel-2);color:var(--muted)}
+.wk-tag.b{background:var(--teal-soft);color:var(--teal)}
+.wk-tag.dbl{background:var(--warn-fill);color:var(--on-warn)}
+.wk-o{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;font-size:var(--fs-s);color:var(--muted)}
+.wk-o b{font-family:var(--mono);color:var(--fg)}
+.wk-row.s{grid-template-columns:minmax(0,1fr) 96px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.wk-row.s:first-child{border-top:0}
+.wk-row.s label{display:flex;align-items:center;gap:8px;min-width:0}
+.wk-row.s .wk-ic{width:28px;height:28px}
+.wk-low{padding-top:8px;border-top:1px solid var(--line)}
+.wk-low>summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.wk-chest{display:flex;gap:4px}
+.wk-chest i{flex:1;height:10px;border-radius:var(--r-pill);background:var(--panel-3)}
+.wk-chest i.on{background:var(--grass)}
+.wk-week{display:grid;gap:0;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
+.wk-week div{display:grid;grid-template-columns:48px 1fr 1fr;gap:8px;padding:8px;border-radius:var(--r-s)}
+.wk-week b{font-family:var(--mono);text-align:right}
+.wk-week .h{color:var(--muted);font-weight:700}
+.wk-week .h span:not(:first-child){text-align:right}
+.wk-week .cur{background:var(--teal-soft)}
+.wk-week .sum{border-top:1px solid var(--line);border-radius:0;font-size:var(--fs-m)}
 @media (max-width:640px){.calc-art{width:72px;height:72px}}
 @media (min-width:861px){.calc-chips.cb{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:860px){.calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
@@ -3558,12 +3603,30 @@ body.work .panel{box-shadow:none}
         <button class="btn ghost calc-wide" id="calcUReset" data-i18n="calc_reset">Сбросить</button>
       </div>
     </div>
+    <div id="calcPWeek" class="calc-grid" hidden>
+      <div class="calc-l">
+        <div class="panel calc-p">
+          <div class="calc-hd"><h3 data-i18n="calc_w_day_h">День недели</h3></div>
+          <div class="calc-chips c7" id="calcWDays"></div>
+          <p class="hint m0" id="calcWTheme"></p>
+          <button class="btn ghost calc-wide" type="button" id="calcWAll" data-i18n="calc_w_all_day" hidden>Потратить сегодня всё, что в зачёт</button>
+        </div>
+        <div id="calcWRows" class="calc-l"></div>
+      </div>
+      <div class="calc-r">
+        <div class="calc-res main" id="calcWDBox" aria-live="polite"><div class="calc-sub" data-i18n="calc_w_d_h">Дуэль союза, очки за день</div><div class="calc-big" id="calcWDNeed"></div><div class="wk-chest" id="calcWDChest"></div><div class="calc-miss" id="calcWDMiss"></div></div>
+        <div class="calc-res main" id="calcWTBox" aria-live="polite"><div class="calc-sub" data-i18n="calc_w_t_h">Турбочерепашка, очки этапа</div><div class="calc-big" id="calcWTNeed"></div><div class="wk-chest" id="calcWTChest"></div><div class="calc-miss" id="calcWTMiss"></div></div>
+        <div class="calc-res"><div class="calc-sub" data-i18n="calc_w_week_h">Вся неделя</div><div class="wk-week" id="calcWWeek"></div></div>
+        <button class="btn ghost calc-wide" type="button" id="calcWReset" data-i18n="calc_reset">Сбросить</button>
+      </div>
+    </div>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Ведёте союз? Очередь бафов, рейды и битву союзов можно держать в одном месте.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Подключить свой союз</button>
     </div>
     <p class="hint m0" id="calcGNote" data-i18n="calc_g_note" hidden>Сверхсплав (уровни 81–200) пока не считаем.</p>
     <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>Цена в игре может отличаться на несколько процентов из-за ваших бонусов. Производство, дома и стелы пока не считаем.</p>
+    <p class="hint m0" id="calcWNote" data-i18n="calc_w_note" hidden>Очки Черепашки с отметкой ×2 указаны уже удвоенными. Очки за солдат в Черепашке пока известны только для 9 уровня.</p>
     <p class="hint m0" data-i18n="calc_note">Данные версии игры 2.6.200. Перед большими тратами сверяйте цену в игре.</p>
     <section class="panel calc-p map-faq map-faq-side" id="calcFaq" hidden><h2 id="calcFaqH"></h2><div class="bfx-body" id="calcFaqB"></div></section>
   </div></section></template>
@@ -3843,6 +3906,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=6fcc444df1"></script>
+<script src="/app.js?v=e7d0f21bce"></script>
 </body>
 </html>
