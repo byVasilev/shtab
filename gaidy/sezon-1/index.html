@@ -742,6 +742,10 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-hi .ico{margin:0;vertical-align:0}
 .calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
 .calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-f label:has(.calc-lic){display:flex;align-items:center;gap:6px;min-width:0}
+.calc-lic{width:24px;height:24px;flex:none;object-fit:contain}
+.calc-3 .calc-f label:has(.calc-lic){flex-direction:column;align-items:flex-start;gap:2px}
+.calc-3 .calc-lic{width:30px;height:30px}
 .calc-lines.calc-sum div{align-items:center}
 .calc-chips.c7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .calc-chips.c7 button{font-family:var(--body)}
@@ -3432,7 +3436,7 @@ body.work .panel{box-shadow:none}
 <h3> Прогресс за сезон</h3><p>Это календарь штата. Каждый новый блок открывает задания на 2–3 дня. Если штат выполняет их вместе, награды получают все. Заходите каждую неделю и жертвуйте ресурсы.</p></section>
 <section id="laki"><h2>Лаки до SSR</h2><p>Главный геройский приз сезона — повышение <b>Лаки</b> из SR в SSR. Лаки — стрелок из фракции воздухоплавателей.</p>
 <div><div><span>SR</span>10 золотых звёзд</div><span>➜</span><div><span>SSR</span>6 звёзд, навсегда</div></div>
-<div><table><tbody><tr><td>Здание</td><td>кабина экипажа 26-го уровня</td></tr><tr><td>Материалы</td><td>50 медалей повышения — все приходят при устойчивости 6500</td></tr><tr><td>Навыки</td><td>усиливаются один активный и один пассивный навык; автоатака и затраты энергии не меняются</td></tr><tr><td>Книги</td><td>уровни навыков сбрасываются, потраченные книги возвращаются письмом полностью</td></tr><tr><td>Дальше</td><td>фрагменты на звёзды SSR дороже: 7-я звезда — 540, 8-я — 600</td></tr></tbody></table></div>
+<div><table><tbody><tr><td>Здание</td><td>кабина экипажа 26-го уровня</td></tr><tr><td>Материалы</td><td>50 медалей повышения — все приходят при устойчивости 6500</td></tr><tr><td>Навыки</td><td>усиливаются один активный и один пассивный навык; автоатака и затраты энергии не меняются</td></tr><tr><td><span><span><img src="/art/web/guides/it/book.webp" alt="" width="24" height="24" loading="lazy"></span><span>Книги</span></span></td><td>уровни навыков сбрасываются, потраченные книги возвращаются письмом полностью</td></tr><tr><td>Дальше</td><td>фрагменты на звёзды SSR дороже: 7-я звезда — 540, 8-я — 600</td></tr></tbody></table></div>
 <p>Чем Лаки полезна: она опытная охотница. Её пассивный навык снижает расход выносливости шефа на атаку заражённых и увеличивает урон по ним, оба бонуса растут с уровнем навыка. Обычно его качают до 21–23 уровня. Выносливость копится максимум до 200, поэтому каждая сэкономленная единица — это лишние атаки по заражённым.</p>
 <div><span></span><div><b>Книги работают дважды</b>Повышайте Лаки в день героев Дуэли союзов. Сначала вложите все книги в Лаки SR и наберите очки, потом повысьте её до SSR. Книги вернутся, и их можно потратить на очки ещё раз.</div></div>
 </section>
@@ -3519,7 +3523,7 @@ body.work .panel{box-shadow:none}
           <div class="calc-chips" id="calcGoalBooks"></div>
         </div>
         <div class="panel calc-p">
-          <div class="calc-f"><label for="calcBooks" data-i18n="calc_sk_have">Книг навыков есть</label><input class="calc-in" id="calcBooks" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="calc-f"><label for="calcBooks"><img class="calc-lic" src="/art/web/res/it-book.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_sk_have">Книг навыков есть</span></label><input class="calc-in" id="calcBooks" type="number" inputmode="numeric" min="0" placeholder="0"></div>
         </div>
       </div>
       <div class="calc-r">
@@ -3550,9 +3554,9 @@ body.work .panel{box-shadow:none}
           <div class="calc-chips" id="calcGLvChips"></div>
           <span class="eyebrow" data-i18n="calc_g_scraps">Есть обломков</span>
           <div class="calc-3">
-            <div class="calc-f"><label for="calcGBlue" data-i18n="calc_g_blue">Синие</label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-            <div class="calc-f"><label for="calcGPur" data-i18n="calc_g_pur">Фиолетовые</label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-            <div class="calc-f"><label for="calcGOr" data-i18n="calc_g_or">Оранжевые</label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGBlue"><img class="calc-lic" src="/art/web/res/it-scrap-blue.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_blue">Синие</span></label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGPur"><img class="calc-lic" src="/art/web/res/it-scrap-purple.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_pur">Фиолетовые</span></label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGOr"><img class="calc-lic" src="/art/web/res/it-scrap-gold.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_or">Оранжевые</span></label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           </div>
           <p class="hint m0" data-i18n="calc_g_scr_hint">Синий обломок даёт 100 опыта, фиолетовый 400, оранжевый 2 000.</p>
         </div>
@@ -3565,7 +3569,7 @@ body.work .panel{box-shadow:none}
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStGoal" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStGoal" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStGoal" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
           </div>
           <div class="calc-chips" id="calcGStChips"></div>
-          <div class="calc-f"><label for="calcGDup" data-i18n="calc_g_dup">Есть дубликатов</label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="calc-f"><label for="calcGDup"><img class="calc-lic" src="/art/web/res/it-alloy.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_dup">Есть дубликатов</span></label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           <p class="hint m0" data-i18n="calc_g_dup_hint">Дубликат — такая же вещь из сплава: шлем к шлему, броня к броне.</p>
         </div>
       </div>
@@ -3936,6 +3940,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=86a032e088"></script>
+<script src="/app.js?v=fb13be8548"></script>
 </body>
 </html>

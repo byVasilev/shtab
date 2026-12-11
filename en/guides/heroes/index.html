@@ -742,6 +742,10 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-hi .ico{margin:0;vertical-align:0}
 .calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
 .calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-f label:has(.calc-lic){display:flex;align-items:center;gap:6px;min-width:0}
+.calc-lic{width:24px;height:24px;flex:none;object-fit:contain}
+.calc-3 .calc-f label:has(.calc-lic){flex-direction:column;align-items:flex-start;gap:2px}
+.calc-3 .calc-lic{width:30px;height:30px}
 .calc-lines.calc-sum div{align-items:center}
 .calc-chips.c7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .calc-chips.c7 button{font-family:var(--body)}
@@ -3424,7 +3428,7 @@ Next: Velmora</p>
 <h3>Three kinds of recruitment</h3><div><div><span></span><b>Limited</b><span>“Wish hero”: one hero has a boosted chance, for example Undine. A legendary hero is guaranteed within 30 recruits. It runs for a limited time.</span></div><div><span></span><b>Advanced</b><span>A legendary hero is guaranteed within 60 recruits. It also runs on a timer.</span></div><div><span></span><b>Standard</b><span>It sometimes has free tries; their number shows above the Free Recruit button.</span></div></div>
 <p>Each kind uses its own tickets. Ten tries at once cost 9 tickets instead of 10. The “Remaining” line shows how many recruits are left to the guarantee. The Prize Pool button on the right shows who can drop.</p></section>
 <section id="prokachka"><h2>Upgrades: three tracks</h2><p>These are three separate resources. One does not replace another, and that is the key thing to understand about upgrades.</p>
-<div><div><span></span><b>Hero XP → level</b><span>Base stats. The level cap is set by the Power Plant.</span></div><div><span></span><b>Shards → stars</b><span>Unlocking the hero and stars. At 8 stars the talent unlocks.</span></div><div><span></span><b>Skill books → skills</b><span>Levels of the four skills. The Hero Academy makes books every day.</span></div></div>
+<div><div><span></span><b>Hero XP → level</b><span>Base stats. The level cap is set by the Power Plant.</span></div><div><span><img src="/art/web/guides/it/shard-leg.webp" alt="" width="24" height="24" loading="lazy"></span><b>Shards → stars</b><span>Unlocking the hero and stars. At 8 stars the talent unlocks.</span></div><div><span><img src="/art/web/guides/it/book.webp" alt="" width="24" height="24" loading="lazy"></span><b>Skill books → skills</b><span>Levels of the four skills. The Hero Academy makes books every day.</span></div></div>
 <h3>Stars</h3><p>A hero has 10 stars and each one costs more. For SSR the first star is 15 shards, the tenth 360, all ten 1,990. For X-SSR the first star is 24 shards, all ten 3,049. The <a href="/en/hero-calculator/">hero calculator</a> on its Stars tab shows how many shards you need for any star.</p>
 <div><table><thead><tr><th>Star</th><th>SSR, shards</th><th>X-SSR, shards</th><th>Skill cap</th></tr></thead><tbody><tr><td>1</td><td>15</td><td>24</td><td>5</td></tr><tr><td>2</td><td>40</td><td>70</td><td>10</td></tr><tr><td>3</td><td>105</td><td>165</td><td>15</td></tr><tr><td>4</td><td>150</td><td>240</td><td>20</td></tr><tr><td>5</td><td>180</td><td>300</td><td>20</td></tr><tr><td>6</td><td>240</td><td>360</td><td>25</td></tr><tr><td>7</td><td>270</td><td>420</td><td>25</td></tr><tr><td>8</td><td>300</td><td>450</td><td>30</td></tr><tr><td>9</td><td>330</td><td>480</td><td>35</td></tr><tr><td>10</td><td>360</td><td>540</td><td>40</td></tr><tr><td>Total</td><td>1,990</td><td>3,049</td><td></td></tr></tbody></table></div><p>Stars also cap your skills: with no stars a skill stays at level 1, at 4 stars the cap is 20, at 8 it is 30, at 10 it is 40. SR heroes promoted to SSR need twice as many shards for their SSR stars.</p>
 <h3>Skills and talent</h3><p>A hero has four skills: basic attack, combat skill, passive skill and the <b>talent</b>. SSR skills go to level 40, X-SSR to 50. The talent unlocks at 8 stars and grows with the level of the other skills. The <a href="/en/hero-calculator/">hero calculator</a> on its Skills tab shows how many books you need for any skill level.</p>
@@ -3531,7 +3535,7 @@ Next: Velmora</p>
           <div class="calc-chips" id="calcGoalBooks"></div>
         </div>
         <div class="panel calc-p">
-          <div class="calc-f"><label for="calcBooks" data-i18n="calc_sk_have">Skill books you have</label><input class="calc-in" id="calcBooks" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="calc-f"><label for="calcBooks"><img class="calc-lic" src="/art/web/res/it-book.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_sk_have">Skill books you have</span></label><input class="calc-in" id="calcBooks" type="number" inputmode="numeric" min="0" placeholder="0"></div>
         </div>
       </div>
       <div class="calc-r">
@@ -3562,9 +3566,9 @@ Next: Velmora</p>
           <div class="calc-chips" id="calcGLvChips"></div>
           <span class="eyebrow" data-i18n="calc_g_scraps">Scraps you have</span>
           <div class="calc-3">
-            <div class="calc-f"><label for="calcGBlue" data-i18n="calc_g_blue">Blue</label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-            <div class="calc-f"><label for="calcGPur" data-i18n="calc_g_pur">Purple</label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-            <div class="calc-f"><label for="calcGOr" data-i18n="calc_g_or">Orange</label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGBlue"><img class="calc-lic" src="/art/web/res/it-scrap-blue.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_blue">Blue</span></label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGPur"><img class="calc-lic" src="/art/web/res/it-scrap-purple.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_pur">Purple</span></label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGOr"><img class="calc-lic" src="/art/web/res/it-scrap-gold.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_or">Orange</span></label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           </div>
           <p class="hint m0" data-i18n="calc_g_scr_hint">A blue scrap gives 100 XP, a purple one 400, an orange one 2,000.</p>
         </div>
@@ -3577,7 +3581,7 @@ Next: Velmora</p>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStGoal" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStGoal" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStGoal" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
           </div>
           <div class="calc-chips" id="calcGStChips"></div>
-          <div class="calc-f"><label for="calcGDup" data-i18n="calc_g_dup">Duplicates you have</label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="calc-f"><label for="calcGDup"><img class="calc-lic" src="/art/web/res/it-alloy.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_dup">Duplicates you have</span></label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           <p class="hint m0" data-i18n="calc_g_dup_hint">A duplicate is the same Alloy piece: a helmet for a helmet, armor for armor.</p>
         </div>
       </div>
@@ -3948,6 +3952,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=86a032e088"></script>
+<script src="/app.js?v=fb13be8548"></script>
 </body>
 </html>

@@ -742,6 +742,10 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-hi .ico{margin:0;vertical-align:0}
 .calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
 .calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-f label:has(.calc-lic){display:flex;align-items:center;gap:6px;min-width:0}
+.calc-lic{width:24px;height:24px;flex:none;object-fit:contain}
+.calc-3 .calc-f label:has(.calc-lic){flex-direction:column;align-items:flex-start;gap:2px}
+.calc-3 .calc-lic{width:30px;height:30px}
 .calc-lines.calc-sum div{align-items:center}
 .calc-chips.c7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .calc-chips.c7 button{font-family:var(--body)}
@@ -3409,7 +3413,7 @@ Next: Velmora</p>
 <section id="povyshenie-en"><h2>SSR promotion</h2><p>Chef is the prize hero of <b>Season 3, Advent of Noctis</b>. The purple Chef turns gold and stays that way for good. It works the same way as Lucky and Sergeant in earlier seasons.</p>
 <div><div><span>SR</span>10 stars</div><span>➜</span><div><span>SSR</span>for good</div></div>
 <div><table><tbody><tr><td>Stars</td><td>SR Chef at max, 10 stars</td></tr><tr><td>Lighthouse</td><td>above level 26</td></tr><tr><td>Materials</td><td>Promotion Medals from season goal chests</td></tr><tr><td>Best time</td><td>Thursday, the Alliance Duel hero day</td></tr></tbody></table></div>
-<ol><li><span>1</span><span></span><div><b>Save skill books in advance</b><span>Don't spend them before Thursday, when the promotion opens.</span></div></li><li><span>2</span><span></span><div><b>On Thursday pour all books into Chef</b><span>The books count for Alliance Duel points.</span></div></li><li><span>3</span><span></span><div><b>Promote Chef to SSR</b><span>His skills reset to level 1, and the books come back by mail in full.</span></div></li><li><span>4</span><span></span><div><b>Spend the books again</b><span>The same books bring points twice.</span></div></li></ol>
+<ol><li><span>1</span><span><img src="/art/web/guides/it/book.webp" alt="" width="24" height="24" loading="lazy"></span><div><b>Save skill books in advance</b><span>Don't spend them before Thursday, when the promotion opens.</span></div></li><li><span>2</span><span></span><div><b>On Thursday pour all books into Chef</b><span>The books count for Alliance Duel points.</span></div></li><li><span>3</span><span></span><div><b>Promote Chef to SSR</b><span>His skills reset to level 1, and the books come back by mail in full.</span></div></li><li><span>4</span><span></span><div><b>Spend the books again</b><span>The same books bring points twice.</span></div></li></ol>
 <p>More in the <a href="/en/guides/season-3/">Season 3: Advent of Noctis</a> guide.</p></section>
 <section id="zvezdy-en"><h2>Stars and the 10-star bonus</h2><p><b>Chef has no signature gear</b>, neither as SR nor as SSR. Regular hero gear is enough: HP and DEF first. Below 10 stars there is no SSR promotion and no star bonus.</p>
 <div><table><tbody><tr><td>10-star bonus</td><td><b>Culinary God</b></td></tr><tr><td>Effect</td><td>DEF of all heroes <b>+180</b></td></tr><tr><td>When it works</td><td>always, even when Chef is not in the squad</td></tr></tbody></table></div>
@@ -3504,7 +3508,7 @@ Next: Velmora</p>
           <div class="calc-chips" id="calcGoalBooks"></div>
         </div>
         <div class="panel calc-p">
-          <div class="calc-f"><label for="calcBooks" data-i18n="calc_sk_have">Skill books you have</label><input class="calc-in" id="calcBooks" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="calc-f"><label for="calcBooks"><img class="calc-lic" src="/art/web/res/it-book.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_sk_have">Skill books you have</span></label><input class="calc-in" id="calcBooks" type="number" inputmode="numeric" min="0" placeholder="0"></div>
         </div>
       </div>
       <div class="calc-r">
@@ -3535,9 +3539,9 @@ Next: Velmora</p>
           <div class="calc-chips" id="calcGLvChips"></div>
           <span class="eyebrow" data-i18n="calc_g_scraps">Scraps you have</span>
           <div class="calc-3">
-            <div class="calc-f"><label for="calcGBlue" data-i18n="calc_g_blue">Blue</label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-            <div class="calc-f"><label for="calcGPur" data-i18n="calc_g_pur">Purple</label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-            <div class="calc-f"><label for="calcGOr" data-i18n="calc_g_or">Orange</label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGBlue"><img class="calc-lic" src="/art/web/res/it-scrap-blue.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_blue">Blue</span></label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGPur"><img class="calc-lic" src="/art/web/res/it-scrap-purple.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_pur">Purple</span></label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGOr"><img class="calc-lic" src="/art/web/res/it-scrap-gold.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_or">Orange</span></label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           </div>
           <p class="hint m0" data-i18n="calc_g_scr_hint">A blue scrap gives 100 XP, a purple one 400, an orange one 2,000.</p>
         </div>
@@ -3550,7 +3554,7 @@ Next: Velmora</p>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStGoal" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStGoal" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStGoal" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
           </div>
           <div class="calc-chips" id="calcGStChips"></div>
-          <div class="calc-f"><label for="calcGDup" data-i18n="calc_g_dup">Duplicates you have</label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="calc-f"><label for="calcGDup"><img class="calc-lic" src="/art/web/res/it-alloy.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_dup">Duplicates you have</span></label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           <p class="hint m0" data-i18n="calc_g_dup_hint">A duplicate is the same Alloy piece: a helmet for a helmet, armor for armor.</p>
         </div>
       </div>
@@ -3921,6 +3925,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=86a032e088"></script>
+<script src="/app.js?v=fb13be8548"></script>
 </body>
 </html>

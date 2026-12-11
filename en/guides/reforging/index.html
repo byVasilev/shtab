@@ -742,6 +742,10 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-hi .ico{margin:0;vertical-align:0}
 .calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
 .calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-f label:has(.calc-lic){display:flex;align-items:center;gap:6px;min-width:0}
+.calc-lic{width:24px;height:24px;flex:none;object-fit:contain}
+.calc-3 .calc-f label:has(.calc-lic){flex-direction:column;align-items:flex-start;gap:2px}
+.calc-3 .calc-lic{width:30px;height:30px}
 .calc-lines.calc-sum div{align-items:center}
 .calc-chips.c7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .calc-chips.c7 button{font-family:var(--body)}
@@ -3416,7 +3420,7 @@ Next: Velmora</p>
 <div><table><thead><tr><th>Role</th><th>What to look for</th></tr></thead><tbody><tr><td>Front line that takes the hits (e.g. Nikola)</td><td>damage reduction, auto-attack and active skill damage reduction, health %</td></tr><tr><td>Main damage dealer (e.g. Rosie)</td><td>damage bonus, auto-attack or active skill damage (depending on how the hero hits), crit</td></tr><tr><td>Healer</td><td>healing effect, then survivability</td></tr><tr><td>Hero with a long ultimate cooldown</td><td>armor with −15% active skill cooldown</td></tr></tbody></table></div>
 <h3>From what value a stat is worth keeping</h3><p>A stat works only for the hero who wears the item. The exception is the legendary leggings stat for all allied heroes. Never keep grey or blue lines.</p><div><table><thead><tr><th>Stat</th><th>Who it suits</th><th>Keep</th></tr></thead><tbody><tr><td>Troop attack, defense or health bonus</td><td>any hero</td><td>epic from 4.5%, legendary from 6%</td></tr><tr><td>Attack of heroes of your faction</td><td>any hero of that faction</td><td>epic from 5K</td></tr><tr><td>Defense and health of heroes of your faction</td><td>front-line heroes such as Chef and Nikola</td><td>defense from 1K</td></tr><tr><td>Damage bonus, active skill damage</td><td>your main damage dealer</td><td>any epic or legendary</td></tr><tr><td>Damage reduction, including auto attack and active skill</td><td>front-line heroes such as Chef and Nikola</td><td>any epic or legendary</td></tr><tr><td>Healing effect</td><td>front-line heroes and Rosie</td><td>legendary</td></tr><tr><td>Crit +20 (helmet)</td><td>a hero with crit in the skills</td><td>always</td></tr><tr><td>−15% active skill cooldown (armor)</td><td>any hero</td><td>always</td></tr><tr><td>+10% to all stats of allied heroes (leggings)</td><td>any hero</td><td>always</td></tr></tbody></table></div>
 <div><span></span><div><b>Don't look only at power</b>The window shows whether power went up or down. But an active skill damage bonus may barely change power and still decide the battle. Look at the stat itself and at the hero's role.</div></div></section>
-<section id="en-where"><h2>Where to get hammers and tape</h2><div><div><span></span><b>Reforge hammer</b><span>Needed for every roll. You get it in <a href="/en/guides/rising-legend/">Rising Legend</a> (50 hammers for the team's 1st place in the Arena of Legends), in events and at the recycling center: spare fragments of fully upgraded heroes are exchanged for coins, and coins for hammers.</span></div><div><span></span><b>Reforge tape</b><span>Needed only in advanced reforging, to lock chosen stats. It comes from events.</span></div></div>
+<section id="en-where"><h2>Where to get hammers and tape</h2><div><div><span><img src="/art/web/guides/it/hammer.webp" alt="" width="24" height="24" loading="lazy"></span><b>Reforge hammer</b><span>Needed for every roll. You get it in <a href="/en/guides/rising-legend/">Rising Legend</a> (50 hammers for the team's 1st place in the Arena of Legends), in events and at the recycling center: spare fragments of fully upgraded heroes are exchanged for coins, and coins for hammers.</span></div><div><span><img src="/art/web/guides/it/tape.webp" alt="" width="24" height="24" loading="lazy"></span><b>Reforge tape</b><span>Needed only in advanced reforging, to lock chosen stats. It comes from events.</span></div></div>
 <div><span></span><div><b>Save them for gear day</b>On gear day of Turbo Turtle, hammers and tape bring points. Spent that day, they give you both stats and event rewards.</div></div></section>
 <section id="en-mistakes"><h2>Common mistakes</h2><ul><li><span><b>Reforging backup heroes.</b> Hammers go only to the main squad and only to Alloy you won't replace.</span></li><li><span><b>Tape before 6★.</b> Until all three skills are open and a legendary has appeared, there's nothing to lock.</span></li><li><span><b>Advanced without a reason.</b> While there's nothing to lock, 25 hammers per roll is expensive.</span></li><li><span><b>Chasing a legendary stat for another faction.</b> An epic stat that fits the role is better.</span></li><li><span><b>Reforging before 2 stars.</b> First unlock the stats with <a href="/en/guides/gear/">stars</a>.</span></li></ul></section>
 <section id="en-faq"><h2>FAQ</h2><details><summary>Which gear can be reforged?</summary><p>Only Alloy (and Super Alloy) items with unlocked special stats: from 2 stars.</p></details><details><summary>How much does reforging cost?</summary><p>Basic — 1 hammer. Advanced — 25 hammers, plus 1 tape for each locked stat on each roll.</p></details><details><summary>When does advanced reforging unlock?</summary><p>After 200 reforges. The counter is shared by all items.</p></details><details><summary>When should I spend tape?</summary><p>When the item has 6★ and a legendary “Rare” skill has appeared: lock it and roll advanced reforges.</p></details><details><summary>Will the old stat be lost?</summary><p>No, unless you save the new one. But the hammer is spent either way.</p></details><details><summary>Does reforging survive ascension?</summary><p>Yes. <a href="/en/guides/gear/">Ascension to Super Alloy</a> keeps level, stars and stats.</p></details><details><summary>Where do I get hammers?</summary><p><a href="/en/guides/rising-legend/">Rising Legend</a>, events and the hero fragment recycling center.</p></details></section>
@@ -3492,7 +3496,7 @@ Next: Velmora</p>
           <div class="calc-chips" id="calcGoalBooks"></div>
         </div>
         <div class="panel calc-p">
-          <div class="calc-f"><label for="calcBooks" data-i18n="calc_sk_have">Skill books you have</label><input class="calc-in" id="calcBooks" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="calc-f"><label for="calcBooks"><img class="calc-lic" src="/art/web/res/it-book.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_sk_have">Skill books you have</span></label><input class="calc-in" id="calcBooks" type="number" inputmode="numeric" min="0" placeholder="0"></div>
         </div>
       </div>
       <div class="calc-r">
@@ -3523,9 +3527,9 @@ Next: Velmora</p>
           <div class="calc-chips" id="calcGLvChips"></div>
           <span class="eyebrow" data-i18n="calc_g_scraps">Scraps you have</span>
           <div class="calc-3">
-            <div class="calc-f"><label for="calcGBlue" data-i18n="calc_g_blue">Blue</label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-            <div class="calc-f"><label for="calcGPur" data-i18n="calc_g_pur">Purple</label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-            <div class="calc-f"><label for="calcGOr" data-i18n="calc_g_or">Orange</label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGBlue"><img class="calc-lic" src="/art/web/res/it-scrap-blue.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_blue">Blue</span></label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGPur"><img class="calc-lic" src="/art/web/res/it-scrap-purple.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_pur">Purple</span></label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGOr"><img class="calc-lic" src="/art/web/res/it-scrap-gold.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_or">Orange</span></label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           </div>
           <p class="hint m0" data-i18n="calc_g_scr_hint">A blue scrap gives 100 XP, a purple one 400, an orange one 2,000.</p>
         </div>
@@ -3538,7 +3542,7 @@ Next: Velmora</p>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStGoal" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStGoal" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStGoal" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
           </div>
           <div class="calc-chips" id="calcGStChips"></div>
-          <div class="calc-f"><label for="calcGDup" data-i18n="calc_g_dup">Duplicates you have</label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="calc-f"><label for="calcGDup"><img class="calc-lic" src="/art/web/res/it-alloy.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_dup">Duplicates you have</span></label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           <p class="hint m0" data-i18n="calc_g_dup_hint">A duplicate is the same Alloy piece: a helmet for a helmet, armor for armor.</p>
         </div>
       </div>
@@ -3909,6 +3913,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=86a032e088"></script>
+<script src="/app.js?v=fb13be8548"></script>
 </body>
 </html>

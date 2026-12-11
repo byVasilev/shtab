@@ -742,6 +742,10 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-hi .ico{margin:0;vertical-align:0}
 .calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
 .calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-f label:has(.calc-lic){display:flex;align-items:center;gap:6px;min-width:0}
+.calc-lic{width:24px;height:24px;flex:none;object-fit:contain}
+.calc-3 .calc-f label:has(.calc-lic){flex-direction:column;align-items:flex-start;gap:2px}
+.calc-3 .calc-lic{width:30px;height:30px}
 .calc-lines.calc-sum div{align-items:center}
 .calc-chips.c7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .calc-chips.c7 button{font-family:var(--body)}
@@ -3508,7 +3512,7 @@ Next: Velmora</p>
           <div class="calc-chips" id="calcGoalBooks"></div>
         </div>
         <div class="panel calc-p">
-          <div class="calc-f"><label for="calcBooks" data-i18n="calc_sk_have">Skill books you have</label><input class="calc-in" id="calcBooks" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="calc-f"><label for="calcBooks"><img class="calc-lic" src="/art/web/res/it-book.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_sk_have">Skill books you have</span></label><input class="calc-in" id="calcBooks" type="number" inputmode="numeric" min="0" placeholder="0"></div>
         </div>
       </div>
       <div class="calc-r">
@@ -3539,9 +3543,9 @@ Next: Velmora</p>
           <div class="calc-chips" id="calcGLvChips"></div>
           <span class="eyebrow" data-i18n="calc_g_scraps">Scraps you have</span>
           <div class="calc-3">
-            <div class="calc-f"><label for="calcGBlue" data-i18n="calc_g_blue">Blue</label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-            <div class="calc-f"><label for="calcGPur" data-i18n="calc_g_pur">Purple</label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-            <div class="calc-f"><label for="calcGOr" data-i18n="calc_g_or">Orange</label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGBlue"><img class="calc-lic" src="/art/web/res/it-scrap-blue.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_blue">Blue</span></label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGPur"><img class="calc-lic" src="/art/web/res/it-scrap-purple.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_pur">Purple</span></label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGOr"><img class="calc-lic" src="/art/web/res/it-scrap-gold.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_or">Orange</span></label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           </div>
           <p class="hint m0" data-i18n="calc_g_scr_hint">A blue scrap gives 100 XP, a purple one 400, an orange one 2,000.</p>
         </div>
@@ -3554,7 +3558,7 @@ Next: Velmora</p>
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStGoal" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStGoal" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStGoal" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
           </div>
           <div class="calc-chips" id="calcGStChips"></div>
-          <div class="calc-f"><label for="calcGDup" data-i18n="calc_g_dup">Duplicates you have</label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="calc-f"><label for="calcGDup"><img class="calc-lic" src="/art/web/res/it-alloy.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_dup">Duplicates you have</span></label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           <p class="hint m0" data-i18n="calc_g_dup_hint">A duplicate is the same Alloy piece: a helmet for a helmet, armor for armor.</p>
         </div>
       </div>
@@ -3925,6 +3929,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=86a032e088"></script>
+<script src="/app.js?v=fb13be8548"></script>
 </body>
 </html>

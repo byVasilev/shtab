@@ -742,6 +742,10 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-hi .ico{margin:0;vertical-align:0}
 .calc-res.main{background:linear-gradient(var(--teal-soft),var(--teal-soft)),var(--panel-2);border-color:var(--sel-ring)}
 .calc-ric{width:32px;height:32px;vertical-align:middle;margin-right:8px;object-fit:contain}
+.calc-f label:has(.calc-lic){display:flex;align-items:center;gap:6px;min-width:0}
+.calc-lic{width:24px;height:24px;flex:none;object-fit:contain}
+.calc-3 .calc-f label:has(.calc-lic){flex-direction:column;align-items:flex-start;gap:2px}
+.calc-3 .calc-lic{width:30px;height:30px}
 .calc-lines.calc-sum div{align-items:center}
 .calc-chips.c7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .calc-chips.c7 button{font-family:var(--body)}
@@ -3452,7 +3456,7 @@ body.work .panel{box-shadow:none}
 <section id="povar"><h2>Повар до SSR</h2><p>Главная награда — апгрейд <b>Повара</b> из SR в SSR: фиолетовая карточка навсегда превращается в золотую.</p>
 <div><div><span>SR</span>10 звёзд</div><span>➜</span><div><span>SSR</span>навсегда</div></div>
 <div><table><tbody><tr><td>Звёзды</td><td>Повар SR прокачан до максимума — 10 звёзд</td></tr><tr><td>Маяк</td><td>выше 26-го уровня</td></tr><tr><td>Материалы</td><td>медали повышения из сундуков цели сезона</td></tr><tr><td>Когда</td><td>в четверг, в день героев Дуэли союзов</td></tr></tbody></table></div>
-<ol><li><span>1</span><span></span><div><b>Копите книги навыков заранее</b><span>Придержите запас до дня апгрейда — четверга.</span></div></li><li><span>2</span><span></span><div><b>Четверг: весь запас — Повару</b><span>Потраченные тома засчитаются в Дуэль союзов.</span></div></li><li><span>3</span><span></span><div><b>Жмите повышение</b><span>Умения обнулятся, тома придут обратно почтой.</span></div></li><li><span>4</span><span></span><div><b>Распределите вернувшееся</b><span>Один запас приносит пользу два раза.</span></div></li></ol></section>
+<ol><li><span>1</span><span><img src="/art/web/guides/it/book.webp" alt="" width="24" height="24" loading="lazy"></span><div><b>Копите книги навыков заранее</b><span>Придержите запас до дня апгрейда — четверга.</span></div></li><li><span>2</span><span></span><div><b>Четверг: весь запас — Повару</b><span>Потраченные тома засчитаются в Дуэль союзов.</span></div></li><li><span>3</span><span></span><div><b>Жмите повышение</b><span>Умения обнулятся, тома придут обратно почтой.</span></div></li><li><span>4</span><span></span><div><b>Распределите вернувшееся</b><span>Один запас приносит пользу два раза.</span></div></li></ol></section>
 <section id="propusk"><h2>Пропуск: нужен ли он</h2><p>Донат <b>не обязателен</b>: башня, сова, цель, активности и таблица лидеров бесплатны. Абонемент с недельным пропуском лишь разгоняют строительство.</p></section>
 <section id="etapy"><h2>План по этапам</h2>
 <div><table><thead><tr><th>Этап</th><th>Что делать</th></tr></thead><tbody><tr><td>Старт</td><td>выбрать класс, Маяк и заводы без простоя, первые убийства тёмных врагов, начать кормить сову, захватить ближние города</td></tr><tr><td>Со 2-й недели</td><td>Торговое состязание, Городской конкурс по волнам; не менять союз</td></tr><tr><td>Каждую неделю</td><td>Схватка света и ночи, очки штата для Аркадии, черви вместе с союзом</td></tr><tr><td>Финал</td><td>закрыть достижения, повысить Повара, потратить всё сезонное</td></tr></tbody></table></div></section>
@@ -3533,7 +3537,7 @@ body.work .panel{box-shadow:none}
           <div class="calc-chips" id="calcGoalBooks"></div>
         </div>
         <div class="panel calc-p">
-          <div class="calc-f"><label for="calcBooks" data-i18n="calc_sk_have">Книг навыков есть</label><input class="calc-in" id="calcBooks" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="calc-f"><label for="calcBooks"><img class="calc-lic" src="/art/web/res/it-book.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_sk_have">Книг навыков есть</span></label><input class="calc-in" id="calcBooks" type="number" inputmode="numeric" min="0" placeholder="0"></div>
         </div>
       </div>
       <div class="calc-r">
@@ -3564,9 +3568,9 @@ body.work .panel{box-shadow:none}
           <div class="calc-chips" id="calcGLvChips"></div>
           <span class="eyebrow" data-i18n="calc_g_scraps">Есть обломков</span>
           <div class="calc-3">
-            <div class="calc-f"><label for="calcGBlue" data-i18n="calc_g_blue">Синие</label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-            <div class="calc-f"><label for="calcGPur" data-i18n="calc_g_pur">Фиолетовые</label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-            <div class="calc-f"><label for="calcGOr" data-i18n="calc_g_or">Оранжевые</label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGBlue"><img class="calc-lic" src="/art/web/res/it-scrap-blue.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_blue">Синие</span></label><input class="calc-in" id="calcGBlue" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGPur"><img class="calc-lic" src="/art/web/res/it-scrap-purple.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_pur">Фиолетовые</span></label><input class="calc-in" id="calcGPur" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+            <div class="calc-f"><label for="calcGOr"><img class="calc-lic" src="/art/web/res/it-scrap-gold.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_or">Оранжевые</span></label><input class="calc-in" id="calcGOr" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           </div>
           <p class="hint m0" data-i18n="calc_g_scr_hint">Синий обломок даёт 100 опыта, фиолетовый 400, оранжевый 2 000.</p>
         </div>
@@ -3579,7 +3583,7 @@ body.work .panel{box-shadow:none}
               <div class="calc-stepper"><button class="calc-step" data-cgst="calcGStGoal" data-cd="-1" data-i18n-aria="calc_lower">−</button><input class="calc-in" id="calcGStGoal" type="number" inputmode="numeric" min="0" max="10"><button class="calc-step" data-cgst="calcGStGoal" data-cd="1" data-i18n-aria="calc_higher">+</button></div></div>
           </div>
           <div class="calc-chips" id="calcGStChips"></div>
-          <div class="calc-f"><label for="calcGDup" data-i18n="calc_g_dup">Есть дубликатов</label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div class="calc-f"><label for="calcGDup"><img class="calc-lic" src="/art/web/res/it-alloy.png" alt="" width="22" height="22" loading="lazy"><span data-i18n="calc_g_dup">Есть дубликатов</span></label><input class="calc-in" id="calcGDup" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           <p class="hint m0" data-i18n="calc_g_dup_hint">Дубликат — такая же вещь из сплава: шлем к шлему, броня к броне.</p>
         </div>
       </div>
@@ -3950,6 +3954,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=86a032e088"></script>
+<script src="/app.js?v=fb13be8548"></script>
 </body>
 </html>
