@@ -706,6 +706,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-promo{justify-items:center;text-align:center}
 .calc-head{display:grid;gap:8px}
 .calc-lead{color:var(--muted);font-size:var(--fs-s);line-height:1.45;max-width:62ch;margin:0}
+.calc-guide{font-size:var(--fs-s);line-height:1.45;margin:0}
 .calc-hub{display:grid;gap:24px}
 .calc-group{display:grid;gap:12px}
 .calc-group > h3{font:400 var(--fs-title2)/1.2 var(--display);margin:0}
@@ -3454,7 +3455,7 @@ body.work .panel{box-shadow:none}
     <div class="calc-top">
     <div class="calc-head">
       <h2 class="vt" data-i18n="calc_h">Калькуляторы Tiles Survive</h2>
-      <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Выберите, что посчитать. Всё считается в браузере, без регистрации.</p>
+      <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Выберите, что посчитать. Всё считается в браузере, без регистрации.</p><p class="calc-guide" id="calcGuide" hidden></p>
     </div>
     <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
@@ -3932,6 +3933,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=9c614f48d4"></script>
+<script src="/app.js?v=b79959e382"></script>
 </body>
 </html>

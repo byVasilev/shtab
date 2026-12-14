@@ -706,6 +706,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-promo{justify-items:center;text-align:center}
 .calc-head{display:grid;gap:8px}
 .calc-lead{color:var(--muted);font-size:var(--fs-s);line-height:1.45;max-width:62ch;margin:0}
+.calc-guide{font-size:var(--fs-s);line-height:1.45;margin:0}
 .calc-hub{display:grid;gap:24px}
 .calc-group{display:grid;gap:12px}
 .calc-group > h3{font:400 var(--fs-title2)/1.2 var(--display);margin:0}
@@ -3401,7 +3402,7 @@ Next: Velmora</p>
     <div class="calc-top">
     <div class="calc-head">
       <h1 class="vt" data-i18n="calc_h">Tiles Survive hero star calculator</h1>
-      <p class="calc-lead" id="calcLead" data-i18n="calc_lead">How many shards a hero needs to reach the star you want.</p>
+      <p class="calc-lead" id="calcLead" data-i18n="calc_lead">How many shards a hero needs to reach the star you want.</p><p class="calc-guide" id="calcGuide">Guide: <a href='/en/guides/heroes/'>heroes, stars and levelling</a></p>
     </div>
     <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
@@ -3601,7 +3602,7 @@ Next: Velmora</p>
     <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>The in-game cost may differ by a few percent because of your bonuses. Production buildings, houses and steles are not counted yet.</p>
     <p class="hint m0" id="calcWNote" data-i18n="calc_w_note" hidden>Turbo Turtle points marked ×2 are shown already doubled.</p>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
-    <section class="panel calc-p map-faq map-faq-side" id="calcFaq"><h2 id="calcFaqH">How to use the hero star calculator</h2><div class="bfx-body" id="calcFaqB"><p><b>What does it count?</b> How many shards a hero needs to go from the current star to the one you want.</p><p><b>Are universal shards counted?</b> Yes. Enter the hero shards and universal shards you have and the calculator shows how many are still missing.</p><p><b>Where can I read about heroes?</b> In the <a href='/en/guides/heroes/'>Heroes guide</a>.</p></div></section>
+    <section class="panel calc-p map-faq map-faq-side" id="calcFaq"><h2 id="calcFaqH">How to use the hero star calculator</h2><div class="bfx-body" id="calcFaqB"><p><b>What does it count?</b> How many shards a hero needs to go from the current star to the one you want.</p><p><b>Are universal shards counted?</b> Yes. Enter the hero shards and universal shards you have and the calculator shows how many are still missing.</p><p><b>How many shards does each star cost?</b> The first star costs 15 shards, the second 40, the third 105, the fourth 150, the fifth 180, the sixth 240, the seventh 270, the eighth 300, the ninth 330 and the tenth 360. All ten stars take 1,990 shards. Each star is split into 6 pieces, and the calculator counts down to a single piece.</p><p><b>Does it count X-SSR heroes?</b> No, only SSR, SR and R. X-SSR stars cost more: the first is 24 shards, all ten 3,049.</p><p><b>What do stars give?</b> Stars raise the skill cap: without stars a skill stays at level 1, at 4 stars the cap is 20, at 8 stars 30 and at 10 stars 40. At 8 stars the hero's talent unlocks.</p><p><b>Where should universal shards go?</b> Into your main five. Taking five heroes to 8 stars pays off more than raising everyone a little.</p><p><b>Where can I read about heroes?</b> In the <a href='/en/guides/heroes/'>Heroes guide</a>.</p></div></section>
   </div></section>
 
   <!-- PLAYER PAGE -->
@@ -3879,6 +3880,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=9c614f48d4"></script>
+<script src="/app.js?v=b79959e382"></script>
 </body>
 </html>

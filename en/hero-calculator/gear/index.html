@@ -706,6 +706,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .calc-promo{justify-items:center;text-align:center}
 .calc-head{display:grid;gap:8px}
 .calc-lead{color:var(--muted);font-size:var(--fs-s);line-height:1.45;max-width:62ch;margin:0}
+.calc-guide{font-size:var(--fs-s);line-height:1.45;margin:0}
 .calc-hub{display:grid;gap:24px}
 .calc-group{display:grid;gap:12px}
 .calc-group > h3{font:400 var(--fs-title2)/1.2 var(--display);margin:0}
@@ -3401,7 +3402,7 @@ Next: Velmora</p>
     <div class="calc-top">
     <div class="calc-head">
       <h1 class="vt" data-i18n="calc_h">Tiles Survive gear calculator</h1>
-      <p class="calc-lead" id="calcLead" data-i18n="calc_lead">For Alloy (gold) gear: how many scraps to reach a level and how many duplicates to reach a star.</p>
+      <p class="calc-lead" id="calcLead" data-i18n="calc_lead">For Alloy (gold) gear: how many scraps to reach a level and how many duplicates to reach a star.</p><p class="calc-guide" id="calcGuide">Guides: <a href='/en/guides/gear/'>hero gear</a> and <a href='/en/guides/reforging/'>reforging</a></p>
     </div>
     <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
@@ -3601,7 +3602,7 @@ Next: Velmora</p>
     <p class="hint m0" id="calcUNote" data-i18n="calc_u_note" hidden>The in-game cost may differ by a few percent because of your bonuses. Production buildings, houses and steles are not counted yet.</p>
     <p class="hint m0" id="calcWNote" data-i18n="calc_w_note" hidden>Turbo Turtle points marked ×2 are shown already doubled.</p>
     <p class="hint m0" data-i18n="calc_note">Data from game version 2.6.200. Check the cost in the game before spending a lot.</p>
-    <section class="panel calc-p map-faq map-faq-side" id="calcFaq"><h2 id="calcFaqH">How to use the gear calculator</h2><div class="bfx-body" id="calcFaqB"><p><b>What does it count?</b> How much XP and how many scraps an Alloy (gold) piece needs to reach a level, up to 80, and how many duplicates it needs to reach a star, up to 10.</p><p><b>Can I count a whole hero or squad?</b> Yes. Choose how many pieces to count: one piece, a hero or a squad.</p><p><b>Does it count what I already have?</b> Yes. Enter the scraps and duplicates you have and the calculator shows how many are missing.</p><p><b>Where can I read about gear?</b> In the guides <a href='/en/guides/gear/'>Hero gear</a> and <a href='/en/guides/reforging/'>Gear reforging</a>.</p></div></section>
+    <section class="panel calc-p map-faq map-faq-side" id="calcFaq"><h2 id="calcFaqH">How to use the gear calculator</h2><div class="bfx-body" id="calcFaqB"><p><b>What does it count?</b> How much XP and how many scraps an Alloy (gold) piece needs to reach a level, up to 80, and how many duplicates it needs to reach a star, up to 10.</p><p><b>Can I count a whole hero or squad?</b> Yes. Choose how many pieces to count: one piece, a hero or a squad.</p><p><b>Does it count what I already have?</b> Yes. Enter the scraps and duplicates you have and the calculator shows how many are missing.</p><p><b>How much does one piece take?</b> From level 1 to 80 it takes 1,592,200 XP. A blue scrap gives 100 XP, a purple one 400 and an orange one 2,000. Ten stars take 25 duplicates.</p><p><b>What do stars unlock?</b> Special stats unlock at 2, 4 and 6 stars, and at 10 stars the piece is ready to ascend.</p><p><b>In what order should I upgrade?</b> First collect Alloy pieces for your main squad: 5 helmets, 5 armors and 5 leggings. Then raise stars in steps: all 15 pieces to 2 stars, then to 4, then to 6.</p><p><b>Where can I read about gear?</b> In the guides <a href='/en/guides/gear/'>Hero gear</a> and <a href='/en/guides/reforging/'>Gear reforging</a>.</p></div></section>
   </div></section>
 
   <!-- PLAYER PAGE -->
@@ -3879,6 +3880,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=9c614f48d4"></script>
+<script src="/app.js?v=b79959e382"></script>
 </body>
 </html>
