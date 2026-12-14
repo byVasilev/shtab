@@ -3411,7 +3411,7 @@ body.work .panel{box-shadow:none}
       <button role="tab" id="calcTBooks" data-calc="books" data-i18n="calc_tab_books">Навыки</button>
       <button role="tab" id="calcTGear" data-calc="gear" data-i18n="calc_tab_gear">Снаряжение</button>
     </div>
-    <div id="calcPStars" class="calc-grid" hidden>
+    <template data-lazy><div id="calcPStars" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
           <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_now_h">Сейчас у героя</h3></div>
@@ -3445,8 +3445,8 @@ body.work .panel{box-shadow:none}
         </div>
         <button class="btn ghost calc-wide" id="calcSReset" data-i18n="calc_reset">Сбросить</button>
       </div>
-    </div>
-    <div id="calcPBooks" class="calc-grid" hidden>
+    </div></template>
+    <template data-lazy><div id="calcPBooks" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
           <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><h3 data-i18n="calc_sk_h">Уровни навыков сейчас</h3></div>
@@ -3474,7 +3474,7 @@ body.work .panel{box-shadow:none}
         </div>
         <button class="btn ghost calc-wide" id="calcBReset" data-i18n="calc_reset">Сбросить</button>
       </div>
-    </div>
+    </div></template>
     <div id="calcPGear" class="calc-grid">
       <div class="calc-l">
         <div class="panel calc-p">
@@ -3531,7 +3531,7 @@ body.work .panel{box-shadow:none}
         <button class="btn ghost calc-wide" id="calcGReset" data-i18n="calc_reset">Сбросить</button>
       </div>
     </div>
-    <div id="calcPBuild" class="calc-grid" hidden>
+    <template data-lazy><div id="calcPBuild" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
           <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-build"/></svg></span><h3 data-i18n="calc_u_bld_h">Здание</h3></div>
@@ -3572,8 +3572,8 @@ body.work .panel{box-shadow:none}
         </div>
         <button class="btn ghost calc-wide" id="calcUReset" data-i18n="calc_reset">Сбросить</button>
       </div>
-    </div>
-    <div id="calcPWeek" class="calc-grid" hidden>
+    </div></template>
+    <template data-lazy><div id="calcPWeek" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
           <button class="btn ghost sm wk-how" type="button" id="calcWHow"><span class="how-q" aria-hidden="true">?</span><span data-i18n="calc_w_how">Показать, как пользоваться</span></button>
@@ -3592,7 +3592,7 @@ body.work .panel{box-shadow:none}
         <div class="calc-res"><div class="calc-sub" data-i18n="calc_w_week_h">Вся неделя</div><div class="wk-week" id="calcWWeek"></div></div>
         <button class="btn ghost calc-wide" type="button" id="calcWReset" data-i18n="calc_reset">Сбросить</button>
       </div>
-    </div>
+    </div></template>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Ведёте союз? Очередь бафов, рейды и битву союзов можно держать в одном месте.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Подключить свой союз</button>

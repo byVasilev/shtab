@@ -3411,7 +3411,7 @@ Next: Velmora</p>
       <button role="tab" id="calcTBooks" data-calc="books" data-i18n="calc_tab_books">Skills</button>
       <button role="tab" id="calcTGear" data-calc="gear" data-i18n="calc_tab_gear">Gear</button>
     </div>
-    <div id="calcPStars" class="calc-grid" hidden>
+    <template data-lazy><div id="calcPStars" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
           <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-cstar"/></svg></span><h3 data-i18n="calc_now_h">Your hero now</h3></div>
@@ -3445,8 +3445,8 @@ Next: Velmora</p>
         </div>
         <button class="btn ghost calc-wide" id="calcSReset" data-i18n="calc_reset">Reset</button>
       </div>
-    </div>
-    <div id="calcPBooks" class="calc-grid" hidden>
+    </div></template>
+    <template data-lazy><div id="calcPBooks" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
           <div class="calc-hd"><span class="calc-hi"><svg class="ico t-teal" aria-hidden="true"><use href="#i-book"/></svg></span><h3 data-i18n="calc_sk_h">Skill levels now</h3></div>
@@ -3474,8 +3474,8 @@ Next: Velmora</p>
         </div>
         <button class="btn ghost calc-wide" id="calcBReset" data-i18n="calc_reset">Reset</button>
       </div>
-    </div>
-    <div id="calcPGear" class="calc-grid" hidden>
+    </div></template>
+    <template data-lazy><div id="calcPGear" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
           <div class="calc-hd"><span class="calc-hi"><svg class="ico t-vyt" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="calc_g_count_h">How many pieces to count</h3></div>
@@ -3530,8 +3530,8 @@ Next: Velmora</p>
         </div>
         <button class="btn ghost calc-wide" id="calcGReset" data-i18n="calc_reset">Reset</button>
       </div>
-    </div>
-    <div id="calcPBuild" class="calc-grid" hidden>
+    </div></template>
+    <template data-lazy><div id="calcPBuild" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
           <div class="calc-hd"><span class="calc-hi"><svg class="ico t-brick" aria-hidden="true"><use href="#i-build"/></svg></span><h3 data-i18n="calc_u_bld_h">Building</h3></div>
@@ -3572,8 +3572,8 @@ Next: Velmora</p>
         </div>
         <button class="btn ghost calc-wide" id="calcUReset" data-i18n="calc_reset">Reset</button>
       </div>
-    </div>
-    <div id="calcPWeek" class="calc-grid" hidden>
+    </div></template>
+    <template data-lazy><div id="calcPWeek" class="calc-grid" hidden>
       <div class="calc-l">
         <div class="panel calc-p">
           <button class="btn ghost sm wk-how" type="button" id="calcWHow"><span class="how-q" aria-hidden="true">?</span><span data-i18n="calc_w_how">Show me how to use it</span></button>
@@ -3592,7 +3592,7 @@ Next: Velmora</p>
         <div class="calc-res"><div class="calc-sub" data-i18n="calc_w_week_h">The whole week</div><div class="wk-week" id="calcWWeek"></div></div>
         <button class="btn ghost calc-wide" type="button" id="calcWReset" data-i18n="calc_reset">Reset</button>
       </div>
-    </div>
+    </div></template>
     <div class="panel calc-p calc-promo" id="calcPromo" hidden>
       <p class="m0" data-i18n="calc_promo">Running an alliance? Keep the buff queue, raids and alliance battles in one place.</p>
       <button class="btn bolt" data-goauth="create" data-i18n="land_cta_create">Add your alliance</button>
