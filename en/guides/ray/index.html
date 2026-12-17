@@ -2871,6 +2871,7 @@ body.work .panel{box-shadow:none}
         <button data-ot="people"><svg><use href="#i-user"/></svg><span class="lg" data-i18n="own_tab_people">Players</span><span class="sh" data-i18n="own_tab_people_s">Players</span></button>
         <button data-ot="stats"><svg><use href="#i-chart"/></svg><span class="lg" data-i18n="own_tab_stats">Statistics</span><span class="sh" data-i18n="own_tab_stats_s">Stats</span></button>
         <button data-ot="visits"><svg><use href="#i-eye"/></svg><span class="lg" data-i18n="own_tab_visits">Visits</span><span class="sh" data-i18n="own_tab_visits_s">Visits</span></button>
+        <button data-ot="search"><svg><use href="#i-globe"/></svg><span class="lg" data-i18n="own_tab_search">Google & Yandex</span><span class="sh" data-i18n="own_tab_search_s">Search</span></button>
         <button data-ot="inbox"><svg><use href="#i-msg"/></svg><span class="lg" data-i18n="own_tab_inbox">Messages</span><span class="sh" data-i18n="own_tab_inbox_s">Inbox</span><span class="dotn" id="inboxCnt" hidden></span></button>
         <button data-ot="cast"><svg><use href="#i-send"/></svg><span class="lg" data-i18n="own_tab_cast">Broadcast</span><span class="sh" data-i18n="own_tab_cast_s">Notify</span></button>
       </nav>
@@ -3778,6 +3779,7 @@ Next: Velmora</p>
     </div>
     <div class="stack" id="ownStatsTab" hidden style="gap:16px"></div>
     <div class="stack" id="ownVisits" hidden style="gap:16px"></div>
+    <div class="stack" id="ownSearch" hidden style="gap:16px"></div>
     <div class="panel pad" id="ownInbox" hidden><div class="inbox-tools"><input class="inp" id="inboxQ" type="search" maxlength="40" data-i18n-ph="inb_q" data-i18n-aria="inb_q"><div class="chips inbox-f" role="group" id="inboxF"></div></div><div class="fb-list" id="inboxList"></div></div>
     <div class="panel pad stack" id="ownCast" hidden>
       <h3><svg width="20" height="20" aria-hidden="true" class="t-vyt"><use href="#i-bell"/></svg><span data-i18n="cast_h">Notify service users</span></h3>
@@ -3962,6 +3964,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=764fddc98a"></script>
+<script src="/app.js?v=3704b8ef9b"></script>
 </body>
 </html>
