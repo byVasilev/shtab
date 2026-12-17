@@ -1917,6 +1917,8 @@ details.guide .tr-note{padding:0 20px 12px}
 @media (max-width:640px){.own{grid-template-columns:1fr;padding:16px 16px}.own .side{grid-row:auto;grid-column:1;justify-content:flex-start}}
 /* owner panel: one header with Refresh and Settings, search with sorting, compact alliance rows */
 .own-head .own-tools{display:flex;flex-wrap:wrap;gap:8px}
+.seg.own-sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:420px;margin:0 0 16px}
+.own-sub button{justify-content:center;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .own-tools-pad{padding:16px 16px 0}
 .own-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .own-q select{width:auto;max-width:200px}
@@ -2871,9 +2873,7 @@ body.work .panel{box-shadow:none}
         <button data-ot="people"><svg><use href="#i-user"/></svg><span class="lg" data-i18n="own_tab_people">Игроки</span><span class="sh" data-i18n="own_tab_people_s">Игроки</span></button>
         <button data-ot="stats"><svg><use href="#i-chart"/></svg><span class="lg" data-i18n="own_tab_stats">Статистика</span><span class="sh" data-i18n="own_tab_stats_s">Цифры</span></button>
         <button data-ot="visits"><svg><use href="#i-eye"/></svg><span class="lg" data-i18n="own_tab_visits">Посещения</span><span class="sh" data-i18n="own_tab_visits_s">Визиты</span></button>
-        <button data-ot="search"><svg><use href="#i-globe"/></svg><span class="lg" data-i18n="own_tab_search">Google и Яндекс</span><span class="sh" data-i18n="own_tab_search_s">Поиск</span></button>
         <button data-ot="inbox"><svg><use href="#i-msg"/></svg><span class="lg" data-i18n="own_tab_inbox">Обращения</span><span class="sh" data-i18n="own_tab_inbox_s">Почта</span><span class="dotn" id="inboxCnt" hidden></span></button>
-        <button data-ot="cast"><svg><use href="#i-send"/></svg><span class="lg" data-i18n="own_tab_cast">Рассылка</span><span class="sh" data-i18n="own_tab_cast_s">Анонсы</span></button>
       </nav>
       <div class="lang" role="group" data-i18n-aria="lang_aria">
         <button data-lang="ru" aria-pressed="true">RU</button>
@@ -3747,6 +3747,8 @@ body.work .panel{box-shadow:none}
       <div><h2 class="vt" id="ownTitle"></h2><p class="m0" id="ownUpd" aria-live="polite"></p></div>
       <div class="own-tools"><button class="btn ghost sm" type="button" data-ownreload><svg aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="own_reload">Обновить</span></button><button class="btn ghost sm" type="button" data-ot="settings" id="ownSetBtn"><svg aria-hidden="true"><use href="#i-tool"/></svg><span data-i18n="own_tab_set">Настройки</span></button></div>
     </div>
+    <!-- two pairs of tabs share one menu button; this switch changes between them -->
+    <div class="seg own-sub" role="group" id="ownSub" hidden></div>
     <div class="stack" id="ownHome" hidden></div>
     <div class="panel" id="ownAlly"><div class="inbox-tools own-tools-pad"><div class="own-q"><input class="inp" id="allyQ" type="search" maxlength="40" autocomplete="off" data-i18n-ph="ally_q" data-i18n-aria="ally_q"><select class="inp" id="allySort" data-i18n-aria="ally_sort"><option value="new" data-i18n="ally_s_new">Сначала новые</option><option value="act" data-i18n="ally_s_act">Самые активные</option><option value="big" data-i18n="ally_s_big">Самые крупные</option><option value="quiet" data-i18n="ally_s_quiet">Давно молчат</option></select></div><div class="chips inbox-f" role="group" id="allyF"></div><p class="hint m0" id="allySum"></p></div><div class="own-list" id="ownList"></div></div>
     <div class="panel pad stack" id="ownPeople" hidden>
@@ -3946,6 +3948,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=3704b8ef9b"></script>
+<script src="/app.js?v=ba2781ca21"></script>
 </body>
 </html>
