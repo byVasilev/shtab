@@ -824,7 +824,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .wk-chest i{flex:1;height:10px;border-radius:var(--r-pill);background:var(--panel-3)}
 .wk-chest i.on{background:var(--grass)}
 .wk-week{display:grid;gap:0;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
-.wk-week div{display:grid;grid-template-columns:48px 1fr 1fr;gap:8px;padding:8px;border-radius:var(--r-s)}
+.wk-week div{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:8px;border-radius:var(--r-s)}
 .wk-week b{font-family:var(--mono);text-align:right}
 .wk-week .h{color:var(--muted);font-weight:700}
 .wk-week .h span:not(:first-child){text-align:right}
@@ -3698,6 +3698,8 @@ body.work .panel{box-shadow:none}
       <div class="calc-l">
         <div class="panel calc-p">
           <button class="btn ghost sm wk-how" type="button" id="calcWHow"><span class="how-q" aria-hidden="true">?</span><span data-i18n="calc_w_how">Показать, как пользоваться</span></button>
+          <div class="calc-hd"><h3 data-i18n="calc_w_ev_h">Событие</h3></div>
+          <div class="calc-chips cb c2" id="calcWEv"></div>
           <div class="calc-chips cb c2" id="calcWMode"></div>
           <div class="calc-hd"><h3 data-i18n="calc_w_day_h">День недели</h3></div>
           <div class="calc-chips c7" id="calcWDays"></div>
@@ -4005,6 +4007,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=0fdf81fbb2"></script>
+<script src="/app.js?v=f5ee7ddc76"></script>
 </body>
 </html>
