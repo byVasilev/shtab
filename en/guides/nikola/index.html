@@ -615,6 +615,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .ai-card{margin-top:12px;padding:12px 12px;border-radius:var(--r-m);background:var(--panel);border:1px solid var(--bolt)}
 .ai-card .eyebrow{display:block;margin-bottom:4px}.ai-card .ai-acts{margin-top:8px}
 .ai-card .hint{margin:8px 0 0;font-size:var(--fs-xs)}
+.ai-copy{border-color:var(--teal)}.ai-copy-t{white-space:pre-wrap;user-select:text}
 .ai-card.closed{border-color:var(--line)}.ai-card .ai-res{margin-top:8px;font-weight:700}
 .ai-rate{display:flex;gap:8px;margin-top:8px}
 .ai-rate button{width:36px;height:32px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:var(--fs-m);line-height:1}
@@ -630,7 +631,9 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 @media (prefers-reduced-motion:reduce){.ai-dots i{animation:none}}
 .ai-form{display:flex;gap:8px;align-items:flex-end;padding:12px 12px 4px;border-top:1px solid var(--line)}
 .ai-form .inp{height:auto;min-height:48px;max-height:120px;padding:12px 16px;resize:none;line-height:1.35;font-weight:500}
-.ai-send{flex:none;width:48px;padding:0}
+.ai-send,.ai-clip{flex:none;width:48px;padding:0}.ai-clip svg{width:20px;height:20px}
+.ai-img{display:flex;align-items:center;gap:8px;margin:0 12px;padding:4px 4px 4px 12px;border-radius:var(--r-m);background:var(--panel-2);font-size:var(--fs-s);font-weight:700}
+.ai-img[hidden]{display:none}.ai-img svg{width:16px;height:16px;flex:none}.ai-img span{flex:1}
 .ai-send svg{width:20px;height:20px}
 .ai-left{margin:0;padding:2px 16px 12px;font-size:var(--fs-xs);text-align:center}
 @media (max-width:640px){
@@ -4043,6 +4046,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=6aa272d325"></script>
+<script src="/app.js?v=e575149573"></script>
 </body>
 </html>
