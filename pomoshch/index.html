@@ -641,6 +641,203 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
   html.ai-on,html.ai-on body{overflow:hidden}
   .ai-m{max-width:92%}
 }
+/* ---------- Oil Clash and Gene Clash (/neft/, /dnk/): the site's tokens only; drawn by OIL in app.js ---------- */
+.nd-tabs{max-width:420px}
+#ndOil,#ndDna{display:grid;gap:16px}#ndOil[hidden],#ndDna[hidden]{display:none}
+.nd-grid{display:grid;gap:16px}
+@media (min-width:861px){.nd-grid{grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}}
+.nd-side,.nd-main{display:grid;gap:16px;min-width:0;align-content:start}
+.nd-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.nd-h h3,.nd-sh{margin:0;font:800 var(--fs-m)/1.2 var(--body);display:flex;align-items:center;gap:8px}
+.nd-h svg,.nd-sh svg{width:20px;height:20px;flex:none;color:var(--teal)}
+.nd-h .nd-h2{margin:0;font:400 var(--fs-xl)/1.2 var(--display);display:flex;align-items:center;gap:8px}
+.nd-top0{margin-top:0}
+#ndOil .hint{margin:8px 0 0}#ndOil .hint.nd-top0{margin:0 0 12px}#ndOil .hint.m0{margin:0}
+#ndWhenBox .hint{margin:16px 0 8px}
+.nd-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.nd-days button{flex:none;display:grid;gap:4px;justify-items:center;min-width:56px;min-height:52px;padding:8px;border:1.5px solid var(--line);border-radius:var(--r-m);background:var(--panel-2);color:var(--muted);font:600 var(--fs-xs)/1 var(--body);cursor:pointer}
+.nd-days button b{font:600 var(--fs-m)/1 var(--mono);color:var(--fg)}
+.nd-days button[aria-pressed="true"]{border-color:var(--teal);color:var(--fg);background:color-mix(in srgb,var(--teal) 12%,var(--panel-2))}
+.nd-days button.add{border-style:dashed;color:var(--teal)}
+.nd-days button.add svg{width:20px;height:20px}
+.nd-brush{display:flex;flex-wrap:wrap;gap:8px}
+.nd-brush button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:var(--r-m);background:var(--panel);color:var(--fg);font:700 var(--fs-s)/1 var(--body);cursor:pointer;max-width:100%}
+.nd-brush button[aria-pressed="true"]{border-color:var(--bolt);box-shadow:0 0 0 2px color-mix(in srgb,var(--bolt) 40%,transparent)}
+.nd-brush i{width:16px;height:16px;border-radius:var(--r-xs);flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.nd-brush i.free{background:repeating-linear-gradient(45deg,var(--panel-3) 0 3px,var(--panel) 3px 6px)}
+.nd-brush .me{font:600 var(--fs-xs)/1 var(--body);color:var(--muted)}
+.nd-stagewrap{position:relative;margin-top:12px}
+.nd-stage{position:relative;aspect-ratio:1/1;max-height:72vh;width:100%;border-radius:var(--r-l);background:var(--panel-2);overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.nd-stage:active{cursor:grabbing}
+.nd-stage svg{display:block;width:100%;height:100%}
+.nd-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.nd-act .btn,.nd-wide{width:100%;justify-content:center}
+.nd-wide{margin-top:12px}
+.nd-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.nd-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font:600 var(--fs-xs)/1.3 var(--body);color:var(--muted)}
+.nd-legend span{display:inline-flex;align-items:center;gap:8px}
+.nd-legend>span>svg{width:16px;height:16px}
+.nd-lgk{display:contents!important}
+.nd-lg{width:28px!important;height:28px!important;overflow:visible;flex:none}
+.nd-zoom{display:flex;gap:8px;margin-left:auto}
+.nd-zoom button{width:44px;height:44px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--panel);color:var(--fg);font:700 var(--fs-l)/1 var(--body);cursor:pointer;display:grid;place-items:center;box-shadow:var(--sh-1,none)}
+.nd-zoom svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#ndZside{display:none}
+/* the map drawing */
+.nd-edge{stroke:color-mix(in srgb,var(--fg) 22%,transparent);stroke-width:2;fill:none;stroke-linecap:round}
+.nd-edge.o{stroke-width:3.5;opacity:.75}
+.nd-node{cursor:pointer;--ink:color-mix(in srgb,var(--fg) 75%,transparent);--panel2:var(--panel);color:var(--fg)}
+.nd-node .hit{fill:transparent}
+.nd-node .dk{fill:var(--panel);stroke-width:1.6;stroke-linejoin:round}
+.nd-node.l .dk{stroke:var(--grass)}
+.nd-node.r .dk{stroke:var(--brick)}
+.nd-node.own .dk{stroke:color-mix(in srgb,var(--o) 60%,#000)}
+.nd-node .sub{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.45}
+.nd-node .ink{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nd-node .inkf{fill:var(--ink);stroke:none}
+.nd-node .brl{fill:var(--ink);opacity:.9}
+.nd-node .brl2{fill:none;stroke:var(--panel2);stroke-width:1.2}
+.nd-node .leg{fill:color-mix(in srgb,var(--fg) 35%,transparent)}
+.nd-node.own{--ink:var(--tx);--panel2:var(--o);color:var(--tx)}
+.nd-node .pill{fill:var(--panel);stroke:color-mix(in srgb,var(--fg) 18%,transparent);stroke-width:1}
+.nd-node.own .pill{stroke:var(--o);stroke-width:1.6}
+.nd-node text{text-anchor:middle;pointer-events:none;fill:var(--fg)}
+.nd-node .t1{font:600 12px var(--body);opacity:.7}
+.nd-node .t2{font:700 15px var(--mono)}
+.nd-node .drop{fill:#e8b23a}
+.nd-node .ring{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-dasharray:6 6;opacity:0}
+.nd-node.can .ring{opacity:1}
+.nd-node .mid{fill:var(--bolt);stroke:var(--panel);stroke-width:2}
+.nd-node:focus-visible{outline:none}.nd-node:focus-visible .ring{opacity:1;stroke:var(--fg)}
+.nd-base circle{stroke:var(--panel);stroke-width:4}
+.nd-base .wv{fill:none;stroke:var(--panel);stroke-width:2;opacity:.7}
+.nd-base text{font-family:var(--display);text-anchor:middle;pointer-events:none}
+.nd-base .bn{font-size:28px}
+.nd-base .bt{font-family:var(--body);font-weight:800;font-size:22px;fill:var(--fg);paint-order:stroke;stroke:var(--panel);stroke-width:6px;stroke-linejoin:round}
+@media (hover:hover){.nd-node:hover .dk{filter:brightness(1.12)}}
+/* the alliances */
+.nd-allies{display:grid;gap:12px}
+.nd-arow{display:grid;grid-template-columns:44px 48px 72px minmax(0,1fr);gap:8px;align-items:center}
+.nd-arow .num{display:grid;place-items:center;height:44px;border-radius:var(--r-m);background:var(--panel-2);font:700 var(--fs-m)/1 var(--mono);color:var(--muted)}
+.nd-arow .inp{height:44px;min-height:44px;padding:0 12px;width:100%;min-width:0}
+.nd-arow .inp.mono{font-family:var(--mono);text-transform:uppercase}
+.nd-col{width:48px;height:44px;padding:4px;border:1.5px solid var(--line);border-radius:var(--r-m);background:var(--field,var(--panel-2));cursor:pointer}
+.nd-col::-webkit-color-swatch-wrapper{padding:0}.nd-col::-webkit-color-swatch{border:0;border-radius:var(--r-s)}.nd-col::-moz-color-swatch{border:0;border-radius:var(--r-s)}
+.nd-mine{display:flex;align-items:center;gap:8px;margin:4px 0 0 52px;font:600 var(--fs-xs)/1.3 var(--body);color:var(--muted);cursor:pointer;min-height:24px}
+.nd-mine input,.nd-check input{accent-color:var(--teal);width:18px;height:18px;margin:0}
+/* the day's summary */
+.nd-sum{display:grid;gap:16px}.nd-sum .nd-h{margin:0}
+.nd-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nd-kpi div{background:var(--panel-2);border-radius:var(--r-m);padding:12px;display:grid;gap:4px;min-width:0}
+.nd-kpi span{font:600 var(--fs-xs)/1.2 var(--body);color:var(--muted)}
+.nd-kpi b{font:700 var(--fs-xl)/1 var(--mono);font-variant-numeric:tabular-nums}
+#ndOil .nd-delta{margin:-8px 0 0}
+.nd-tbl{overflow-x:auto}
+.nd-tbl table{width:100%;border-collapse:collapse;font-size:var(--fs-s)}
+.nd-tbl th{font:600 var(--fs-xs)/1.2 var(--body);color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.nd-tbl td{padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.nd-tbl td.num,.nd-tbl th.num{text-align:right;font-family:var(--mono)}
+.nd-tbl tr.me td{background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.nd-tag{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.nd-tag i{width:12px;height:12px;border-radius:var(--r-xs);flex:none}
+.nd-ch{display:grid;gap:8px}
+.nd-ch p{margin:0;font-size:var(--fs-s);line-height:1.45}
+.nd-ch b.up{color:var(--up)}.nd-ch b.dn{color:var(--warn)}
+.nd-msg{white-space:pre-wrap;font:500 var(--fs-s)/1.5 var(--body);background:var(--panel-2);border-radius:var(--r-m);padding:12px 16px;margin:0}
+/* the rig calculator and the notes */
+.nd-two{display:grid;gap:16px;align-items:start}@media (min-width:900px){.nd-two{grid-template-columns:1fr 1fr}}
+.nd-calc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nd-calc label{display:grid;gap:4px;font:600 var(--fs-xs)/1.2 var(--body);color:var(--muted);min-width:0}
+.nd-calc label:first-child{grid-column:1/-1}
+.nd-calc .inp{min-height:44px;height:44px;width:100%;padding:0 12px}
+.nd-calcout{margin-top:12px;padding:12px;border-radius:var(--r-m);background:color-mix(in srgb,var(--fg) 6%,transparent);font:500 var(--fs-s)/1.45 var(--body)}
+.nd-calcout b{font-family:var(--mono)}
+.nd-calcout.ok{background:color-mix(in srgb,var(--grass) 16%,transparent)}
+.nd-calcout.bad{background:color-mix(in srgb,var(--brick) 14%,transparent)}
+.nd-calcout.go{background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.nd-notes{min-height:160px;font:500 var(--fs-s)/1.5 var(--body)}
+.nd-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:12px}.nd-row .btn{width:100%;justify-content:center}
+/* the cheat sheet and the questions */
+.nd-memo{display:grid;gap:16px;margin-top:24px}
+.nd-memohead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.nd-memohead h2,.nd-faq h2{font-size:clamp(20px,4vw,28px);margin:0}
+.nd-soon{height:28px}
+.nd-memogrid{display:grid;gap:16px;align-items:start}@media (min-width:900px){.nd-memogrid{grid-template-columns:1fr 1fr}}
+.nd-time{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.nd-time li{display:grid;grid-template-columns:92px 1fr;gap:12px;font:500 var(--fs-s)/1.45 var(--body)}
+.nd-time b{font-family:var(--mono);color:var(--teal);font-weight:700}
+.nd-rules{margin:0;padding-left:18px;display:grid;gap:8px;font:500 var(--fs-s)/1.45 var(--body)}
+.nd-faq{display:grid;gap:8px;margin-top:24px}.nd-faq h2{margin-bottom:8px}
+.nd-q{font:700 var(--fs-m)/1.3 var(--body);margin:0}
+.nd-faq p{margin:0;font:500 var(--fs-s)/1.5 var(--body);color:var(--muted)}
+details.nd-det>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+details.nd-det>summary::-webkit-details-marker{display:none}
+details.nd-det>summary::after{content:"+";font:700 var(--fs-xl)/1 var(--body);color:var(--muted)}
+details.nd-det[open]>summary::after{content:"−"}
+details.nd-det[open]>summary{margin-bottom:12px}
+/* the message to the developer */
+.nd-fb{margin-top:24px}
+.nd-fl{display:block;margin:16px 0 4px;font:600 var(--fs-xs)/1.2 var(--body);color:var(--muted)}
+.nd-check{display:flex;gap:8px;align-items:center;min-height:44px;font:500 var(--fs-s)/1.3 var(--body);cursor:pointer}
+.nd-fbatt{display:flex;flex-wrap:wrap;gap:8px}.nd-fbatt:empty{display:none}
+.nd-fbatt div{position:relative;width:64px;height:64px;border-radius:var(--r-s);overflow:hidden;border:1px solid var(--line)}
+.nd-fbatt img{width:100%;height:100%;object-fit:cover}
+.nd-fbatt button{position:absolute;top:0;right:0;width:28px;height:28px;border:0;border-radius:0 0 0 8px;background:rgba(0,0,0,.6);color:#fff;font:700 16px/1 var(--body);cursor:pointer}
+.nd-err{margin:8px 0 0;color:var(--warn);font:600 var(--fs-s)/1.4 var(--body)}.nd-err:empty{display:none}
+.nd-fb label.btn{cursor:pointer}
+.nd-fbin{margin-top:12px}
+/* the snapshots */
+.nd-sv{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+.nd-sv:first-child{border-top:0;padding-top:0}
+.nd-sv b{font:700 var(--fs-s)/1.3 var(--body)}
+.nd-svb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}.nd-svb .btn{width:100%;justify-content:center;padding-inline:8px;white-space:normal;line-height:1.15}
+/* Gene Clash: what is still needed */
+.nd-empty{display:grid;justify-items:center;text-align:center;gap:12px;padding:40px 20px}
+.nd-empty>svg{width:40px;height:40px;color:var(--muted)}
+.nd-empty h2{font-size:var(--fs-xl);margin:0}
+.nd-empty p{margin:0;max-width:52ch;color:var(--muted)}
+.nd-empty ul{text-align:left;margin:0;padding-left:20px;max-width:52ch;display:grid;gap:4px}
+/* full screen: the map over the whole screen, the tools on top */
+html.nd-lock,html.nd-lock body{overflow:hidden}
+html.nd-lock .to-top,html.nd-lock .ai-btn{display:none}
+.nd-full{position:fixed;inset:0;z-index:15;background:var(--bg)}
+.nd-full[hidden]{display:none}
+.nd-fst{position:absolute;inset:0}
+.nd-full .nd-stagewrap{position:absolute;inset:0;margin:0}
+.nd-full .nd-stage{aspect-ratio:auto;max-height:none;height:100%;border-radius:0}
+.nd-ftop{position:absolute;top:12px;left:304px;right:12px;display:grid;gap:8px;z-index:3;pointer-events:none}
+.nd-ftop>div>*{pointer-events:auto}
+.nd-full .nd-days,.nd-full .nd-brush{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.nd-full .nd-brush button,.nd-full .nd-days button{flex:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.nd-fside{position:absolute;top:12px;left:12px;width:280px;max-height:calc(100% - 24px);overflow:auto;display:grid;gap:10px;align-content:start;z-index:4;scrollbar-width:thin}
+.nd-fside .panel{background:color-mix(in srgb,var(--panel) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nd-fside #ndWhenBox .hint:first-child{margin-top:0}
+.nd-fside #ndAlDet>.hint{display:none}
+.nd-full.noside .nd-fside{display:none}
+.nd-full.noside .nd-ftop{left:12px}
+.nd-fctl{position:absolute;right:12px;bottom:12px;z-index:3}
+.nd-fctl .nd-zoom{flex-direction:column}
+.nd-full #ndZside{display:grid}
+.nd-full:not(.noside) #ndZside{background:var(--panel-2);color:var(--teal)}
+.nd-fsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nd-fsum div{background:var(--panel-2);border-radius:var(--r-s);padding:8px}
+.nd-fsum span{display:block;font:600 var(--fs-xs)/1.2 var(--body);color:var(--muted)}
+.nd-fsum b{font:700 var(--fs-l)/1.2 var(--mono)}
+.nd-ffoot{position:absolute;left:304px;bottom:12px;z-index:3}
+.nd-full.noside .nd-ffoot{left:12px}
+.nd-ffoot .nd-act{margin:0;grid-template-columns:repeat(2,180px)}
+.nd-ffoot .btn{box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+@media (max-width:859px){
+  .nd-ftop{left:10px;right:64px;top:10px}
+  .nd-full.noside .nd-ftop{left:10px}
+  .nd-fside{left:10px;right:60px;width:auto;top:118px;max-height:calc(100% - 190px)}
+  .nd-fctl{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .nd-fctl .nd-zoom button{width:40px;height:40px}
+  .nd-ffoot{left:10px!important;right:60px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .nd-ffoot .nd-act{grid-template-columns:1fr 1fr}
+  .nd-ffoot .btn{min-height:44px;font-size:var(--fs-s);padding:0 8px}
+}
+@media (max-width:380px){.nd-arow{grid-template-columns:36px 44px 64px minmax(0,1fr)}.nd-mine{margin-left:44px}.nd-kpi b{font-size:var(--fs-l)}}
 .map-grid.full{position:fixed;inset:0;z-index:15;margin:0;padding:0;display:block;background:var(--bg);height:100vh;height:100dvh}
 .map-grid.full .map-main{display:block;height:100%}
 .map-grid.full .map-stage{position:absolute;inset:0;height:auto;min-height:0;border:0;border-radius:0}
@@ -2903,6 +3100,8 @@ body.work .panel{box-shadow:none}
   <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></symbol>
   <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3z"/><path d="M14.7 6.3 17 4"/></symbol>
   <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s-6.5 7.2-6.5 11.5a6.5 6.5 0 0 0 13 0C18.5 10.2 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/></symbol>
   <symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5 12 19.5a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7"/></symbol>
   <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 7l16 10M20 7 4 17"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
@@ -2938,6 +3137,7 @@ body.work .panel{box-shadow:none}
         <button data-tab="raid"><svg><use href="#i-raid"/></svg><span data-i18n="nav_raid">Рейд</span></button>
         <button data-tab="vs"><svg><use href="#i-vs"/></svg><span data-i18n="nav_vs">VS</span></button>
         <button data-tab="map"><svg><use href="#i-map"/></svg><span data-i18n="nav_map">Карта</span></button>
+        <button data-tab="oil"><svg><use href="#i-drop"/></svg><span data-i18n="nav_oil">Нефть</span></button>
         <button data-tab="guides"><svg><use href="#i-book"/></svg><span data-i18n="nav_guides">Гайды</span><span class="newb" aria-hidden="true">New</span></button>
         <button data-tab="news"><svg><use href="#i-news"/></svg><span data-i18n="nav_news">Новости</span></button>
         <button data-tab="hq" id="hqTab" hidden><svg><use href="#i-hq"/></svg><span data-i18n="nav_hq">Штаб</span><span class="dotn" id="hqCnt" hidden></span></button>
@@ -3061,7 +3261,7 @@ body.work .panel{box-shadow:none}
       <button class="btn bolt" data-tab="now" id="bandBack" hidden><svg><use href="#i-bolt"/></svg><span data-i18n="land_back">Вернуться в Штаб</span></button>
     </div>
     <!-- every section has its own address; deploy.sh publishes a copy of this page at each one -->
-    <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">Разделы Штаба</span><a href="/bafy/" data-tab="now" data-i18n="seo_bafy">Бафы</a><a href="/ochered/" data-tab="queue" data-i18n="seo_queue">Очередь бафов</a><a href="/bm/" data-tab="power" data-i18n="seo_bm">Боевая мощь (БМ)</a><a href="/rejd/" data-tab="raid" data-i18n="seo_rejd">Рейд на резервуар</a><a href="/vs/" data-tab="vs" data-i18n="seo_vs">Битва союзов (VS)</a><a href="/novosti/" data-tab="news" data-i18n="seo_news">Новости союза</a><a href="/shtab/" data-tab="hq" data-i18n="seo_hq">Штаб для R4 и R5</a><a href="/kalkulyator/" data-tab="calc" data-i18n="seo_calc">Калькуляторы</a><a href="/karta/" data-tab="map" data-i18n="seo_map">Карта штата</a><a href="/gaidy/" data-tab="guides" data-i18n="seo_guides">Гайды по игре</a><a href="/pomoshch/" data-tab="help" data-i18n="seo_help">Вопросы и ответы</a></nav>
+    <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">Разделы Штаба</span><a href="/bafy/" data-tab="now" data-i18n="seo_bafy">Бафы</a><a href="/ochered/" data-tab="queue" data-i18n="seo_queue">Очередь бафов</a><a href="/bm/" data-tab="power" data-i18n="seo_bm">Боевая мощь (БМ)</a><a href="/rejd/" data-tab="raid" data-i18n="seo_rejd">Рейд на резервуар</a><a href="/vs/" data-tab="vs" data-i18n="seo_vs">Битва союзов (VS)</a><a href="/novosti/" data-tab="news" data-i18n="seo_news">Новости союза</a><a href="/shtab/" data-tab="hq" data-i18n="seo_hq">Штаб для R4 и R5</a><a href="/kalkulyator/" data-tab="calc" data-i18n="seo_calc">Калькуляторы</a><a href="/karta/" data-tab="map" data-i18n="seo_map">Карта штата</a><a href="/neft/" data-tab="oil" data-i18n="seo_oil">Битва за нефть</a><a href="/gaidy/" data-tab="guides" data-i18n="seo_guides">Гайды по игре</a><a href="/pomoshch/" data-tab="help" data-i18n="seo_help">Вопросы и ответы</a></nav>
     <p class="foot" data-i18n="foot">Штаб союза — фанатский сервис, не связан с разработчиками Tiles Survive.</p>
   </section></template>
 
@@ -3495,6 +3695,7 @@ body.work .panel{box-shadow:none}
 
   <section class="view on" id="v-help"><div class="calc-wrap help-wrap" id="helpBody"><h1 class="vt">Помощь по Штабу союза</h1><p>Ответы на частые вопросы о Штабе союза: как подключить союз, встать в очередь на бафы, загрузить скрины VS и включить уведомления.</p><h2>Вход и аккаунт</h2><h3>Как попасть в Штаб своего союза?</h3><p>Нужна ссылка-приглашение от R4 или R5 вашего союза — её дают в чате союза. Откройте её, укажите ID из игры, ник и координаты и придумайте PIN из 6 цифр. Заявку примет руководство союза. Если вашего союза в Штабе ещё нет, его подключает R5 или R4 — смотрите «С чего начать новому союзу».</p><h3>Как войти, если я уже регистрировался?</h3><p>Нажмите «Войти» вверху и введите ID из игры (или ник) и свой PIN.</p><h3>Я забыл PIN</h3><p>На экране входа нажмите «Забыли PIN?». Если вы привязали Telegram или ВК, туда придёт одноразовый код — он действует 15 минут. Можно и попросить R4 или R5 своего союза сбросить PIN: временный PIN пришлют вам в игре. Не получается ни так, ни так — «Не получается войти?» на том же экране, это сообщение придёт разработчику.</p><h3>Как сменить ник или координаты?</h3><p>Профиль → «Настройки». Сменили ник в игре — поменяйте и здесь: старый сохранится в истории, чтобы вас узнали. Координаты обновляйте после каждого переезда — по ним вас находят, когда кидают баф. R4 и R5 тоже могут поправить ник и координаты игрока.</p><h3>Как удалить аккаунт?</h3><p>Профиль → «Настройки» → «Удалить аккаунт». Удалятся профиль, PIN, история БМ и привязки Telegram и ВК. Очки VS прошлых недель останутся в таблице союза просто как ник.</p><h3>Как пройти обучение заново?</h3><p>Откройте «Вопросы и ответы» внизу любой страницы и нажмите «Пройти обучение заново» рядом с поиском. Обучение коротко покажет, где что на сайте: игрокам — бафы, очередь, БМ, рейд, VS и профиль, R4 и R5 — ещё и разделы руководства.</p><h2>Игрокам</h2><h3>Как встать в очередь на бафы?</h3><p>Только когда стройка или исследование в игре уже запущены. «Очередь» → «Записаться»: выберите, что ускоряем, и впишите, сколько дней в таймере, — норма бафов посчитается сама. Если запись закрыта и стоит снежинка, очередь на паузе до старта сезона: её пока составляют R4 и R5.</p><h3>Сколько бафов мне положено?</h3><p>Норма считается сама — столько бафов, чтобы на таймере осталось примерно 2,5 дня. Например, при бафах союза по 15%: 6 дней — 5 бафов, 10 дней — 9, 12 дней — 10. Если в союзе задан лимит бафов за заход, в карточке получения у каждого ровно этот лимит, не меньше и не больше. После него норма по дням решает дальше: набрана — запись закрывается, нет — «Ждут проверки». Лимит бафов за заход и минимум дней для записи задают R4 и R5 в «Штабе».</p><h3>Что значит «сейчас ≈ N дн.» в очереди?</h3><p>Это примерная оценка, сколько дней у игрока осталось сейчас. Сайт берёт дни, указанные при записи, вычитает время ожидания и учитывает бафы — и полученные, и те, что игрок кинул сам (в игре свой баф ускоряет и свою стройку). Когда подходит очередь, игрок получает бафы, даже если по оценке дней уже меньше минимума союза: он встал в очередь с нужными днями, а ожидание — не его вина. На проверку («Ждут проверки») он уходит, только если по оценке осталось меньше 1 дня (скорее всего, стройка или исследование уже закончились) — или если по его записи бафы уже получали по старым правилам, а дней меньше минимума. Если дни обновлены за последние 12 часов, проверки нет.</p><h3>Как обновить дни в очереди?</h3><p>«Очередь» → «Записаться» → «Ваши записи» → «Обновить дни» — впишите, сколько дней сейчас на таймере в игре. Когда вы становитесь вторым в очереди, бот сам напомнит об этом. Пока вы получаете бафы, свои дни поменять нельзя: это делают R4 или R5, а полученные бафы при этом сохраняются. Если не получается — попросите R4 или R5. Если дни так и не обновили, у первого в очереди и в сообщении «Кидаем бафы» в чате союза появится красная пометка «Дни не обновлялись с записи».</p><h3>Я получил лимит за заход, но норма не набрана</h3><p>Если в союзе задан лимит бафов за заход, после него вы не уходите сразу в конец очереди: запись попадает в «Очередь» → «Ждут проверки», а бафы получает следующий. Пока вы ждали, дней на таймере стало меньше, поэтому впишите там, сколько дней осталось сейчас, — любое число. Если дней не меньше минимума союза, вы сразу встанете в конец очереди с новой нормой. Если меньше — запись закроется: бафы получены. Вписать дни за вас могут и R4 или R5.</p><h3>Я кинул баф — что нажать?</h3><p>В разделе «Бафы» у игрока, который сейчас первый, нажмите «Я кинул баф». После этого 48 часов идёт перезарядка, как в игре. Нажали случайно — под кнопкой появится «Отменить», это можно сделать в течение часа. Если отметили, что кинули вам, а баф не пришёл, нажмите «Не пришло» — R4 и R5 разберутся. Через 48 часов бот напомнит, что перезарядка закончилась и можно кидать снова.</p><h3>Где посмотреть, кто мне кидал бафы?</h3><p>В профиле, в блоке «Бафы»: нажмите «Получено всего» — откроется список, кто кинул баф, на что (стройка или исследование) и когда; «Кинуто другим» — кому кидали вы. Так можно посмотреть и профиль любого соигрока. Ещё в «Очередь» → «Архив» нажмите на строку: в карточке видно, кто кидал игроку бафы и кто отметил, что его нет на координатах. Пометку «не пришёл» у отметок видят R4, R5 и сам игрок.</p><h3>Как внести БМ?</h3><p>Раздел «БМ» → «Мой БМ»: впишите мощь каждого отряда, как в игре, например 77,58. Отряда нет — оставьте поле пустым. Обновляйте раз-два в неделю: таблицу видит весь союз, а R4 и R5 собирают по ней рейд.</p><h3>Где мой план на рейд?</h3><p>Когда R4 или R5 опубликует план, в разделе «Рейд» появится «Мой план»: ваша группа, время входа, маршрут по зданиям и, если назначен, лидер группы (значок короны) — он подскажет, куда идти. Если включены уведомления, о плане придёт сообщение.</p><h3>Что за события на главной странице?</h3><p>Это события игры, которые запустили R4 или R5 (например, «Магнат»): видно, сколько осталось, и подсказку, на что тратить бонусы. За сутки до конца придёт напоминание «остались сутки — успейте потратить бонусы». Отключить его можно в «Профиль» → «Уведомления».</p><h3>Как получать уведомления?</h3><p>Профиль → «Уведомления». Включите уведомления на телефоне или компьютере и/или привяжите Telegram или ВК — бот будет присылать то же самое: ваша очередь на бафы, план на рейд, новости, события союза, конец перезарядки после вашего бафа и просьбу обновить дни, когда вы второй в очереди. Каждый вид можно выключить отдельно. На Huawei и Honor без сервисов Google уведомления сайта не работают — подключите Telegram или ВК.</p><h3>Я на время перестану играть</h3><p>Профиль → «Мои данные» → «Я временно не играю»: укажите причину и, если знаете, срок. Рядом с вашим ником появится «нет до …», чтобы вас не исключили по ошибке, а напоминания «Неделю без очков» о вас приходить не будут. Причину видят только R4 и R5.</p><h2>R4 и R5</h2><h3>С чего начать новому союзу?</h3><p>Три шага. 1) На главной «Подключить свой союз» — вы создаёте союз и становитесь R5. 2) «Штаб» → «Состав» → «Загрузить скрины списка»: Штаб узнает всех из игры, даже тех, кто ещё не зарегистрировался, — с их рангами. 3) Скопируйте в «Штабе» ссылку-приглашение и отправьте её в чат союза. Заявки игроков из загруженного списка принимаются одной кнопкой. Дальше стоит подключить чат союза в Telegram или ВК.</p><h3>Как принимать заявки?</h3><p>«Штаб» → «Состав» → «Новые игроки»: «Принять» или «Отклонить». Если игрок есть в загруженном списке, сайт покажет совпадение и его ранг, а всех таких можно принять кнопкой «Принять всех из списка».</p><h3>Как дать игроку права помощника?</h3><p>«Штаб» → «Состав» → кнопка «Действия» у игрока (или его профиль) → «Помощник». Так игрок R1–R3 помогает с частью работы R4, не получая ранг: отметьте разделы — игроки, очередь бафов, битва союзов, рейд, события, новости — и срок: без срока, 7 или 30 дней. У помощника рядом с ником появится «помощник» со значком ключа, а кнопки — только в отмеченных разделах. Принимать и исключать игроков, менять ранги, PIN, приглашения, чаты и настройки союза могут только R4 и R5. Снять права — «Права помощника» → «Снять права».</p><h3>Как загрузить результаты VS?</h3><p>«VS» → нужный день → «Загрузить скрины» рейтинга дня из игры, до 30 за раз. ИИ прочитает места, ники и очки, вы проверите и сохраните. Незнакомый ник выберите вручную — в следующий раз сайт узнает его сам. Игрок сменил ник — «Это новый ник игрока». Один игрок записан под двумя именами — в его карточке «Объединить с другим именем».</p><h3>Как сменить ник игроку, который не зарегистрирован?</h3><p>Если игрок есть в списке «Ещё не в Штабе» или у него есть только очки в битве союзов, ник меняют в его профиле. «VS» → нажмите на ник игрока в таблице → в окне нажмите на ник ещё раз — откроется профиль. Нажмите карандаш ✎ рядом с ником, впишите ник точно как в игре и сохраните. Новый ник получат строка в списке и все очки VS за прошлые недели, скрины со старым ником сайт узнает. Смена попадёт в «Историю объединений» в разделе VS. Это могут только R4 и R5. Если такой ник уже у зарегистрированного игрока — это один человек под двумя именами: в окне игрока в VS нажмите «Объединить с другим именем».</p><h3>Как собрать рейд?</h3><p>«Рейд», три шага. 1) Пул — отметьте, как в игре, кто в основе, кто в резерве. 2) Группы — «Разложить автоматически», затем поправьте: нажмите на игрока и выберите группу или на компьютере перетащите карточку мышкой. 3) План — проверьте тексты и нажмите «Опубликовать для союза»: игроки увидят «Мой план». В группах можно назначить лидера — смотрите «Как назначить лидера группы?».</p><h3>Как назначить лидера группы?</h3><p>«Рейд» → шаг «Группы»: нажмите на игрока в группе и выберите «Сделать лидером группы». Лидер в группе один — если выбрать другого, корона перейдёт к нему, а «Снять с лидера» убирает её. Игроки увидят в своём плане строку «Лидер группы — Ник». Лидера можно не назначать.</p><h3>Что такое «Ждут проверки» в очереди?</h3><p>Туда попадает игрок, который получил лимит бафов за заход, но не всю свою норму, а также тот, у кого по оценке сайта осталось меньше 1 дня, когда подошла его очередь. Очередь не стоит: бафы сразу получает следующий. Вам приходит уведомление, а игрок может сам вписать, сколько дней у него осталось, — любое число, и сайт сразу всё решит. Дней меньше минимума союза — запись закроется как полученная. Не меньше минимума — игрок вернётся в очередь с новой нормой: после лимита за заход в конец, а если на проверку он ушёл, когда подошла его очередь, — вторым, сразу за тем, кто сейчас получает. Если игрок молчит, впишите дни сами и нажмите «Сохранить дни» — правило то же, или сразу «Закрыть». Если за сутки никто не решил, придёт одно напоминание. Если после получения последнего бафа за заход по оценке сайта у игрока осталось меньше минимума союза, запись закрывается сама, без проверки: игроку и R4/R5 приходит уведомление. То же при повышении минимума: игроки на проверке после лимита, у которых по оценке (или по вписанным дням) меньше нового минимума, закрываются. Если на самом деле дней больше, игрок просто записывается снова.</p><h3>Отметку бафа поставили не туда</h3><p>«Штаб» → «Активность» → «Отметки бафов за 3 дня». «Отметить за игрока» — если игрок кинул баф, но не может войти. Если это тот, кто сейчас сам получает бафы, его баф засчитается следующему в очереди. «Кинул другой» — если за игрока нажал союзник. «Удалить» — если бафа не было. Перезарядка проверяется у того, на кого записывается баф, а игроки получают уведомление об исправлении.</p><h3>Что такое «Неделю без очков»?</h3><p>Если у игрока нет очков ни в одном из 6 последних дней VS с загруженными результатами, R4 и R5 получают уведомление, а вверху раздела «VS» — выбор: «Оставить» (временно не играет), «Новый ник» (очки шли под другим именем) или «Исключить».</p><h3>Как запустить событие с напоминанием?</h3><p>«Штаб» → «События». Один раз заведите шаблон: название (например, «Магнат»), сколько дней идёт и, если нужно, подсказку, на что тратить бонусы. Когда событие началось в игре, нажмите «Запустить» — время уже подставлено; забыли нажать сразу — поставьте настоящее время старта, конец посчитается сам. Игроки увидят событие на главной с таймером, а за сутки до конца им и в чат союза придёт напоминание. Событие можно изменить, завершить раньше или «Напомнить» ещё раз вручную. Бывает и разовое событие без шаблона.</p><h3>Как подключить чат союза?</h3><p>«Штаб» → «Связь» → «Подключить чат союза» для Telegram или «Подключить беседу» для ВК. Сайт выдаст код, бот подключится сам. В чат будут приходить очередь на бафы с кнопкой «Я кинул баф», рейд, новости и итоги VS, а команды /queue, /vs и /raid покажут текущее. Если в группе Telegram включены темы, бот может писать каждый вид событий в свою тему — смотрите следующий вопрос.</p><h3>Как отправлять сообщения бота в разные темы Telegram?</h3><p>Откройте в группе нужную тему и отправьте в ней /here бафы (или /here рейд, /here новости, /here vs, /here события, /here все). /here без слов покажет, что куда идёт, а /here нет бафы вернёт бафы в общий чат. Настраивают админы чата или R4/R5 союза с привязанным Telegram. На /queue, /vs и /raid бот отвечает в той же теме. Подробно — «Штаб» → «Связь» → «Чат союза в Telegram» → «Группа с темами».</p><h2>Данные и безопасность</h2><h3>Это безопасно для моего аккаунта в игре?</h3><p>Сайт никак не подключается к игре и ничего в ней не делает. Пароль от игры, почту и телефон мы не спрашиваем никогда — только ID из игры, ник, координаты и PIN, который вы придумываете сами.</p><h3>Что хранит сайт и кто это видит?</h3><p>Ник и прежние ники, ID из игры, координаты, БМ, очки VS, участие в бафах и рейдах — это видят игроки вашего союза. Заявки, жалобы и журналы исправлений — только R4 и R5. Если вы привязали Telegram или ВК, хранится только их числовой ID, без имени пользователя.</p><h3>Что происходит со скриншотами VS?</h3><p>Скриншоты отправляются на распознавание внешнему ИИ-сервису и на сайте не сохраняются: остаются только места, ники и очки — после того как R4 или R5 их проверит.</p><h3>Как связаться с разработчиком?</h3><p>R4 и R5: «Штаб» → «Связь» → «Написать разработчику» — ответ появится там же, под сообщением. Не можете войти — на экране входа «Не получается войти?». Игрокам проще написать своим R4 или R5.</p></div></section>
   <template data-lazy><section class="view" id="v-map"><div class="calc-wrap map-wrap" id="mapBody"></div></section></template>
+  <template data-lazy><section class="view" id="v-oil"><div class="calc-wrap oil-wrap" id="oilBody"></div></section></template>
   <template data-lazy><section class="view" id="v-guides"><div id="guidesBody"></div></section></template>
   <template data-lazy><section class="view" id="v-calc"><div class="calc-wrap">
     <button class="btn ghost sm calc-back" id="calcBack"></button>
@@ -3993,6 +4194,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=19272e9c11"></script>
+<script src="/app.js?v=6850140204"></script>
 </body>
 </html>
