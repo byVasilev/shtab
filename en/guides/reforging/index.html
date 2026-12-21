@@ -647,6 +647,8 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .nd-grid{display:grid;gap:16px}
 @media (min-width:861px){.nd-grid{grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}}
 .nd-side,.nd-main{display:grid;gap:16px;min-width:0;align-content:start}
+/* 21.12.2026: the calculator and notes sit in the left column on a computer, so both columns end level; on a phone they still come after the map */
+@media (max-width:860px){.nd-side,.nd-main{display:contents}.nd-late{order:1}}
 .nd-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
 .nd-h h3,.nd-sh{margin:0;font:800 var(--fs-m)/1.2 var(--body);display:flex;align-items:center;gap:8px}
 .nd-h svg,.nd-sh svg{width:20px;height:20px;flex:none;color:var(--teal)}
@@ -745,7 +747,6 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .nd-ch b.up{color:var(--up)}.nd-ch b.dn{color:var(--warn)}
 .nd-msg{white-space:pre-wrap;font:500 var(--fs-s)/1.5 var(--body);background:var(--panel-2);border-radius:var(--r-m);padding:12px 16px;margin:0}
 /* the rig calculator and the notes */
-.nd-two{display:grid;gap:16px;align-items:start}@media (min-width:900px){.nd-two{grid-template-columns:1fr 1fr}}
 .nd-calc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .nd-calc label{display:grid;gap:4px;font:600 var(--fs-xs)/1.2 var(--body);color:var(--muted);min-width:0}
 .nd-calc label:first-child{grid-column:1/-1}
@@ -762,7 +763,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .nd-memohead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .nd-memohead h2,.nd-faq h2{font-size:clamp(20px,4vw,28px);margin:0}
 .nd-soon{height:28px}
-.nd-memogrid{display:grid;gap:16px;align-items:start}@media (min-width:900px){.nd-memogrid{grid-template-columns:1fr 1fr}}
+.nd-memogrid{display:grid;gap:16px;align-items:stretch}@media (min-width:900px){.nd-memogrid{grid-template-columns:1fr 1fr}}
 .nd-time{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .nd-time li{display:grid;grid-template-columns:92px 1fr;gap:12px;font:500 var(--fs-s)/1.45 var(--body)}
 .nd-time b{font-family:var(--mono);color:var(--teal);font-weight:700}
@@ -4230,6 +4231,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=6850140204"></script>
+<script src="/app.js?v=146cef8101"></script>
 </body>
 </html>
