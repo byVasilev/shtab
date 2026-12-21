@@ -709,6 +709,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .nd-node .t1{font:600 12px var(--body);opacity:.7}
 .nd-node .t2{font:700 15px var(--mono)}
 .nd-node .drop{fill:#e8b23a}
+.nd-node .drop.dna,.nd-helix{fill:none;stroke:#b28cff;stroke-width:1.5;stroke-linecap:round}
 .nd-node .ring{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-dasharray:6 6;opacity:0}
 .nd-node.can .ring{opacity:1}
 .nd-node .mid{fill:var(--bolt);stroke:var(--panel);stroke-width:2}
@@ -3264,7 +3265,7 @@ body.work .panel{box-shadow:none}
       <button class="btn bolt" data-tab="now" id="bandBack" hidden><svg><use href="#i-bolt"/></svg><span data-i18n="land_back">Вернуться в Штаб</span></button>
     </div>
     <!-- every section has its own address; deploy.sh publishes a copy of this page at each one -->
-    <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">Разделы Штаба</span><a href="/bafy/" data-tab="now" data-i18n="seo_bafy">Бафы</a><a href="/ochered/" data-tab="queue" data-i18n="seo_queue">Очередь бафов</a><a href="/bm/" data-tab="power" data-i18n="seo_bm">Боевая мощь (БМ)</a><a href="/rejd/" data-tab="raid" data-i18n="seo_rejd">Рейд на резервуар</a><a href="/vs/" data-tab="vs" data-i18n="seo_vs">Битва союзов (VS)</a><a href="/novosti/" data-tab="news" data-i18n="seo_news">Новости союза</a><a href="/shtab/" data-tab="hq" data-i18n="seo_hq">Штаб для R4 и R5</a><a href="/kalkulyator/" data-tab="calc" data-i18n="seo_calc">Калькуляторы</a><a href="/karta/" data-tab="map" data-i18n="seo_map">Карта штата</a><a href="/neft/" data-tab="oil" data-i18n="seo_oil">Битва за нефть</a><a href="/gaidy/" data-tab="guides" data-i18n="seo_guides">Гайды по игре</a><a href="/pomoshch/" data-tab="help" data-i18n="seo_help">Вопросы и ответы</a></nav>
+    <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">Разделы Штаба</span><a href="/bafy/" data-tab="now" data-i18n="seo_bafy">Бафы</a><a href="/ochered/" data-tab="queue" data-i18n="seo_queue">Очередь бафов</a><a href="/bm/" data-tab="power" data-i18n="seo_bm">Боевая мощь (БМ)</a><a href="/rejd/" data-tab="raid" data-i18n="seo_rejd">Рейд на резервуар</a><a href="/vs/" data-tab="vs" data-i18n="seo_vs">Битва союзов (VS)</a><a href="/novosti/" data-tab="news" data-i18n="seo_news">Новости союза</a><a href="/shtab/" data-tab="hq" data-i18n="seo_hq">Штаб для R4 и R5</a><a href="/kalkulyator/" data-tab="calc" data-i18n="seo_calc">Калькуляторы</a><a href="/karta/" data-tab="map" data-i18n="seo_map">Карта штата</a><a href="/neft/" data-tab="oil" data-i18n="seo_oil">Битва за нефть</a><a href="/dnk/" data-tab="dna" data-i18n="seo_dna">Столкновение генов (ДНК)</a><a href="/gaidy/" data-tab="guides" data-i18n="seo_guides">Гайды по игре</a><a href="/pomoshch/" data-tab="help" data-i18n="seo_help">Вопросы и ответы</a></nav>
     <p class="foot" data-i18n="foot">Штаб союза — фанатский сервис, не связан с разработчиками Tiles Survive.</p>
   </section></template>
 
@@ -4281,6 +4282,6 @@ body.work .panel{box-shadow:none}
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=f138103d2a"></script>
+<script src="/app.js?v=f06b3cbfc1"></script>
 </body>
 </html>

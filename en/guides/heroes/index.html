@@ -709,6 +709,7 @@ html.map-lock .ai-btn,body.touring .ai-btn,html.ai-on .ai-btn,body:has(#v-load.o
 .nd-node .t1{font:600 12px var(--body);opacity:.7}
 .nd-node .t2{font:700 15px var(--mono)}
 .nd-node .drop{fill:#e8b23a}
+.nd-node .drop.dna,.nd-helix{fill:none;stroke:#b28cff;stroke-width:1.5;stroke-linecap:round}
 .nd-node .ring{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-dasharray:6 6;opacity:0}
 .nd-node.can .ring{opacity:1}
 .nd-node .mid{fill:var(--bolt);stroke:var(--panel);stroke-width:2}
@@ -3264,7 +3265,7 @@ Next: Velmora</p>
       <button class="btn bolt" data-tab="now" id="bandBack" hidden><svg><use href="#i-bolt"/></svg><span data-i18n="land_back">Back to HQ</span></button>
     </div>
     <!-- every section has its own address; deploy.sh publishes a copy of this page at each one -->
-    <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">The HQ's sections</span><a href="/en/buffs/" data-tab="now" data-i18n="seo_bafy">Buffs</a><a href="/en/buff-queue/" data-tab="queue" data-i18n="seo_queue">Buff queue</a><a href="/en/squad-power/" data-tab="power" data-i18n="seo_bm">Squad power</a><a href="/en/reservoir-raid/" data-tab="raid" data-i18n="seo_rejd">Reservoir raid</a><a href="/en/alliance-duel/" data-tab="vs" data-i18n="seo_vs">Alliance duel (VS)</a><a href="/en/news/" data-tab="news" data-i18n="seo_news">Alliance news</a><a href="/en/leaders/" data-tab="hq" data-i18n="seo_hq">HQ for R4 and R5</a><a href="/en/hero-calculator/" data-tab="calc" data-i18n="seo_calc">Calculators</a><a href="/en/state-map/" data-tab="map" data-i18n="seo_map">State map</a><a href="/en/oil-clash/" data-tab="oil" data-i18n="seo_oil">Oil Clash</a><a href="/en/guides/" data-tab="guides" data-i18n="seo_guides">Game guides</a><a href="/en/help/" data-tab="help" data-i18n="seo_help">FAQ</a></nav>
+    <nav class="land-more" data-i18n-aria="seo_links"><span data-i18n="seo_links">The HQ's sections</span><a href="/en/buffs/" data-tab="now" data-i18n="seo_bafy">Buffs</a><a href="/en/buff-queue/" data-tab="queue" data-i18n="seo_queue">Buff queue</a><a href="/en/squad-power/" data-tab="power" data-i18n="seo_bm">Squad power</a><a href="/en/reservoir-raid/" data-tab="raid" data-i18n="seo_rejd">Reservoir raid</a><a href="/en/alliance-duel/" data-tab="vs" data-i18n="seo_vs">Alliance duel (VS)</a><a href="/en/news/" data-tab="news" data-i18n="seo_news">Alliance news</a><a href="/en/leaders/" data-tab="hq" data-i18n="seo_hq">HQ for R4 and R5</a><a href="/en/hero-calculator/" data-tab="calc" data-i18n="seo_calc">Calculators</a><a href="/en/state-map/" data-tab="map" data-i18n="seo_map">State map</a><a href="/en/oil-clash/" data-tab="oil" data-i18n="seo_oil">Oil Clash</a><a href="/en/gene-clash/" data-tab="dna" data-i18n="seo_dna">Gene Clash (DNA)</a><a href="/en/guides/" data-tab="guides" data-i18n="seo_guides">Game guides</a><a href="/en/help/" data-tab="help" data-i18n="seo_help">FAQ</a></nav>
     <p class="foot" data-i18n="foot">Alliance HQ is a fan-made service, not affiliated with the makers of Tiles Survive.</p>
   </section></template>
 
@@ -4283,6 +4284,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=f138103d2a"></script>
+<script src="/app.js?v=f06b3cbfc1"></script>
 </body>
 </html>
