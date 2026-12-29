@@ -8,7 +8,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://telegram.org https://mc.yandex.ru https://yastatic.net https://www.googletagmanager.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://xfxbobchtfkjsrcspmsv.supabase.co wss://xfxbobchtfkjsrcspmsv.supabase.co https://api.shtabsoyuza.ru wss://api.shtabsoyuza.ru https://152.228.118.107 https://mc.yandex.ru https://mc.yandex.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; worker-src 'self'; frame-src 'self' blob: https://mc.yandex.ru https://mc.yandex.com https://www.googletagmanager.com; child-src 'self' blob: https://mc.yandex.ru https://mc.yandex.com https://www.googletagmanager.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://telegram.org https://mc.yandex.ru https://yastatic.net https://www.googletagmanager.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://xfxbobchtfkjsrcspmsv.supabase.co wss://xfxbobchtfkjsrcspmsv.supabase.co https://api.shtabsoyuza.ru wss://api.shtabsoyuza.ru https://152.228.118.107 https://mc.yandex.ru https://mc.yandex.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; worker-src 'self'; frame-src 'self' blob: https://mc.yandex.ru https://mc.yandex.com https://www.googletagmanager.com https://www.youtube-nocookie.com https://vk.ru; child-src 'self' blob: https://mc.yandex.ru https://mc.yandex.com https://www.googletagmanager.com https://www.youtube-nocookie.com https://vk.ru; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TZ3N3DBW"></script>
 <script>
@@ -1609,6 +1609,32 @@ td.vs-low,.vs-sw.vs-low{background:var(--vyf);color:var(--vyc);box-shadow:inset 
 #tour .tour-acts{display:flex;gap:8px;justify-content:flex-end}#tour .tour-skip{justify-self:start;color:var(--muted);font-size:var(--fs-s)}
 @media (min-width:861px){#tour .tour-card{bottom:32px}}
 .help-btn b{font:700 var(--fs-m)/1 var(--body)}
+/* the video tour: a cover that turns into a player after a click, its chapters, and the links to a chapter from the sections */
+.vid{display:grid;gap:12px;min-width:0;align-content:start}
+.vid-frame{position:relative;aspect-ratio:16/9;border-radius:var(--r-l);overflow:hidden;background:var(--panel-2)}
+.vid-frame iframe,.vid-cover,.vid-cover img{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-cover{padding:0;background:none;cursor:pointer}
+.vid-cover:focus-visible{outline-offset:-3px;border-radius:var(--r-l)}
+.vid-cover img{object-fit:cover}
+.vid-ic{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;border-radius:var(--r-pill);background:var(--bolt);color:var(--on-bolt);box-shadow:var(--sh-2);transition:transform var(--d-2)}
+.vid-ic svg{width:28px;height:28px;margin-left:4px}
+@media (hover:hover){.vid-cover:hover .vid-ic{transform:scale(1.06)}}
+.vid-at{position:absolute;right:8px;bottom:8px;max-width:calc(100% - 16px);padding:4px 8px;border-radius:var(--r-s);background:var(--panel);color:var(--fg);font:600 var(--fs-xs)/1.35 var(--body);font-variant-numeric:tabular-nums}
+.vid .link{width:fit-content;min-height:44px;font:600 var(--fs-s)/1.25 var(--body);text-align:left}
+.vid-hd{display:grid;gap:4px;margin-bottom:16px}.vid-hd h2{margin:0;font-size:var(--fs-title2)}
+.vid-cols{display:grid;gap:16px}
+.vid-chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;align-content:start}
+.vid-ch{display:flex;align-items:center;gap:8px;min-width:0;min-height:44px;padding:4px 8px;border:0;border-radius:var(--r-m);background:none;color:var(--fg);text-align:left;font:600 var(--fs-s)/1.25 var(--body);cursor:pointer;transition:background-color var(--d-2)}
+.vid-ch b{flex:none;font:600 var(--fs-xs)/1 var(--mono);color:var(--teal);font-variant-numeric:tabular-nums}
+.vid-ch span{min-width:0;overflow-wrap:anywhere}
+@media (hover:hover){.vid-ch:hover{background:var(--panel-2)}}
+.vid-ch[aria-current="true"]{background:var(--sel-bg);color:var(--sel-fg);box-shadow:inset 0 0 0 1px var(--sel-ring)}
+.vid-ch[aria-current="true"] b{color:inherit}
+@media (max-width:520px){.vid-ch{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:8px}}
+@media (min-width:861px){.vid-cols{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.vid-link{display:inline-flex;align-items:center;gap:8px;width:fit-content;min-height:44px;color:var(--teal);font:600 var(--fs-s)/1.25 var(--body);text-decoration:underline;text-underline-offset:3px}
+.vid-link[hidden]{display:none}
+.app-foot .foot-vid{margin-top:8px}
 .help-wrap{gap:20px}
 .help-top{display:grid;gap:12px;padding:20px;border-radius:var(--r-xl);background:linear-gradient(135deg,color-mix(in srgb,var(--bolt) 12%,var(--panel)),var(--panel) 60%);border:1px solid var(--line)}
 .help-top h1{margin:0}.help-top p{margin:0}
@@ -3129,6 +3155,7 @@ body.work .panel{box-shadow:none}
   <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <!-- drawn icons instead of emoji (audit stage 4) -->
   <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></symbol>
@@ -3257,6 +3284,16 @@ body.work .panel{box-shadow:none}
       <button class="panel tile" type="button" data-tab="calc"><span class="ic"><svg class="t-vyt"><use href="#i-cstar"/></svg></span><b data-i18n="seo_calc">Calculators</b><span class="tp" data-i18n="tile_calc">Hero stars and skills, gear: how many shards, books and scraps you need to reach your goal. No sign-up.</span><i class="tile-go" aria-hidden="true"></i></button>
     </div>
 
+    <!-- the video tour, for signed-out visitors: our own cover, YouTube loads only after a click (vidPlay in app.js) -->
+    <section class="spot spot-sm" id="landVid">
+        <div class="spot-txt">
+          <h2 data-i18n="vd_land_h">See how everything works inside</h2>
+          <p data-i18n="vd_land_p">In the video: what a regular player sees, what R4 and R5 see, and how to add your alliance. In Russian with English subtitles.</p>
+          <button class="btn ghost self-start" type="button" data-vidland><svg aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="vd_watch">Watch</span></button>
+        </div>
+        <div class="vid" data-vidbox></div>
+    </section>
+
     <!-- notifications and the chat bot, compact: text on one side, a push and a Telegram message on the other -->
     <section class="spot spot-nt spot-sm">
         <div class="spot-txt">
@@ -3303,7 +3340,7 @@ Next: Velmora</p>
 
   <!-- DEMO: a guest's look at a section; the home page's big blocks moved here, live made-up data comes page by page -->
   <template data-lazy><section class="view" id="v-demo">
-    <div class="vh"><div><span class="eyebrow" data-i18n="demo_eye">Section preview</span><h2 class="vt" id="demoH"></h2><p id="demoP"></p></div></div>
+    <div class="vh"><div><span class="eyebrow" data-i18n="demo_eye">Section preview</span><h2 class="vt" id="demoH"></h2><p id="demoP"></p><a class="vid-link" id="demoVid" href="/en/help/#video-139" data-vid="139"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="vd_link">How it works, video</span></a></div></div>
     <div class="demo-part" data-demo="now" hidden>
       <section class="spot solo">
         <div class="spot-txt">
@@ -3606,7 +3643,7 @@ Next: Velmora</p>
 
   <!-- NOW -->
   <template data-lazy><section class="view" id="v-now">
-    <div class="vh"><div><h2 class="vt" data-i18n="now_h">Who gets buffs now</h2><p data-i18n="now_p">Find the settlement by its coordinates, send the buff in the game, then mark it here.</p></div></div>
+    <div class="vh"><div><h2 class="vt" data-i18n="now_h">Who gets buffs now</h2><p data-i18n="now_p">Find the settlement by its coordinates, send the buff in the game, then mark it here.</p><a class="vid-link" href="/en/help/#video-139" data-vid="139"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="vd_link">How it works, video</span></a></div></div>
     <div class="pinslot"></div>
     <div id="evNow"></div>
     <details class="panel coords-help"><summary><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="find_h">How to find a player by coordinates</span></summary>
@@ -3666,7 +3703,7 @@ Next: Velmora</p>
 
   <!-- POWER -->
   <template data-lazy><section class="view" id="v-power">
-    <div class="vh"><div><h2 class="vt" data-i18n="pw_h">Alliance power</h2><p data-i18n="pw_p">Power is in millions. Update it once or twice a week; the whole alliance sees the table.</p></div><div class="mascot" style="--glow:#3fe39a;--mw:150px;--sink:10%" aria-hidden="true"><img src="/art/web/heroes/brute.webp" alt="" width="460" height="413" loading="lazy"></div></div>
+    <div class="vh"><div><h2 class="vt" data-i18n="pw_h">Alliance power</h2><p data-i18n="pw_p">Power is in millions. Update it once or twice a week; the whole alliance sees the table.</p><a class="vid-link" href="/en/help/#video-311" data-vid="311"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="vd_link">How it works, video</span></a></div><div class="mascot" style="--glow:#3fe39a;--mw:150px;--sink:10%" aria-hidden="true"><img src="/art/web/heroes/brute.webp" alt="" width="460" height="413" loading="lazy"></div></div>
     <div class="pinslot"></div>
     <div class="stats" id="pwStats" data-pw="stats"></div>
     <div class="pwgrid">
@@ -3693,13 +3730,13 @@ Next: Velmora</p>
 
   <!-- RAID -->
   <template data-lazy><section class="view" id="v-raid">
-    <div class="vh"><div><h2 class="vt" data-i18n="raid_h">Reservoir Raid</h2><p id="raidSub" data-rw="sub"></p></div><div class="mascot" style="--glow:#ff6a4d;--sink:9%" aria-hidden="true"><img src="/art/web/heroes/boss.webp" alt="" width="300" height="400" loading="lazy"></div></div>
+    <div class="vh"><div><h2 class="vt" data-i18n="raid_h">Reservoir Raid</h2><p id="raidSub" data-rw="sub"></p><a class="vid-link" href="/en/help/#video-539" data-vid="539"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="vd_link">How it works, video</span></a></div><div class="mascot" style="--glow:#ff6a4d;--sink:9%" aria-hidden="true"><img src="/art/web/heroes/boss.webp" alt="" width="300" height="400" loading="lazy"></div></div>
     <div id="raidBody" data-rw="body"></div>
   </section></template>
 
   <!-- ALLIANCE VS -->
   <template data-lazy><section class="view" id="v-vs">
-    <div class="vh"><div><h2 class="vt" data-i18n="vs_h">Alliance VS</h2><p id="vsSub"></p></div><div class="mascot" style="--glow:#b47bff" aria-hidden="true"><img src="/art/web/heroes/gent.webp" alt="" width="292" height="400" loading="lazy"></div></div>
+    <div class="vh"><div><h2 class="vt" data-i18n="vs_h">Alliance VS</h2><p id="vsSub"></p><a class="vid-link" href="/en/help/#video-375" data-vid="375"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="vd_link">How it works, video</span></a></div><div class="mascot" style="--glow:#b47bff" aria-hidden="true"><img src="/art/web/heroes/gent.webp" alt="" width="292" height="400" loading="lazy"></div></div>
     <div id="vsBody" data-vw="body"></div>
     <input type="file" id="vsFiles" accept="image/*" multiple hidden>
     <input type="file" id="rosterFiles" accept="image/*" multiple hidden>
@@ -3781,6 +3818,7 @@ Next: Velmora</p>
     <div class="calc-head">
       <h2 class="vt" data-i18n="calc_h">Tiles Survive calculators</h2>
       <p class="calc-lead" id="calcLead" data-i18n="calc_lead">Pick what to work out. Everything is counted in your browser, no sign-up.</p><p class="calc-guide" id="calcGuide" hidden></p>
+      <a class="vid-link" href="/en/help/#video-1127" data-vid="1127"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="vd_link">How it works, video</span></a>
     </div>
     <img class="calc-art" id="calcArt" src="/art/web/commander.png" alt="" aria-hidden="true" width="96" height="96">
     </div>
@@ -4114,7 +4152,7 @@ Next: Velmora</p>
 
   <!-- HQ (R5 / R4) -->
   <template data-lazy><section class="view" id="v-hq">
-    <div class="vh"><div><h2 class="vt" data-i18n="hq_h">HQ</h2><p data-i18n="hq_p">Members, ranks, requests, reports and settings. Only R5 and R4 see this.</p></div><div class="mascot float" style="--glow:#ffc83d" aria-hidden="true"><img src="/art/web/heroes/obelisk.webp" alt="" width="213" height="400" loading="lazy"></div></div>
+    <div class="vh"><div><h2 class="vt" data-i18n="hq_h">HQ</h2><p data-i18n="hq_p">Members, ranks, requests, reports and settings. Only R5 and R4 see this.</p><a class="vid-link" href="/en/help/#video-700" data-vid="700"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="vd_link">How it works, video</span></a></div><div class="mascot float" style="--glow:#ffc83d" aria-hidden="true"><img src="/art/web/heroes/obelisk.webp" alt="" width="213" height="400" loading="lazy"></div></div>
     <!-- HQ is split into tabs by topic; counters show where something is waiting -->
     <div class="seg hq-tabs" role="tablist">
       <button data-hqtab="people" role="tab"><svg><use href="#i-user"/></svg><span data-i18n="hqt_people">Members</span><span class="dotn" id="hqtPeople" hidden></span></button>
@@ -4262,7 +4300,7 @@ Next: Velmora</p>
       </div>
     </div>
   </section></template>
-  <div class="app-foot" id="appFoot" hidden><div class="foot-pair"><button class="btn ghost sm" type="button" data-tab="help"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="help_btn">FAQ</span></button><button class="btn ghost sm" type="button" data-about><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="about_btn">About the service</span></button></div><p class="foot foot-own"><span data-i18n="foot_own">by Vasilev</span> · <a href="mailto:support@shtabsoyuza.ru">support@shtabsoyuza.ru</a></p><details class="foot foot-who"><summary data-i18n="foot_who">About the owner</summary><p data-i18n="foot_who_t">Site owner: Ivan Vasilev, a private person, Moscow, Russia. Email for any letters, including official ones: support@shtabsoyuza.ru</p></details></div>
+  <div class="app-foot" id="appFoot" hidden><div class="foot-pair"><button class="btn ghost sm" type="button" data-tab="help"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="help_btn">FAQ</span></button><button class="btn ghost sm" type="button" data-about><svg aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="about_btn">About the service</span></button></div><a class="vid-link foot-vid" href="/en/help/#video" data-vid=""><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="vd_foot">Video tour</span></a><p class="foot foot-own"><span data-i18n="foot_own">by Vasilev</span> · <a href="mailto:support@shtabsoyuza.ru">support@shtabsoyuza.ru</a></p><details class="foot foot-who"><summary data-i18n="foot_who">About the owner</summary><p data-i18n="foot_who_t">Site owner: Ivan Vasilev, a private person, Moscow, Russia. Email for any letters, including official ones: support@shtabsoyuza.ru</p></details></div>
 </div>
 
 <dialog class="act" id="actSheet"><div class="act-b" id="actSheetB" tabindex="-1"></div></dialog>
@@ -4276,6 +4314,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=8a1f620eb5"></script>
+<script src="/app.js?v=f0dbef2a9e"></script>
 </body>
 </html>
