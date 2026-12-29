@@ -2207,7 +2207,7 @@ details.guide .tr-note{padding:0 20px 12px}
 .fb details.fb-reply[open] summary{margin-bottom:0}
 .fb .fb-x svg{width:18px;height:18px}
 .own-pre{padding:16px;border-radius:var(--r-l);background:var(--panel-2);display:flex;flex-direction:column;gap:8px}
-.own-pre p{font:500 var(--fs-s)/1.45 var(--body);color:var(--muted)}
+.own-pre p{white-space:pre-wrap;overflow-wrap:anywhere;font:500 var(--fs-s)/1.45 var(--body);color:var(--muted)}
 .own-more{padding:12px 16px}
 #ownStatsTab details > summary{display:flex;align-items:center;min-height:44px}
 .act-b .opt:has(> .ico){justify-content:flex-start}
@@ -4155,10 +4155,10 @@ Next: Velmora</p>
     <div class="panel pad" id="ownInbox" hidden><div class="inbox-tools"><input class="inp" id="inboxQ" type="search" maxlength="40" data-i18n-ph="inb_q" data-i18n-aria="inb_q"><div class="chips inbox-f" role="group" id="inboxF"></div></div><div class="fb-list" id="inboxList"></div></div>
     <div class="panel pad stack" id="ownCast" hidden>
       <h3><svg width="20" height="20" aria-hidden="true" class="t-vyt"><use href="#i-bell"/></svg><span data-i18n="cast_h">Notify service users</span></h3>
-      <p class="hint fs-s" data-i18n="cast_p">Tell about improvements and new features. It reaches everyone with browser notifications or Telegram, in every alliance (except blocked ones).</p>
+      <p class="hint fs-s" data-i18n="cast_p">Tell about improvements and new features. It reaches everyone with browser notifications or Telegram, in every alliance (except blocked ones). Or post to the linked alliance chats: pick it under “To”.</p>
       <form class="stack" id="castForm" novalidate style="gap:12px;max-width:560px">
         <div class="f"><label for="castAudience" data-i18n="cast_aud">To</label>
-          <select class="inp" id="castAudience"><option value="all" data-i18n="cast_all">All players</option><option value="staff" data-i18n="cast_staff">R5 and R4</option><option value="r5" data-i18n="cast_r5">R5 only</option><option value="r4" data-i18n="cast_r4">R4 only</option></select>
+          <select class="inp" id="castAudience"><option value="all" data-i18n="cast_all">All players</option><option value="staff" data-i18n="cast_staff">R5 and R4</option><option value="r5" data-i18n="cast_r5">R5 only</option><option value="r4" data-i18n="cast_r4">R4 only</option><option value="chats" data-i18n="cast_chats">Alliance chats</option></select>
           <span class="hint" id="castReach"></span></div>
         <div class="f"><label for="castTitle" data-i18n="ann_title">Title</label><input class="inp" id="castTitle" maxlength="80" autocomplete="off" data-i18n-ph="cast_title_ph"></div>
         <div class="f"><label for="castBody" data-i18n="ann_body">Text</label><textarea class="inp" id="castBody" maxlength="300" style="min-height:90px" data-i18n-ph="cast_body_ph"></textarea></div>
@@ -4341,6 +4341,6 @@ Next: Velmora</p>
 
 <script>(function(){document.querySelectorAll("template[data-lazy]").forEach(function(t){t.replaceWith(t.content)})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-<script src="/app.js?v=c8917869b4"></script>
+<script src="/app.js?v=21505d5492"></script>
 </body>
 </html>
